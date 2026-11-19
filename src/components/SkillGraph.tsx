@@ -229,6 +229,9 @@ export function SkillGraph() {
                   onMouseEnter={() => setSelectedNode(node)}
                   transform={`translate(${node.x}, ${node.y})`}
                 >
+                  {/* Invisible 48px touch hit target */}
+                  <circle r={24} fill="transparent" />
+
                   {/* Outer pulse */}
                   <circle
                     r={active ? 22 : connected ? 15 : 10}
@@ -267,8 +270,8 @@ export function SkillGraph() {
         </div>
 
         {/* Tip */}
-        <div className="text-[11px] font-mono text-white/40 select-none text-center mt-2">
-          💡 Click or hover any node to inspect real-world architecture connections.
+        <div className="text-xs font-mono text-white/55 select-none text-center mt-2">
+          Tap or click any node to inspect real-world architecture connections.
         </div>
       </div>
 

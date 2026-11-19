@@ -48,16 +48,16 @@ export default function Index() {
   return (
     <Layout>
       <Helmet>
-        <title>Adithya Kuppusamy — Web &amp; AI Developer · Ambur, Tamil Nadu</title>
+        <title>Adithya Kuppusamy — Web &amp; AI Developer · Tamil Nadu, India</title>
         <meta
           name="description"
-          content="Websites and AI systems that answer customers, run orders and protect your data. Built in Ambur for small businesses entering the AI era."
+          content="Websites and AI systems that answer customers, run orders and protect your data. Built for small businesses entering the AI era."
         />
         <link rel="canonical" href="https://adithya-ai-hub.vercel.app/" />
-        <meta property="og:title" content="Adithya Kuppusamy — Web & AI Developer · Ambur, Tamil Nadu" />
+        <meta property="og:title" content="Adithya Kuppusamy — Web & AI Developer · Tamil Nadu, India" />
         <meta
           property="og:description"
-          content="Websites and AI systems that answer customers, run orders and protect your data. Built in Ambur for small businesses entering the AI era."
+          content="Websites and AI systems that answer customers, run orders and protect your data. Built for small businesses entering the AI era."
         />
         <meta property="og:url" content="https://adithya-ai-hub.vercel.app/" />
         <meta property="og:type" content="website" />
@@ -122,7 +122,7 @@ export default function Index() {
                     textTransform: "uppercase",
                   }}
                 >
-                  WEB &amp; AI DEVELOPER · AMBUR, TAMIL NADU · OPEN FOR PROJECTS
+                  WEB &amp; AI DEVELOPER · TAMIL NADU, INDIA · OPEN FOR PROJECTS
                 </span>
               </motion.div>
 
@@ -171,10 +171,10 @@ export default function Index() {
                   textWrap: "pretty",
                 }}
               >
-                Websites and AI systems that answer customers, run orders and protect your data. Built in Ambur for small businesses entering the AI era.
+                Websites and AI systems that answer customers, run orders and protect your data. Built for small businesses entering the AI era.
               </motion.p>
 
-              {/* Proof Chips */}
+              {/* Proof Chips & Golden Ratio Harmonic Metrics */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -215,6 +215,32 @@ export default function Index() {
                     {chip}
                   </span>
                 ))}
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "7px",
+                    padding: "6px 12px",
+                    borderRadius: "999px",
+                    backgroundColor: "rgba(200, 169, 110, 0.12)",
+                    border: "1px solid rgba(200, 169, 110, 0.3)",
+                    fontSize: "12.5px",
+                    fontFamily: "var(--font-mono)",
+                    color: "#8C6D2D",
+                    fontWeight: "600",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: "6px",
+                      height: "6px",
+                      borderRadius: "50%",
+                      backgroundColor: "var(--accent)",
+                    }}
+                  />
+                  φ Golden Ratio Harmony
+                </span>
               </motion.div>
 
               {/* Action Buttons */}
@@ -313,7 +339,7 @@ export default function Index() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
               gap: "24px",
             }}
           >
@@ -536,7 +562,7 @@ export default function Index() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
               gap: "24px",
             }}
           >
@@ -611,7 +637,7 @@ export default function Index() {
         style={{
           borderBottom: "1px solid var(--border)",
           backgroundColor: "#FFFFFF",
-          padding: "72px 24px",
+          padding: "clamp(48px, 7vw, 72px) 16px",
         }}
       >
         <div style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}>
@@ -657,10 +683,11 @@ export default function Index() {
 
           <p
             style={{
-              fontSize: "14.5px",
+              fontSize: "16px",
               color: "#6B665E",
               lineHeight: "1.65",
-              marginBottom: "28px",
+              maxWidth: "68ch",
+              margin: "0 auto 28px",
             }}
           >
             Monthly engineering deep dives into LangGraph multi-agent orchestration, RAG architectures, and real client deployments. Zero spam.

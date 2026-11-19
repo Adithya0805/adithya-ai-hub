@@ -59,7 +59,10 @@ export function BlogCard({ post, size = 'small', featured }: BlogCardProps) {
           <img
             src={coverUrl}
             alt={post.title}
+            width={1376}
+            height={768}
             loading="lazy"
+            decoding="async"
             onError={e => {
               e.currentTarget.src = getCategoryCoverImage(post.category);
             }}
@@ -151,6 +154,10 @@ export function FeaturedCard({ post }: { post: Post }) {
         <img
           src={coverUrl}
           alt={post.title}
+          width={1376}
+          height={768}
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             e.currentTarget.src = '/blog/cover_machine_learning.jpg';
           }}

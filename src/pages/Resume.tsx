@@ -6,8 +6,8 @@ import { Download, Mail, Linkedin, ExternalLink, MessageCircle } from "lucide-re
 const timeline = [
   { year: "2025", title: "B.Tech — AI & Data Science", desc: "Dhanalakshmi Srinivasan College of Engineering, Coimbatore. CGPA: 8.5" },
   { year: "2025", title: "AWS re/Start Programme", desc: "Cultus & Amazon Web Services" },
-  { year: "2021", title: "Higher Secondary (Class XII)", desc: "Hindu Higher Secondary School, Ambur. 82%" },
-  { year: "2019", title: "SSLC (Class X)", desc: "Hindu Higher Secondary School, Ambur. 74%" },
+  { year: "2021", title: "Higher Secondary (Class XII)", desc: "Hindu Higher Secondary School, Tamil Nadu. 82%" },
+  { year: "2019", title: "SSLC (Class X)", desc: "Hindu Higher Secondary School, Tamil Nadu. 74%" },
 ];
 
 const skills = [

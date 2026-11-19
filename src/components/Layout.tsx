@@ -8,8 +8,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", backgroundColor: "var(--bg-0, #F7F3EC)" }}>
       <Navbar />
-      {/* push content below fixed navbar */}
-      <main style={{ flex: 1, paddingTop: "64px" }}>
+      <main style={{ flex: 1, paddingTop: "calc(64px + env(safe-area-inset-top, 0px))", overflowX: "clip" }}>
         {children}
       </main>
       <Footer />

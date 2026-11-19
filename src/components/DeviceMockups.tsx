@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useScroll, useReducedMotion } from "framer-motion";
 import { Laptop, Smartphone, ExternalLink, Sparkles, MapPin, Fuel, Shield, MessageCircle, Check } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface MockupProps {
   style?: React.CSSProperties;
@@ -319,7 +320,7 @@ export function LeathersPhoneMockup({ style }: MockupProps) {
               DINO LEATHERS
             </span>
             <span style={{ fontSize: "7.5px", color: "#D4A373", border: "1px solid rgba(212, 163, 115, 0.4)", padding: "1px 4px", borderRadius: "3px" }}>
-              Ambur Artisanal
+              Tamil Nadu Artisanal
             </span>
           </div>
 
@@ -383,6 +384,8 @@ export function LeathersPhoneMockup({ style }: MockupProps) {
 export function HeroMockupCluster() {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+  const disableMotion = Boolean(shouldReduceMotion || isMobile);
 
   // Mouse position values (-1 to 1)
   const mouseX = useMotionValue(0);
@@ -412,7 +415,7 @@ export function HeroMockupCluster() {
   const leathersY = useTransform(springY, [-1, 1], [-20, 20]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (shouldReduceMotion) return;
+    if (disableMotion) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -448,8 +451,8 @@ export function HeroMockupCluster() {
           right: "10px",
           width: "82%",
           zIndex: 1,
-          x: shouldReduceMotion ? 0 : laptopX,
-          y: shouldReduceMotion ? 0 : laptopScrollY,
+          x: disableMotion ? 0 : laptopX,
+          y: disableMotion ? 0 : laptopScrollY,
         }}
         className="laptop-layer"
       >
@@ -463,8 +466,8 @@ export function HeroMockupCluster() {
           bottom: "10px",
           left: "15px",
           zIndex: 2,
-          x: shouldReduceMotion ? 0 : travelsX,
-          y: shouldReduceMotion ? 0 : travelsScrollY,
+          x: disableMotion ? 0 : travelsX,
+          y: disableMotion ? 0 : travelsScrollY,
         }}
         className="travels-phone-layer"
       >
@@ -478,8 +481,8 @@ export function HeroMockupCluster() {
           bottom: "20px",
           right: "20px",
           zIndex: 3,
-          x: shouldReduceMotion ? 0 : leathersX,
-          y: shouldReduceMotion ? 0 : leathersScrollY,
+          x: disableMotion ? 0 : leathersX,
+          y: disableMotion ? 0 : leathersScrollY,
         }}
         className="leathers-phone-layer"
       >

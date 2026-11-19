@@ -13,6 +13,7 @@ const schema = z.object({
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [formError, setFormError] = useState("");
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -20,9 +21,12 @@ export default function Contact() {
     e.preventDefault();
     const r = schema.safeParse(form);
     if (!r.success) {
-      toast.error(r.error.issues[0].message);
+      const msg = r.error.issues[0].message;
+      setFormError(msg);
+      toast.error(msg);
       return;
     }
+    setFormError("");
 
     const subject = encodeURIComponent(`Inquiry from ${form.name.trim()} via Adithya AI Hub`);
     const body = encodeURIComponent(
@@ -75,9 +79,9 @@ export default function Contact() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <div style={{ maxWidth: "var(--max)", margin: "0 auto", padding: "100px 24px" }}>
+      <div style={{ maxWidth: "var(--max)", margin: "0 auto", padding: "clamp(48px, 7vw, 100px) 16px" }}>
         {/* Header */}
-        <div style={{ marginBottom: "64px", borderBottom: "1px solid var(--border)", paddingBottom: "32px" }}>
+        <div style={{ marginBottom: "clamp(36px, 5vw, 64px)", borderBottom: "1px solid var(--border)", paddingBottom: "32px" }}>
           <p
             style={{
               fontSize: "11px",
@@ -102,7 +106,7 @@ export default function Contact() {
           >
             Let's build something <span style={{ color: "var(--accent)", fontStyle: "italic" }}>extraordinary.</span>
           </h1>
-          <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "560px", lineHeight: "1.7" }}>
+          <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "68ch", lineHeight: "1.7" }}>
             Whether you are hiring for a full-time AI/ML role, need a production web platform for your business,
             or want to consult on generative AI & RAG architectures — I respond within 24 hours.
           </p>
@@ -111,18 +115,18 @@ export default function Contact() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1.2fr",
-            gap: "56px",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.2fr)",
+            gap: "clamp(28px, 5vw, 56px)",
             alignItems: "start",
           }}
           className="flagship-grid"
         >
           {/* Left Column — Direct Channels */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h2
               style={{
                 fontFamily: "var(--font-serif)",
-                fontSize: "24px",
+                fontSize: "clamp(22px, 3.5vw, 28px)",
                 color: "var(--text-1)",
                 marginBottom: "20px",
                 fontWeight: "400",
@@ -137,36 +141,39 @@ export default function Contact() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  padding: "16px 20px",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                  padding: "16px 18px",
                   background: "var(--bg-1)",
                   border: "1px solid var(--border)",
                   borderRadius: "8px",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                  <Mail size={18} style={{ color: "var(--accent)" }} />
-                  <div>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+                  <Mail size={18} style={{ color: "var(--accent)", flexShrink: 0 }} />
+                  <div style={{ minWidth: 0 }}>
                     <p style={{ fontSize: "11px", color: "var(--text-3)", textTransform: "uppercase" }}>Primary Email</p>
-                    <p style={{ fontSize: "14px", color: "var(--text-1)", fontWeight: "500" }}>adithyaadhi0805@gmail.com</p>
+                    <p style={{ fontSize: "15px", color: "var(--text-1)", fontWeight: "500", overflowWrap: "anywhere" }}>adithyaadhi0805@gmail.com</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   style={{
+                    minHeight: "44px",
                     background: "rgba(255,255,255,0.05)",
                     border: "1px solid var(--border)",
                     color: "var(--text-2)",
-                    borderRadius: "4px",
-                    padding: "6px 12px",
-                    fontSize: "12px",
+                    borderRadius: "6px",
+                    padding: "8px 14px",
+                    fontSize: "13px",
                     cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "6px",
                   }}
                 >
-                  {copied ? <CheckCircle2 size={13} style={{ color: "#4ade80" }} /> : <Copy size={13} />}
+                  {copied ? <CheckCircle2 size={14} style={{ color: "#15803d" }} /> : <Copy size={14} />}
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
@@ -259,7 +266,7 @@ export default function Contact() {
                 📍 Location & Relocation
               </p>
               <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: "1.6" }}>
-                Based in Ambur, Tamil Nadu. Actively open to immediate relocation to Bengaluru, Chennai, Hyderabad, Pune,
+                Based in Tamil Nadu, India. Actively open to immediate relocation to Bengaluru, Chennai, Hyderabad, Pune,
                 or remote engineering positions globally.
               </p>
             </div>
@@ -271,13 +278,14 @@ export default function Contact() {
               background: "var(--bg-1)",
               border: "1px solid var(--border)",
               borderRadius: "12px",
-              padding: "40px 32px",
+              padding: "clamp(22px, 4vw, 40px) clamp(18px, 4vw, 32px)",
+              minWidth: 0,
             }}
           >
             <h2
               style={{
                 fontFamily: "var(--font-serif)",
-                fontSize: "24px",
+                fontSize: "clamp(22px, 3.5vw, 28px)",
                 color: "var(--text-1)",
                 marginBottom: "8px",
                 fontWeight: "400",
@@ -285,16 +293,17 @@ export default function Contact() {
             >
               Send an Inquiry
             </h2>
-            <p style={{ fontSize: "13px", color: "var(--text-3)", marginBottom: "28px" }}>
+            <p style={{ fontSize: "15px", color: "var(--text-3)", marginBottom: "24px", maxWidth: "68ch" }}>
               Fill this in to draft an email directly or start an instant chat.
             </p>
 
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+            <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "var(--text-2)", marginBottom: "6px" }}>
+                <label htmlFor="contact-name" style={{ display: "block", fontSize: "14px", fontWeight: "600", color: "var(--text-2)", marginBottom: "6px" }}>
                   Your Name / Company *
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   value={form.name}
@@ -302,22 +311,25 @@ export default function Contact() {
                   placeholder="e.g. Rahul Sharma or Tech Startup Inc."
                   style={{
                     width: "100%",
+                    minHeight: "46px",
                     padding: "12px 14px",
                     background: "var(--bg-2)",
                     border: "1px solid var(--border)",
                     borderRadius: "6px",
                     color: "var(--text-1)",
-                    fontSize: "14px",
+                    fontSize: "16px",
                     outline: "none",
+                    scrollMarginBottom: "96px",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "var(--text-2)", marginBottom: "6px" }}>
+                <label htmlFor="contact-email" style={{ display: "block", fontSize: "14px", fontWeight: "600", color: "var(--text-2)", marginBottom: "6px" }}>
                   Your Email *
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   value={form.email}
@@ -325,22 +337,25 @@ export default function Contact() {
                   placeholder="name@company.com"
                   style={{
                     width: "100%",
+                    minHeight: "46px",
                     padding: "12px 14px",
                     background: "var(--bg-2)",
                     border: "1px solid var(--border)",
                     borderRadius: "6px",
                     color: "var(--text-1)",
-                    fontSize: "14px",
+                    fontSize: "16px",
                     outline: "none",
+                    scrollMarginBottom: "96px",
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "var(--text-2)", marginBottom: "6px" }}>
+                <label htmlFor="contact-message" style={{ display: "block", fontSize: "14px", fontWeight: "600", color: "var(--text-2)", marginBottom: "6px" }}>
                   Message / Project Details *
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={5}
                   required
                   value={form.message}
@@ -353,19 +368,39 @@ export default function Contact() {
                     border: "1px solid var(--border)",
                     borderRadius: "6px",
                     color: "var(--text-1)",
-                    fontSize: "14px",
+                    fontSize: "16px",
                     outline: "none",
                     resize: "vertical",
                     lineHeight: "1.6",
+                    scrollMarginBottom: "96px",
                   }}
                 />
               </div>
 
-              <div style={{ display: "flex", gap: "12px", marginTop: "10px", flexWrap: "wrap" }}>
+              {formError && (
+                <p
+                  role="alert"
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: "500",
+                    color: "#b91c1c",
+                    background: "rgba(220, 38, 38, 0.08)",
+                    border: "1px solid rgba(220, 38, 38, 0.25)",
+                    borderRadius: "6px",
+                    padding: "10px 12px",
+                    margin: 0,
+                  }}
+                >
+                  {formError}
+                </p>
+              )}
+
+              <div style={{ display: "flex", gap: "12px", marginTop: "6px", flexWrap: "wrap" }}>
                 <button
                   type="submit"
                   style={{
-                    flex: 1,
+                    flex: "1 1 180px",
+                    minHeight: "48px",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -376,8 +411,9 @@ export default function Contact() {
                     border: "none",
                     borderRadius: "6px",
                     fontWeight: "600",
-                    fontSize: "14px",
+                    fontSize: "15px",
                     cursor: "pointer",
+                    scrollMarginBottom: "96px",
                   }}
                 >
                   <Send size={15} /> Send via Email
@@ -387,18 +423,21 @@ export default function Contact() {
                   type="button"
                   onClick={handleSendWhatsApp}
                   style={{
+                    flex: "1 1 160px",
+                    minHeight: "48px",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     gap: "8px",
                     padding: "14px 20px",
-                    background: "rgba(37, 211, 102, 0.1)",
-                    color: "#25D366",
-                    border: "1px solid rgba(37, 211, 102, 0.3)",
+                    background: "rgba(37, 211, 102, 0.12)",
+                    color: "#15803d",
+                    border: "1px solid rgba(21, 128, 61, 0.35)",
                     borderRadius: "6px",
                     fontWeight: "600",
-                    fontSize: "14px",
+                    fontSize: "15px",
                     cursor: "pointer",
+                    scrollMarginBottom: "96px",
                   }}
                 >
                   <MessageCircle size={15} /> Send WhatsApp

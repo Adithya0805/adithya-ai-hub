@@ -237,7 +237,7 @@ export function Services() {
         {/* Page header */}
         <div style={{
           maxWidth: 'var(--max)', margin: '0 auto',
-          padding: '80px 32px 64px',
+          padding: 'clamp(48px, 7vw, 80px) 16px clamp(36px, 5vw, 64px)',
           borderBottom: '1px solid var(--border)'
         }}>
           <p style={{
@@ -249,7 +249,7 @@ export function Services() {
           </p>
           <h1 style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: 'clamp(40px, 7vw, 80px)',
+            fontSize: 'clamp(36px, 7vw, 80px)',
             fontWeight: '400', letterSpacing: '-2px',
             lineHeight: '1.05', marginBottom: '28px',
             maxWidth: '700px', color: 'var(--text-1)'
@@ -258,9 +258,9 @@ export function Services() {
             <span style={{ color: 'var(--accent)', fontStyle: 'italic' }}>with AI.</span>
           </h1>
           <p style={{
-            fontSize: '17px', color: 'var(--text-2)',
-            lineHeight: '1.8', maxWidth: '540px',
-            marginBottom: '40px'
+            fontSize: '16px', color: 'var(--text-2)',
+            lineHeight: '1.8', maxWidth: '68ch',
+            marginBottom: '36px'
           }}>
             8 service areas across the full AI engineering stack —
             agents, RAG, LLMs, voice, Tamil language, e-commerce,
@@ -269,7 +269,7 @@ export function Services() {
           </p>
 
           {/* Service count badges */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             {[
               '8 Service Areas',
               '5+ Projects Shipped',
@@ -289,7 +289,7 @@ export function Services() {
         {/* Services section */}
         <div style={{
           maxWidth: 'var(--max)', margin: '0 auto',
-          padding: '64px 32px'
+          padding: 'clamp(36px, 5vw, 64px) 16px'
         }}>
           {/* Quick-nav pill bar */}
           <div className="services-nav" style={{
@@ -339,18 +339,26 @@ export function Services() {
               }}
             >
               {/* Header row — always visible */}
-              <div
+              <button
+                type="button"
+                aria-expanded={active === service.id}
                 onClick={() => setActive(active === service.id ? null : service.id)}
                 style={{
-                  padding: '28px 32px',
+                  width: '100%',
+                  minHeight: '56px',
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 'clamp(18px, 3vw, 28px) clamp(16px, 4vw, 32px)',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  gap: '12px',
                   cursor: 'pointer',
-                  userSelect: 'none'
+                  userSelect: 'none',
+                  textAlign: 'left',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
                   <span style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '12px', color: 'var(--text-3)',
@@ -358,49 +366,50 @@ export function Services() {
                   }}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: '20px' }}>{service.icon}</span>
                       <h2 style={{
                         fontFamily: 'var(--font-serif)',
-                        fontSize: '22px', fontWeight: '400',
-                        letterSpacing: '-0.3px', color: 'var(--text-1)'
+                        fontSize: 'clamp(20px, 3.2vw, 24px)', fontWeight: '400',
+                        letterSpacing: '-0.3px', color: 'var(--text-1)', margin: 0
                       }}>{service.headline}</h2>
                     </div>
                     <p style={{
                       fontFamily: 'var(--font-mono)',
-                      fontSize: '11px', color: 'var(--text-3)',
+                      fontSize: '11.5px', color: 'var(--text-3)',
                       marginTop: '4px', letterSpacing: '0.3px'
                     }}>{service.tagline}</p>
                   </div>
                 </div>
 
                 <span style={{
-                  fontSize: '18px', color: 'var(--text-3)',
+                  fontSize: '20px', color: 'var(--text-3)',
                   transform: active === service.id ? 'rotate(45deg)' : 'rotate(0deg)',
                   transition: 'transform 0.2s',
-                  flexShrink: 0, display: 'inline-block'
+                  flexShrink: 0, display: 'inline-block',
+                  padding: '8px'
                 }}>+</span>
-              </div>
+              </button>
 
               {/* Expanded content */}
               {active === service.id && (
                 <div style={{
-                  padding: '0 32px 40px',
+                  padding: '0 clamp(16px, 4vw, 32px) clamp(24px, 4vw, 40px)',
                   borderTop: '1px solid var(--border)'
                 }}>
                   <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: '48px',
-                    paddingTop: '36px'
+                    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                    gap: '32px',
+                    paddingTop: '28px'
                   }} className="services-expanded-grid flagship-grid">
 
                     {/* Left — description + proof + tech */}
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <p style={{
-                        fontSize: '15px', color: 'var(--text-2)',
-                        lineHeight: '1.85', marginBottom: '28px'
+                        fontSize: '16px', color: 'var(--text-2)',
+                        lineHeight: '1.75', marginBottom: '24px', maxWidth: '68ch'
                       }}>{service.description}</p>
 
                       {/* Proof of work */}
@@ -508,16 +517,16 @@ export function Services() {
       {/* Bottom CTA */}
       <div style={{
         maxWidth: 'var(--max)', margin: '0 auto',
-        padding: '0 32px 96px'
+        padding: '0 16px 80px'
       }}>
         <div style={{
           background: 'var(--bg-2)',
           border: '1px solid var(--border)',
-          borderRadius: '12px', padding: '56px',
-          display: 'grid', gridTemplateColumns: '2fr 1fr',
-          gap: '48px', alignItems: 'center'
+          borderRadius: '12px', padding: 'clamp(24px, 5vw, 56px)',
+          display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)',
+          gap: '32px', alignItems: 'center'
         }} className="flagship-grid">
-          <div>
+          <div style={{ minWidth: 0 }}>
             <p style={{
               fontSize: '11px', color: 'var(--text-3)',
               letterSpacing: '3px', textTransform: 'uppercase',
@@ -525,7 +534,7 @@ export function Services() {
             }}>Start a project</p>
             <h2 style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: '40px', fontWeight: '400',
+              fontSize: 'clamp(28px, 4.5vw, 40px)', fontWeight: '400',
               letterSpacing: '-1px', lineHeight: '1.1',
               marginBottom: '16px', color: 'var(--text-1)'
             }}>
@@ -533,8 +542,8 @@ export function Services() {
               <span style={{ color: 'var(--accent)', fontStyle: 'italic' }}>AI can solve?</span>
             </h2>
             <p style={{
-              fontSize: '15px', color: 'var(--text-2)',
-              lineHeight: '1.8', maxWidth: '440px'
+              fontSize: '16px', color: 'var(--text-2)',
+              lineHeight: '1.75', maxWidth: '68ch'
             }}>
               Describe your problem — not the technical requirements,
               just the business problem. I will tell you what is possible,

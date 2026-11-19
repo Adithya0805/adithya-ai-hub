@@ -53,7 +53,7 @@ const HUB_PROJECTS: NeuralHubProject[] = [
     id: "dino-leathers",
     name: "Dino Leathers",
     outcome:
-      "Ambur D2C leather catalog with 1-click WhatsApp order checkout.",
+      "D2C catalog for a leather-goods brand in Tamil Nadu with 1-click WhatsApp order checkout.",
     href: "/work#dino-leathers",
   },
 ];
@@ -160,6 +160,21 @@ export function InteractiveNeuralMotion() {
     let edgeCount = 0;
 
     const hubNodeIndices = new Int32Array(HUB_PROJECTS.length);
+    const hubOrder = new Int32Array(HUB_PROJECTS.length);
+    const hubLabelWidths = new Float32Array(HUB_PROJECTS.length);
+    ctx.font = '500 11.5px "Inter", system-ui, sans-serif';
+    for (let h = 0; h < HUB_PROJECTS.length; h++) {
+      hubOrder[h] = h;
+      hubLabelWidths[h] = ctx.measureText(HUB_PROJECTS[h].name).width;
+    }
+
+    const drawnLabelBoxes = Array.from({ length: HUB_PROJECTS.length }, () => ({
+      x1: 0,
+      y1: 0,
+      x2: 0,
+      y2: 0,
+    }));
+
     const hubBoxes: HubHitBox[] = HUB_PROJECTS.map((_, i) => ({
       hubIndex: i,
       x: 0,
@@ -376,6 +391,94 @@ export function InteractiveNeuralMotion() {
         hubBoxes[h].r = 6 * projScale[nIdx];
       }
 
+      // 0. Golden Ratio & Fibonacci Geometric Framework (Architectural Art & Natural Harmonic Lines)
+      ctx.save();
+      const phi = 1.6180339887;
+      const goldenR = sphereRadius * 1.08;
+
+      // Draw subtle Golden Rectangle boundary & harmonic subdivisions (ink/gold 5-8% opacity)
+      const rectW = goldenR * 2;
+      const rectH = rectW / phi;
+      const rx = cx - rectW * 0.5;
+      const ry = cy - rectH * 0.5;
+
+      ctx.strokeStyle = GOLD_HEX;
+      ctx.lineWidth = 0.8;
+      ctx.globalAlpha = 0.08 * (activeFocusHub !== null ? 0.35 : 1);
+      ctx.strokeRect(rx, ry, rectW, rectH);
+
+      // Golden ratio vertical & horizontal division lines
+      const divX = rx + rectW / phi;
+      const divY = ry + rectH / phi;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(divX, ry);
+      ctx.lineTo(divX, ry + rectH);
+      ctx.moveTo(rx, divY);
+      ctx.lineTo(rx + rectW, divY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Harmonic logarithmic spiral / Fibonacci curve projected with subtle perspective
+      ctx.beginPath();
+      const spiralTurns = 3.6;
+      const maxTheta = spiralTurns * Math.PI;
+      const stepCount = 96;
+      let firstPoint = true;
+      for (let s = 0; s <= stepCount; s++) {
+        const theta = (s / stepCount) * maxTheta;
+        // Logarithmic spiral: r = a * phi^(2*theta/pi) scaled to fit radius
+        const rNorm = Math.pow(phi, (theta - maxTheta) * 0.62) * goldenR;
+        const currentAngle = theta + totalYaw * 0.65;
+        const sx = Math.cos(currentAngle) * rNorm;
+        const sz = Math.sin(currentAngle) * rNorm;
+        const sy = (theta / maxTheta - 0.5) * sphereRadius * 0.45;
+
+        // Apply pitch rotation
+        const px2 = sx;
+        const pz1 = sz * cosX + sy * sinX;
+        const py2 = sy * cosX - sz * sinX;
+
+        const pScale = fov / (fov + pz1 + zOffset);
+        const scrX = cx + px2 * pScale;
+        const scrY = cy + py2 * pScale;
+
+        if (firstPoint) {
+          ctx.moveTo(scrX, scrY);
+          firstPoint = false;
+        } else {
+          ctx.lineTo(scrX, scrY);
+        }
+      }
+      ctx.strokeStyle = GOLD_HEX;
+      ctx.lineWidth = 1.1;
+      ctx.globalAlpha = 0.14 * (activeFocusHub !== null ? 0.4 : 1);
+      ctx.stroke();
+
+      // Golden spiral pulse indicator traveling continuously along the spiral
+      if (!reducedMotion) {
+        const pulseCycle = (autoYaw * 2.8) % 1;
+        const pulseTheta = pulseCycle * maxTheta;
+        const pRNorm = Math.pow(phi, (pulseTheta - maxTheta) * 0.62) * goldenR;
+        const pAngle = pulseTheta + totalYaw * 0.65;
+        const psx = Math.cos(pAngle) * pRNorm;
+        const psz = Math.sin(pAngle) * pRNorm;
+        const psy = (pulseTheta / maxTheta - 0.5) * sphereRadius * 0.45;
+
+        const ppz1 = psz * cosX + psy * sinX;
+        const ppy2 = psy * cosX - psz * sinX;
+        const ppScale = fov / (fov + ppz1 + zOffset);
+        const pScrX = cx + psx * ppScale;
+        const pScrY = cy + ppy2 * ppScale;
+
+        ctx.fillStyle = GOLD_HEX;
+        ctx.globalAlpha = 0.55 * (activeFocusHub !== null ? 0.3 : 1);
+        ctx.beginPath();
+        ctx.arc(pScrX, pScrY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
       // 1. Draw near-neighbour edges (ink at 10–18% opacity, dimmed when a hub is focused)
       ctx.strokeStyle = INK_HEX;
       ctx.lineWidth = 0.85;
@@ -434,10 +537,6 @@ export function InteractiveNeuralMotion() {
       }
 
       // 3. Draw nodes back-to-front
-      ctx.font = '500 11.5px "Inter", system-ui, sans-serif';
-      ctx.textBaseline = "middle";
-      ctx.lineJoin = "round";
-
       for (let orderIdx = 0; orderIdx < nodeCount; orderIdx++) {
         const i = drawOrder[orderIdx];
         const hubIdx = nodeHubIdx[i];
@@ -485,20 +584,83 @@ export function InteractiveNeuralMotion() {
         ctx.beginPath();
         ctx.arc(x, y, baseR, 0, Math.PI * 2);
         ctx.fill();
+      }
 
-        // Label in high-contrast ink on cream halo
+      // 4. Draw non-overlapping hub labels (front-facing hubs first; focused hub always drawn)
+      for (let i = 1; i < HUB_PROJECTS.length; i++) {
+        const key = hubOrder[i];
+        const keyFocused = key === activeFocusHub;
+        const keyZ = projZ[hubNodeIndices[key]];
+        let j = i - 1;
+        while (j >= 0) {
+          const prev = hubOrder[j];
+          const prevFocused = prev === activeFocusHub;
+          if (prevFocused) break;
+          if (!keyFocused && projZ[hubNodeIndices[prev]] <= keyZ) break;
+          hubOrder[j + 1] = prev;
+          j--;
+        }
+        hubOrder[j + 1] = key;
+      }
+
+      ctx.font = '500 11.5px "Inter", system-ui, sans-serif';
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+
+      let drawnCount = 0;
+      for (let hIdx = 0; hIdx < HUB_PROJECTS.length; hIdx++) {
+        const hubIdx = hubOrder[hIdx];
+        const nIdx = hubNodeIndices[hubIdx];
+        const z = projZ[nIdx];
+        const isFocused = activeFocusHub === hubIdx;
+
+        // Only draw labels for hubs facing the viewer (or explicitly hovered/tapped)
+        if (!isFocused && z > 0) continue;
+
+        const x = projX[nIdx];
+        const y = projY[nIdx];
+        const scale = projScale[nIdx];
+        const depth = projDepth[nIdx];
+        const baseR = (isFocused ? 7.2 : 4.8 + depth * 1.4) * scale;
+        const ringR = baseR + (isFocused ? 4.8 : 3.2);
+
+        const placeRight = x >= cx;
+        const lx = placeRight ? x + ringR + 7 : x - ringR - 7;
+        const w = hubLabelWidths[hubIdx];
+        const bx1 = (placeRight ? lx : lx - w) - 6;
+        const bx2 = (placeRight ? lx + w : lx) + 6;
+        const by1 = y - 10;
+        const by2 = y + 10;
+
+        let overlaps = false;
+        if (!isFocused) {
+          for (let d = 0; d < drawnCount; d++) {
+            const box = drawnLabelBoxes[d];
+            if (!(bx2 < box.x1 || bx1 > box.x2 || by2 < box.y1 || by1 > box.y2)) {
+              overlaps = true;
+              break;
+            }
+          }
+        }
+        if (overlaps) continue;
+
+        const slot = drawnLabelBoxes[drawnCount++];
+        slot.x1 = bx1;
+        slot.y1 = by1;
+        slot.x2 = bx2;
+        slot.y2 = by2;
+
+        const isDimmed = activeFocusHub !== null && !isFocused;
         const label = HUB_PROJECTS[hubIdx].name;
-        const placeLeft = x > cx + sphereRadius * 0.45;
-        const lx = placeLeft ? x - ringR - 7 : x + ringR + 7;
-        ctx.textAlign = placeLeft ? "right" : "left";
+        ctx.textAlign = placeRight ? "left" : "right";
 
         ctx.strokeStyle = CREAM_HEX;
         ctx.lineWidth = 3.5;
-        ctx.globalAlpha = isDimmed ? 0.3 : 0.92;
+        ctx.globalAlpha = isDimmed ? 0.3 : 0.94;
         ctx.strokeText(label, lx, y);
 
         ctx.fillStyle = INK_HEX;
-        ctx.globalAlpha = isDimmed ? 0.28 : isFocused ? 1 : 0.58 + depth * 0.42;
+        ctx.globalAlpha = isDimmed ? 0.28 : isFocused ? 1 : 0.65 + depth * 0.35;
         ctx.fillText(label, lx, y);
       }
 
@@ -835,23 +997,30 @@ export function InteractiveNeuralMotion() {
           right: 0,
           textAlign: "center",
           pointerEvents: "none",
+          display: "flex",
+          justifyContent: "center",
+          gap: "8px",
+          alignItems: "center",
         }}
       >
         <span
           style={{
             fontFamily: "var(--font-mono)",
-            fontSize: "11px",
-            color: "#6B665E",
-            backgroundColor: "rgba(247, 243, 236, 0.9)",
-            padding: "4px 12px",
+            fontSize: "10.5px",
+            color: "#8C857B",
+            backgroundColor: "rgba(247, 243, 236, 0.92)",
+            padding: "3px 10px",
             borderRadius: "100px",
             border: "1px solid var(--border)",
-            letterSpacing: "0.2px",
+            letterSpacing: "0.4px",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
           }}
         >
-          {isTouchDevice
-            ? "Drag to rotate · Tap a node to inspect"
-            : "Move cursor to tilt · Hover a node to inspect"}
+          <span style={{ color: GOLD_HEX, fontWeight: "700" }}>φ ≈ 1.618</span>
+          <span>·</span>
+          <span>{isTouchDevice ? "Drag to rotate · Tap node" : "Tilt cursor · Hover node"}</span>
         </span>
       </div>
 

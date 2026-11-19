@@ -56,7 +56,7 @@ export default function Blog() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <div style={{ maxWidth: "var(--max-width)", margin: "0 auto", padding: "80px 24px 64px" }}>
+      <div style={{ maxWidth: "var(--max-width)", margin: "0 auto", padding: "clamp(48px, 7vw, 80px) 16px 64px" }}>
         {/* Header */}
         <div style={{ marginBottom: "48px", borderBottom: "1px solid var(--border)", paddingBottom: "32px" }}>
           <p
@@ -84,7 +84,7 @@ export default function Blog() {
           >
             AI Engineering Hub
           </h1>
-          <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "680px", lineHeight: "1.7" }}>
+          <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "68ch", lineHeight: "1.7" }}>
             Real-world tutorials on LangGraph multi-agent systems, AWS Bedrock, Python 3.14 free-threading,
             RAG retrieval pipelines, and honest roadmaps for aspiring AI engineers.
           </p>
@@ -101,6 +101,9 @@ export default function Blog() {
         >
           {/* Search Input */}
           <div style={{ position: "relative", maxWidth: "420px", width: "100%" }}>
+            <label htmlFor="blog-search-input" className="sr-only">
+              Search articles
+            </label>
             <Search
               size={16}
               style={{
@@ -112,6 +115,7 @@ export default function Blog() {
               }}
             />
             <input
+              id="blog-search-input"
               type="text"
               value={search}
               onChange={(e) => {
@@ -121,8 +125,9 @@ export default function Blog() {
               placeholder="Search by topic, keyword, or technology..."
               style={{
                 width: "100%",
-                padding: "10px 38px 10px 40px",
-                fontSize: "13px",
+                minHeight: "44px",
+                padding: "10px 44px 10px 40px",
+                fontSize: "16px",
                 background: "var(--bg-1)",
                 border: "1px solid var(--border)",
                 borderRadius: "6px",
@@ -137,16 +142,21 @@ export default function Blog() {
                 aria-label="Clear search"
                 style={{
                   position: "absolute",
-                  right: "12px",
+                  right: "2px",
                   top: "50%",
                   transform: "translateY(-50%)",
+                  minWidth: "40px",
+                  minHeight: "40px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   background: "transparent",
                   border: "none",
                   color: "var(--text-3)",
                   cursor: "pointer",
                 }}
               >
-                <X size={14} />
+                <X size={16} />
               </button>
             )}
           </div>
@@ -156,15 +166,17 @@ export default function Blog() {
             {CATEGORIES.map((c) => (
               <button
                 key={c}
+                type="button"
                 onClick={() => {
                   setCat(c);
                   setPage(1);
                 }}
                 style={{
-                  padding: "6px 16px",
-                  fontSize: "13px",
+                  minHeight: "44px",
+                  padding: "8px 16px",
+                  fontSize: "14px",
                   fontWeight: "500",
-                  borderRadius: "4px",
+                  borderRadius: "6px",
                   border: `1px solid ${cat === c ? "var(--accent)" : "var(--border)"}`,
                   backgroundColor: cat === c ? "rgba(200, 169, 110, 0.15)" : "var(--bg-1)",
                   color: cat === c ? "var(--accent)" : "var(--text-2)",

@@ -111,7 +111,7 @@ export function AIProblemAnalyzer() {
       style={{
         borderBottom: "1px solid var(--border)",
         backgroundColor: "#FAF7F2",
-        padding: "80px 24px",
+        padding: "clamp(48px, 7vw, 80px) 16px",
       }}
     >
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
@@ -178,14 +178,14 @@ export function AIProblemAnalyzer() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1.35fr",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.35fr)",
             gap: "28px",
             alignItems: "start",
           }}
           className="flagship-grid"
         >
           {/* Left Column: Problem Selector Pills */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px", minWidth: 0 }}>
             {BOTTLENECKS.map((item, idx) => {
               const isSelected = item.id === selectedId;
               return (
@@ -263,8 +263,9 @@ export function AIProblemAnalyzer() {
                 backgroundColor: "#FFFFFF",
                 borderRadius: "16px",
                 border: "1px solid var(--border)",
-                padding: "32px",
+                padding: "clamp(20px, 4vw, 32px)",
                 boxShadow: "0 12px 32px rgba(21, 21, 21, 0.06)",
+                minWidth: 0,
               }}
             >
               {/* Top Tag & Turnaround */}

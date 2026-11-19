@@ -21,15 +21,15 @@ const Privacy = () => (
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
 
-    <div className="container py-20 max-w-3xl">
-      <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-      <p className="text-muted-foreground mb-10 text-sm">
+    <div className="container py-12 sm:py-20 max-w-3xl px-4 sm:px-6 break-words">
+      <h1 className="text-[clamp(28px,5vw,42px)] font-bold mb-2">Privacy Policy</h1>
+      <p className="text-muted-foreground mb-10 text-base">
         Last updated: {new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}
       </p>
 
-      <div className="space-y-10 text-muted-foreground leading-relaxed">
+      <div className="space-y-10 text-muted-foreground text-base leading-relaxed max-w-[68ch]">
         <section>
-          <h2 className="text-xl font-semibold text-foreground mb-3">1. Introduction</h2>
+          <h2 className="text-[clamp(20px,3vw,24px)] font-semibold text-foreground mb-3">1. Introduction</h2>
           <p>
             Welcome to <strong className="text-foreground">Adithya AI Hub</strong> ("Site", "we",
             "us", or "our"). This Privacy Policy explains how we collect, use, and protect

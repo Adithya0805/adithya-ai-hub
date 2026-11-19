@@ -89,7 +89,7 @@ export function PersonalNote() {
             }}
           >
             <p>
-              I started building AI systems from <strong>Ambur, Tamil Nadu</strong> with a quiet, stubborn belief:
+              I started building AI systems from <strong>Tamil Nadu, India</strong> with a quiet, stubborn belief:
               technology is only worth building if it genuinely protects, uplifts, or creates real livelihoods for real people.
             </p>
             <p>
@@ -211,7 +211,7 @@ export function PersonalNote() {
                   Current Headquarters
                 </p>
                 <p style={{ fontSize: "14px", fontWeight: "600", color: "var(--text-1)", margin: "2px 0 0" }}>
-                  Ambur, Tamil Nadu, India (12.79° N, 78.71° E)
+                  Tamil Nadu, India
                 </p>
                 <p style={{ fontSize: "12px", color: "var(--text-3)", margin: "2px 0 0" }}>
                   Working with teams across India, USA, and remote global hubs.

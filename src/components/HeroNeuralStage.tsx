@@ -69,7 +69,7 @@ const SYSTEMS: SystemPreview[] = [
     id: "leathers",
     name: "03. Artisanal D2C Pipeline",
     shortTag: "Dino Leathers",
-    badge: "Live Client Deployment · Ambur",
+    badge: "Live Client Deployment · Tamil Nadu",
     brandColor: "#5C2C16",
     accentBg: "#35190C",
     headline: "High-Resolution Catalog & Instant WhatsApp Checkout",

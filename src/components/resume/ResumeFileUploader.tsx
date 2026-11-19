@@ -397,17 +397,19 @@ export function ResumeFileUploader({
 
           {parseError && (
             <div
+              role="alert"
               style={{
                 marginTop: "12px",
-                padding: "10px 14px",
-                background: "rgba(248, 113, 113, 0.1)",
-                border: "1px solid rgba(248, 113, 113, 0.3)",
+                padding: "12px 14px",
+                background: "rgba(220, 38, 38, 0.08)",
+                border: "1px solid rgba(220, 38, 38, 0.25)",
                 borderRadius: "6px",
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
-                color: "#f87171",
-                fontSize: "13px",
+                color: "#b91c1c",
+                fontSize: "14px",
+                fontWeight: "500",
               }}
             >
               <AlertCircle size={16} />
@@ -420,7 +422,11 @@ export function ResumeFileUploader({
       {/* PLAIN TEXT TAB CONTENT */}
       {activeTab === "paste" && (
         <div>
+          <label htmlFor="ats-resume-raw-text" className="sr-only">
+            Paste your full resume text
+          </label>
           <textarea
+            id="ats-resume-raw-text"
             value={rawText}
             onChange={(e) => {
               onRawTextChange(e.target.value);
@@ -435,12 +441,13 @@ export function ResumeFileUploader({
               border: "1px solid var(--border)",
               borderRadius: "8px",
               color: "var(--text-1)",
-              fontSize: "13px",
+              fontSize: "16px",
               lineHeight: "1.65",
               resize: "vertical",
               outline: "none",
               fontFamily: "var(--font-mono)",
               boxSizing: "border-box",
+              scrollMarginBottom: "96px",
               transition: "border-color 0.2s",
             }}
             onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}

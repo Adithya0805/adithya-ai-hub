@@ -48,7 +48,7 @@ export default function About() {
         <title>About Adithya Kuppusamy — AI Engineer</title>
         <meta
           name="description"
-          content="AI & Data Science graduate from Ambur, Tamil Nadu. Building real AI systems with LangGraph, RAG, and AWS Bedrock."
+          content="AI & Data Science graduate from Tamil Nadu, India. Building real AI systems with LangGraph, RAG, and AWS Bedrock."
         />
       </Helmet>
 
@@ -57,28 +57,28 @@ export default function About() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
       >
-        <div style={{ maxWidth: 'var(--max)', margin: '0 auto', padding: '120px 32px' }}>
+        <div style={{ maxWidth: 'var(--max)', margin: '0 auto', padding: 'clamp(48px, 8vw, 120px) 16px' }}>
 
         {/* ── Identity + Bio ────────────────────────────────────────── */}
         <div style={{
-          display: 'grid', gridTemplateColumns: '1fr 2fr',
-          gap: '80px', alignItems: 'start',
-          borderBottom: '1px solid var(--border)', paddingBottom: '80px',
-          marginBottom: '80px'
+          display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
+          gap: 'clamp(32px, 6vw, 80px)', alignItems: 'start',
+          borderBottom: '1px solid var(--border)', paddingBottom: 'clamp(40px, 6vw, 80px)',
+          marginBottom: 'clamp(40px, 6vw, 80px)'
         }} className="flagship-grid">
 
           {/* Left — identity */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div style={{ marginBottom: '24px' }}>
               <Logo variant="mark-only" size="lg" linkToHome={false} />
             </div>
             <h1 style={{
-              fontFamily: 'var(--font-serif)', fontSize: '32px',
+              fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 5vw, 40px)',
               fontWeight: '400', letterSpacing: '-0.5px', marginBottom: '8px',
               color: 'var(--text-1)'
             }}>Adithya Kuppusamy</h1>
-            <p style={{ fontSize: '14px', color: 'var(--text-2)', marginBottom: '32px' }}>
-              AI Engineer · Ambur, Tamil Nadu
+            <p style={{ fontSize: '16px', color: 'var(--text-2)', marginBottom: '28px' }}>
+              AI Engineer · Tamil Nadu, India
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
               {links.map(link => (
@@ -88,7 +88,8 @@ export default function About() {
                   target={link.href.startsWith('http') ? '_blank' : undefined}
                   rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
                   style={{
-                    fontSize: '13px', color: 'var(--text-2)',
+                    minHeight: '44px',
+                    fontSize: '14px', color: 'var(--text-2)',
                     textDecoration: 'none', display: 'flex',
                     justifyContent: 'space-between', alignItems: 'center',
                     padding: '10px 0', borderBottom: '1px solid var(--border)'
@@ -101,27 +102,27 @@ export default function About() {
           </div>
 
           {/* Right — bio */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <p style={{
-              fontFamily: 'var(--font-serif)', fontSize: '22px',
-              lineHeight: '1.6', color: 'var(--text-1)', marginBottom: '32px',
-              fontWeight: '400'
+              fontFamily: 'var(--font-serif)', fontSize: 'clamp(20px, 3vw, 24px)',
+              lineHeight: '1.55', color: 'var(--text-1)', marginBottom: '28px',
+              fontWeight: '400', maxWidth: '68ch'
             }}>
               I build AI systems that solve real problems —
               not demos, not tutorials, not toy projects.
             </p>
             <p style={{
               fontSize: '16px', color: 'var(--text-2)',
-              lineHeight: '1.9', marginBottom: '24px'
+              lineHeight: '1.85', marginBottom: '24px', maxWidth: '68ch'
             }}>
               I am a 2025 B.Tech graduate in AI & Data Science from Tamil Nadu.
-              I grew up in Ambur — a town known for leather, not software engineers.
+              I grew up in a small town in Tamil Nadu known for its leather industry, not software engineers.
               Every project I have built started from a real gap I personally witnessed:
               patients getting wrong health information, property buyers with no tools,
               Tamil Nadu citizens unable to navigate government schemes.
             </p>
             <p style={{
-              fontSize: '16px', color: 'var(--text-2)', lineHeight: '1.9'
+              fontSize: '16px', color: 'var(--text-2)', lineHeight: '1.85', maxWidth: '68ch'
             }}>
               Through FutureLogic AI, I also freelance — building production platforms
               for Tamil Nadu businesses that need real digital infrastructure, not
@@ -132,13 +133,13 @@ export default function About() {
         </div>
 
         {/* ── Builder Journey Timeline ──────────────────────────────── */}
-        <div style={{ marginBottom: '80px', borderBottom: '1px solid var(--border)', paddingBottom: '64px' }}>
+        <div style={{ marginBottom: 'clamp(40px, 6vw, 80px)', borderBottom: '1px solid var(--border)', paddingBottom: 'clamp(36px, 5vw, 64px)' }}>
           <p style={{
             fontSize: '11px', color: 'var(--accent)',
             letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '16px', fontWeight: '600'
           }}>Career Evolution</p>
           <h2 style={{
-            fontFamily: 'var(--font-serif)', fontSize: '32px',
+            fontFamily: 'var(--font-serif)', fontSize: 'clamp(26px, 4vw, 34px)',
             fontWeight: '400', letterSpacing: '-0.5px', marginBottom: '32px',
             color: 'var(--text-1)'
           }}>The Builder Journey (2021–2026)</h2>

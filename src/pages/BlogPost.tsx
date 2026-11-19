@@ -57,10 +57,6 @@ export default function BlogPost() {
     },
     keywords: post.tags.join(", "),
     inLanguage: "en-IN",
-    locationCreated: {
-      "@type": "Place",
-      name: "Ambur, Tamil Nadu, India",
-    },
   };
 
   return (
@@ -102,13 +98,13 @@ export default function BlogPost() {
         style={{
           maxWidth: "var(--content-width)",
           margin: "0 auto",
-          padding: "64px 24px 80px",
+          padding: "clamp(36px, 6vw, 64px) 16px 80px",
         }}
       >
         {/* Breadcrumb */}
         <nav
           style={{
-            marginBottom: "32px",
+            marginBottom: "28px",
             display: "flex",
             alignItems: "center",
             flexWrap: "wrap",
@@ -118,8 +114,9 @@ export default function BlogPost() {
           <Link
             to="/blog"
             style={{
+              minHeight: "44px",
               color: "var(--text-muted)",
-              fontSize: "13px",
+              fontSize: "14px",
               textDecoration: "none",
               display: "inline-flex",
               alignItems: "center",
@@ -210,25 +207,26 @@ export default function BlogPost() {
           </div>
 
           {/* Social share actions */}
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <button
               type="button"
               onClick={handleCopyLink}
               title="Copy article link"
               style={{
+                minHeight: "44px",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
                 background: "var(--bg-2)",
                 border: "1px solid var(--border)",
                 color: "var(--text-2)",
-                borderRadius: "4px",
-                padding: "6px 12px",
-                fontSize: "12px",
+                borderRadius: "6px",
+                padding: "8px 14px",
+                fontSize: "13px",
                 cursor: "pointer",
               }}
             >
-              {copied ? <Check size={13} style={{ color: "#4ade80" }} /> : <Copy size={13} />}
+              {copied ? <Check size={14} style={{ color: "#4ade80" }} /> : <Copy size={14} />}
               {copied ? "Link Copied" : "Share"}
             </button>
             <a
@@ -238,40 +236,44 @@ export default function BlogPost() {
               target="_blank"
               rel="noopener noreferrer"
               title="Share on X"
+              aria-label="Share on X"
               style={{
+                minWidth: "44px",
+                minHeight: "44px",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
                 background: "var(--bg-2)",
                 border: "1px solid var(--border)",
                 color: "var(--text-2)",
-                borderRadius: "4px",
-                padding: "6px 10px",
+                borderRadius: "6px",
                 fontSize: "12px",
                 textDecoration: "none",
               }}
             >
-              <Twitter size={14} />
+              <Twitter size={15} />
             </a>
             <a
               href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
               title="Share on LinkedIn"
+              aria-label="Share on LinkedIn"
               style={{
+                minWidth: "44px",
+                minHeight: "44px",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
                 background: "var(--bg-2)",
                 border: "1px solid var(--border)",
                 color: "var(--text-2)",
-                borderRadius: "4px",
-                padding: "6px 10px",
+                borderRadius: "6px",
                 fontSize: "12px",
                 textDecoration: "none",
               }}
             >
-              <Linkedin size={14} />
+              <Linkedin size={15} />
             </a>
           </div>
         </div>
@@ -293,6 +295,10 @@ export default function BlogPost() {
               post.coverImage ||
               `/blog/cover_${post.category.toLowerCase().replace(/ /g, "_")}.jpg`
             }
+            width={1376}
+            height={768}
+            loading="eager"
+            decoding="async"
             onError={(e) => {
               e.currentTarget.src = "/blog/cover_machine_learning.jpg";
             }}
@@ -334,7 +340,7 @@ export default function BlogPost() {
               marginBottom: "20px",
             }}
           >
-            AI & Data Science Engineer from Ambur, Tamil Nadu. Building production AI systems with
+            AI & Data Science Engineer from Tamil Nadu, India. Building production AI systems with
             LangGraph, Pinecone, and AWS Bedrock. Writing weekly in public about ML architectures,
             freelance projects, and honest career roadmaps for students.
           </p>

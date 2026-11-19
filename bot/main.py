@@ -182,7 +182,7 @@ human and trustworthy. No AI writes "what I got wrong."</p>
   <li>Specific actionable point 3</li>
 </ul>
 
-<p><em>— Adithya, Ambur, Tamil Nadu. Building real AI systems while job hunting.
+<p><em>— Adithya, Tamil Nadu. Building real AI systems while job hunting.
 Follow for weekly posts: adithyaai.is-cool.dev</em></p>
 
 SEO RULES:

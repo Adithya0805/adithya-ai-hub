@@ -48,7 +48,7 @@ Return ONLY this JSON structure:
     "header": {
       "fullName": "<Candidate Name>",
       "jobTitle": "<Role headline, e.g. Software & AI Engineer>",
-      "location": "<e.g. Ambur, Tamil Nadu, India>",
+      "location": "<e.g. Tamil Nadu, India>",
       "phone": "<e.g. +91 8825714576>",
       "email": "<email>",
       "linkedin": "<linkedin if present>",

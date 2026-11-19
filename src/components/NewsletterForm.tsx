@@ -72,56 +72,70 @@ export function NewsletterForm({ compact = false }: NewsletterFormProps) {
 
   if (compact) {
     return (
-      <div style={{ maxWidth: '360px' }}>
-        <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px' }}>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            required
-            style={{
-              flex: 1,
-              padding: '10px 14px',
-              fontSize: '13px',
-              border: '1px solid var(--border)',
-              borderRadius: '4px',
-              backgroundColor: 'var(--bg-secondary)',
-              color: 'var(--text-primary)',
-              outline: 'none'
-            }}
-          />
-          <button
-            type="submit"
-            disabled={status === 'loading'}
-            style={{
-              padding: '10px 18px',
-              fontSize: '13px',
-              fontWeight: '600',
-              color: 'var(--bg-primary)',
-              backgroundColor: 'var(--text-primary)',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer'
-            }}
+      <div style={{ width: '100%', maxWidth: '400px' }}>
+        <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '8px', textAlign: 'left' }}>
+          <label
+            htmlFor="newsletter-email-compact"
+            style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-1)' }}
           >
-            {status === 'loading' ? '...' : 'Subscribe'}
-          </button>
+            Email address
+          </label>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <input
+              id="newsletter-email-compact"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              required
+              style={{
+                flex: '1 1 200px',
+                minWidth: 0,
+                minHeight: '44px',
+                padding: '10px 14px',
+                fontSize: '16px',
+                border: '1px solid var(--border)',
+                borderRadius: '6px',
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--text-primary)',
+                outline: 'none',
+                scrollMarginBottom: '96px',
+              }}
+            />
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              style={{
+                minHeight: '44px',
+                padding: '10px 18px',
+                fontSize: '14px',
+                fontWeight: '600',
+                color: 'var(--bg-primary)',
+                backgroundColor: 'var(--text-primary)',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                scrollMarginBottom: '96px',
+              }}
+            >
+              {status === 'loading' ? '...' : 'Subscribe'}
+            </button>
+          </div>
         </form>
         {alreadySubscribed && status === 'idle' && (
-          <p style={{ color: 'var(--accent)', fontSize: '11.5px', marginTop: '6px' }}>
+          <p style={{ color: 'var(--accent)', fontSize: '13px', marginTop: '8px' }}>
             ✓ Subscribed — All tools unlocked
           </p>
         )}
         {status === 'success' && (
           <div>
-            <p style={{ color: '#2d7a2d', fontSize: '13px', marginTop: '8px' }}>
+            <p style={{ color: '#15803d', fontSize: '14px', marginTop: '8px', fontWeight: 500 }}>
               ✓ Subscribed! Check your inbox for a welcome email.
             </p>
           </div>
         )}
         {status === 'error' && (
-          <p style={{ color: '#c0392b', fontSize: '13px', marginTop: '8px' }}>
+          <p role="alert" style={{ color: '#b91c1c', fontSize: '14px', marginTop: '8px', fontWeight: 500 }}>
             {errorMsg}
           </p>
         )}
@@ -154,7 +168,7 @@ export function NewsletterForm({ compact = false }: NewsletterFormProps) {
 
         <h2 style={{
           fontFamily: 'var(--font-serif)',
-          fontSize: '32px',
+          fontSize: 'clamp(26px, 4.5vw, 34px)',
           fontWeight: '700',
           color: 'var(--text-primary)',
           lineHeight: '1.2',
@@ -165,56 +179,72 @@ export function NewsletterForm({ compact = false }: NewsletterFormProps) {
         </h2>
 
         <p style={{
-          fontSize: '15px',
+          fontSize: '16px',
           color: 'var(--text-secondary)',
           lineHeight: '1.7',
-          marginBottom: '32px'
+          maxWidth: '68ch',
+          margin: '0 auto 32px'
         }}>
           One email when I publish a new post. ML tutorials, career insights,
           project breakdowns. No spam. Unsubscribe any time.
         </p>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} style={{
+        <form onSubmit={handleSubmit} noValidate style={{
           display: 'flex',
-          gap: '12px',
-          maxWidth: '400px',
-          margin: '0 auto'
-        }} className="newsletter-form">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            required
-            style={{
-              flex: 1,
-              padding: '12px 16px',
-              fontSize: '14px',
-              border: '1px solid var(--border)',
-              borderRadius: '4px',
-              backgroundColor: 'var(--bg-secondary)',
-              color: 'var(--text-primary)',
-              outline: 'none'
-            }}
-          />
-          <button
-            type="submit"
-            disabled={status === 'loading'}
-            style={{
-              padding: '12px 24px',
-              fontSize: '14px',
-              fontWeight: '600',
-              color: 'var(--bg-primary)',
-              backgroundColor: 'var(--text-primary)',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap'
-            }}
+          flexDirection: 'column',
+          gap: '10px',
+          maxWidth: '420px',
+          margin: '0 auto',
+          textAlign: 'left'
+        }}>
+          <label
+            htmlFor="newsletter-email-full"
+            style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}
           >
-            {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
-          </button>
+            Email address
+          </label>
+          <div style={{ display: 'flex', gap: '12px' }} className="newsletter-form">
+            <input
+              id="newsletter-email-full"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              required
+              style={{
+                flex: 1,
+                minHeight: '46px',
+                padding: '12px 16px',
+                fontSize: '16px',
+                border: '1px solid var(--border)',
+                borderRadius: '6px',
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--text-primary)',
+                outline: 'none',
+                scrollMarginBottom: '96px',
+              }}
+            />
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              style={{
+                minHeight: '46px',
+                padding: '12px 24px',
+                fontSize: '15px',
+                fontWeight: '600',
+                color: 'var(--bg-primary)',
+                backgroundColor: 'var(--text-primary)',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                scrollMarginBottom: '96px',
+              }}
+            >
+              {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
+            </button>
+          </div>
         </form>
 
         {alreadySubscribed && status === 'idle' && (

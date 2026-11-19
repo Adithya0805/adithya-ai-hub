@@ -111,7 +111,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           </tr>
           <tr>
             <td style="border-top:1px solid #26262a;padding-top:20px;font-size:12px;color:#64748b;">
-              Adithya Kuppusamy · AI Engineer · Ambur, Tamil Nadu<br />
+              Adithya Kuppusamy · AI Engineer · Tamil Nadu, India<br />
               <a href="https://adithya-ai-hub.vercel.app" style="color:#c8a96e;text-decoration:none;">adithya-ai-hub.vercel.app</a>
             </td>
           </tr>

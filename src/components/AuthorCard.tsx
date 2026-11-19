@@ -19,7 +19,7 @@ export function AuthorCard() {
           </span>
         </div>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          B.Tech AI &amp; Data Science graduate from Ambur, Tamil Nadu (CGPA 8.5). I build production
+          B.Tech AI &amp; Data Science graduate from Tamil Nadu, India (CGPA 8.5). I build production
           ML systems — from multi-agent clinical AI to real estate intelligence platforms. Writing
           here to document what I learn and help other Tamil Nadu engineers break into AI roles.
         </p>

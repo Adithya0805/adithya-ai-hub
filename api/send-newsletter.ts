@@ -124,7 +124,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           <!-- Footer -->
           <tr>
             <td style="border-top:1px solid #26262a;padding-top:24px;font-size:12px;color:#64748b;line-height:1.6;">
-              <p style="margin:0 0 6px;color:#94a3b8;"><strong>Adithya Kuppusamy</strong> · AI Engineer · Ambur, Tamil Nadu</p>
+              <p style="margin:0 0 6px;color:#94a3b8;"><strong>Adithya Kuppusamy</strong> · AI Engineer · Tamil Nadu, India</p>
               <p style="margin:0;">
                 <a href="https://adithya-ai-hub.vercel.app" style="color:#c8a96e;text-decoration:none;">adithya-ai-hub.vercel.app</a>
                 &nbsp;·&nbsp;

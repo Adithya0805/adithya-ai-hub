@@ -367,16 +367,16 @@ export function useDataFetch<T>(url: string) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
           gap: "16px",
         }}
       >
         {/* Preset Selector */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <label style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px", display: "block", marginBottom: "8px" }}>
             1. Select Real-World Domain Preset
           </label>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 130px), 1fr))", gap: "8px" }}>
             {(Object.keys(PRESETS) as DomainPreset[]).map((key) => {
               const p = PRESETS[key];
               const isSelected = selectedPreset === key;
@@ -408,11 +408,11 @@ export function useDataFetch<T>(url: string) {
         </div>
 
         {/* Framework Selector */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <label style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px", display: "block", marginBottom: "8px" }}>
             2. Choose Model Architecture Framework
           </label>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 130px), 1fr))", gap: "8px" }}>
             {[
               { id: "anthropic" as Framework, label: "Anthropic Claude XML", note: "XML reasoning & thinking" },
               { id: "openai" as Framework, label: "OpenAI JSON Schema", note: "Strict typed JSON format" },
@@ -548,7 +548,7 @@ export function useDataFetch<T>(url: string) {
           padding: "20px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Sparkles size={16} style={{ color: "var(--accent)" }} />
             <h5 style={{ fontSize: "14px", fontWeight: "600", color: "var(--text-1)" }}>
@@ -560,20 +560,26 @@ export function useDataFetch<T>(url: string) {
           </span>
         </div>
 
-        <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
+          <label htmlFor="prompt-studio-test-input" className="sr-only">
+            Sample test query
+          </label>
           <input
+            id="prompt-studio-test-input"
             type="text"
             value={testInput}
             onChange={(e) => setTestInput(e.target.value)}
             placeholder="Type a sample test query..."
             style={{
-              flex: 1,
+              flex: "1 1 200px",
+              minWidth: 0,
+              minHeight: "44px",
               padding: "10px 14px",
               background: "var(--bg-1)",
               border: "1px solid var(--border)",
               borderRadius: "6px",
               color: "var(--text-1)",
-              fontSize: "13px",
+              fontSize: "16px",
               outline: "none",
             }}
           />
@@ -582,6 +588,7 @@ export function useDataFetch<T>(url: string) {
             onClick={handleSimulate}
             disabled={isSimulating || !testInput.trim()}
             style={{
+              minHeight: "44px",
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
@@ -590,7 +597,7 @@ export function useDataFetch<T>(url: string) {
               color: "#0a0a0a",
               border: "none",
               borderRadius: "6px",
-              fontSize: "13px",
+              fontSize: "14px",
               fontWeight: "600",
               cursor: isSimulating ? "not-allowed" : "pointer",
               opacity: isSimulating ? 0.7 : 1,

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { GraduationCap, Brain, Cloud, Award, Sparkles, Rocket } from "lucide-react";
 
 interface Milestone {
@@ -14,8 +15,8 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     year: "2021",
-    title: "B.Tech AI & Data Science Start (Ambur → Coimbatore)",
-    detail: "Began B.Tech at Dhanalakshmi Srinivasan College of Engineering. Moving from Ambur, Tamil Nadu with high ambitions and a clean slate. Dedicated nights to self-learning, coding fundamentals, and data structures.",
+    title: "B.Tech AI & Data Science Start (Tamil Nadu → Coimbatore)",
+    detail: "Began B.Tech at Dhanalakshmi Srinivasan College of Engineering. Moving across Tamil Nadu with high ambitions and a clean slate. Dedicated nights to self-learning, coding fundamentals, and data structures.",
     quote: "Roadmap truth: Tier-3 college students don't need elite pedigree; we need relentless curiosity and GitHub commits.",
     type: "edu",
     metrics: "Coimbatore · India",
@@ -65,10 +66,15 @@ interface TimelineItemProps {
 }
 
 function TimelineItem({ item, index }: TimelineItemProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const [isVisible, setIsVisible] = useState(Boolean(shouldReduceMotion));
   const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (shouldReduceMotion) {
+      setIsVisible(true);
+      return;
+    }
     const currentRef = elementRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -91,12 +97,14 @@ function TimelineItem({ item, index }: TimelineItemProps) {
         observer.unobserve(currentRef);
       }
     };
-  }, []);
+  }, [shouldReduceMotion]);
 
   return (
     <div
       ref={elementRef}
-      className={`relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start transition-all duration-1000 transform ${
+      className={`relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start ${
+        shouldReduceMotion ? "" : "transition-all duration-1000 transform"
+      } ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
       }`}
     >
@@ -148,7 +156,7 @@ function TimelineItem({ item, index }: TimelineItemProps) {
           </div>
 
           {/* Core explanation */}
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground max-w-[68ch]">
             {item.detail}
           </p>
 

@@ -434,7 +434,7 @@ sys.stderr = __sys_stderr_backup__
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
           gap: "14px",
           marginBottom: "24px"
         }}
@@ -488,7 +488,7 @@ sys.stderr = __sys_stderr_backup__
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(460px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
           gap: "20px",
           alignItems: "stretch"
         }}
@@ -501,18 +501,21 @@ sys.stderr = __sys_stderr_backup__
             borderRadius: "14px",
             display: "flex",
             flexDirection: "column",
-            overflow: "hidden"
+            overflow: "hidden",
+            minWidth: 0
           }}
         >
           {/* Editor Toolbar */}
           <div
             style={{
-              padding: "12px 18px",
+              padding: "12px 14px",
               background: "rgba(255, 255, 255, 0.02)",
               borderBottom: "1px solid var(--border)",
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "center"
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "8px"
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -522,7 +525,7 @@ sys.stderr = __sys_stderr_backup__
               </span>
             </div>
 
-            <div style={{ display: "flex", gap: "8px" }}>
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <button
                 onClick={handleCopy}
                 style={{
@@ -612,7 +615,7 @@ sys.stderr = __sys_stderr_backup__
                 outline: "none",
                 padding: "16px 20px",
                 fontFamily: "var(--font-mono)",
-                fontSize: "13px",
+                fontSize: "16px",
                 lineHeight: "1.65",
                 color: "#e2e8f0",
                 resize: "vertical"

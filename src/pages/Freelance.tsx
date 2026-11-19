@@ -230,7 +230,7 @@ export function Freelance() {
                 color: 'var(--text-1)'
               }}>Dino Leathers</h2>
               <p style={{ fontSize: '13px', color: 'var(--text-3)', marginBottom: '6px' }}>
-                Ambur, Tamil Nadu
+                Tamil Nadu, India
               </p>
               <p style={{ fontSize: '13px', color: 'var(--text-3)', marginBottom: '20px' }}>
                 D2C leather goods · Wallets & Belts
@@ -246,11 +246,11 @@ export function Freelance() {
                 fontSize: '14px', color: 'var(--text-2)',
                 lineHeight: '1.8', marginBottom: '32px'
               }}>
-                Mobile-first D2C e-commerce web app for an artisanal leather brand
-                from Ambur — the leather capital of Tamil Nadu. Built as a PWA
+                Mobile-first D2C e-commerce web app for a leather-goods brand in
+                Tamil Nadu. Built as a PWA
                 with a zero-cost WhatsApp checkout flow. Supabase backend with
                 product catalog, admin panel, image management, and a premium
-                quiet-luxury brand feel. Business model: local Ambur workshop
+                quiet-luxury brand feel. Business model: local workshop
                 products sold direct-to-consumer online — both retail and wholesale.
               </p>
 

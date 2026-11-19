@@ -28,7 +28,7 @@ export function parseRawResumeToDocument(rawText: string): ResumeDocument {
   // 1. Header extraction
   let fullName = "ADITHYA K";
   let jobTitle = "Software & AI Engineer";
-  let location = "Ambur, Tamil Nadu, India";
+  let location = "Tamil Nadu, India";
   let phone = "+91 8825714576";
   let email = "adithyaadhi0805@gmail.com";
   let linkedin = "LinkedIn";
@@ -255,7 +255,7 @@ export function parseRawResumeToDocument(rawText: string): ResumeDocument {
             {
               id: "edu-2",
               degree: "SSLC (2014 – 2021)",
-              institution: "Hindu Higher Secondary School, Ambur, TN",
+              institution: "Hindu Higher Secondary School, Tamil Nadu",
               gpaOrScore: "Score: 74%",
               year: "2014 – 2021",
             },

@@ -209,12 +209,12 @@ const Resources = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
       >
-        <div className="container py-20">
+        <div className="container py-12 sm:py-20 px-4 sm:px-6">
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <p className="text-sm text-primary font-medium uppercase tracking-wider">Resources</p>
-          <h1 className="mt-2 text-4xl md:text-5xl font-extrabold text-white">Free AI/ML Resources</h1>
-          <p className="mt-4 text-muted-foreground text-base md:text-lg leading-relaxed">
+          <h1 className="mt-2 text-[clamp(30px,5vw,48px)] font-extrabold text-foreground">Free AI/ML Resources</h1>
+          <p className="mt-4 text-muted-foreground text-base leading-relaxed max-w-[68ch]">
             {intro}
           </p>
         </div>
@@ -226,25 +226,25 @@ const Resources = () => {
             {categories.map((category) => (
               <section key={category.title} className="scroll-mt-20">
                 {/* Section header */}
-                <div className="flex items-center gap-3 mb-3 border-b border-border/60 pb-3">
+                <div className="flex flex-wrap items-center gap-3 mb-3 border-b border-border/60 pb-3">
                   <BookOpen className="w-5 h-5 text-primary shrink-0" />
-                  <h2 className="text-2xl font-bold text-white">{category.title}</h2>
+                  <h2 className="text-[clamp(20px,3.5vw,26px)] font-bold text-foreground">{category.title}</h2>
                   <span className="text-xs px-2.5 py-0.5 rounded-full bg-secondary border border-border text-muted-foreground font-mono">
                     {category.resources.length} items
                   </span>
                 </div>
-                <p className="text-muted-foreground mb-8 text-sm md:text-base leading-relaxed">
+                <p className="text-muted-foreground mb-8 text-base leading-relaxed max-w-[68ch]">
                   {category.description}
                 </p>
 
                 {/* Resource Cards Grid */}
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {category.resources.map((r) => {
                     const colors = tierColors[r.difficulty];
                     return (
                       <div
                         key={r.name}
-                        className={`flex flex-col justify-between p-6 rounded-2xl bg-card border ${colors.border} hover:shadow-glow hover:border-primary/40 transition-smooth`}
+                        className={`flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-card border ${colors.border} hover:shadow-glow hover:border-primary/40 transition-smooth min-w-0`}
                       >
                         <div className="space-y-4">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -256,23 +256,23 @@ const Resources = () => {
                                 {r.difficulty}
                               </span>
                               {r.free ? (
-                                <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/25 font-bold">
+                                <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-700 border border-green-500/25 font-bold">
                                   <CheckCircle className="w-2.5 h-2.5" /> Free
                                 </span>
                               ) : (
-                                <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/25 font-bold">
+                                <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/25 font-bold">
                                   <Lock className="w-2.5 h-2.5" /> Paid
                                 </span>
                               )}
                             </div>
                           </div>
 
-                          <h3 className="text-lg font-bold text-white group-hover:text-primary transition-smooth leading-snug">
+                          <h3 className="text-[clamp(18px,2.5vw,20px)] font-bold text-foreground group-hover:text-primary transition-smooth leading-snug">
                             {r.name}
                           </h3>
 
-                          <div className="p-3.5 rounded-xl bg-secondary/40 border border-border/40 text-xs md:text-sm text-muted-foreground leading-relaxed italic">
-                            <strong className="text-foreground/80 not-italic block mb-1 text-[11px] font-mono uppercase tracking-wider">My Recommendation:</strong>
+                          <div className="p-3.5 rounded-xl bg-secondary/40 border border-border/40 text-base text-muted-foreground leading-relaxed italic">
+                            <strong className="text-foreground/80 not-italic block mb-1 text-xs font-mono uppercase tracking-wider">My Recommendation:</strong>
                             "{r.myTake}"
                           </div>
                         </div>
@@ -282,9 +282,9 @@ const Resources = () => {
                             href={r.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="w-full inline-flex items-center justify-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-black border border-border hover:border-primary transition-smooth text-foreground"
+                            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 text-sm font-bold px-4 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground border border-border hover:border-primary transition-smooth text-foreground"
                           >
-                            Access Resource <ExternalLink className="w-3.5 h-3.5" />
+                            Access Resource <ExternalLink className="w-4 h-4" />
                           </a>
                         </div>
                       </div>

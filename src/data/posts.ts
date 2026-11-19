@@ -62,7 +62,7 @@ bedrock_runtime = boto3.client(
   <li>Monitor your cloud resource usage closely to avoid unexpected costs, especially for cloud AI India projects.</li>
 </ul>
 
-<p><em>— Adithya, Ambur, Tamil Nadu. Building real AI systems while job hunting.
+<p><em>— Adithya, Tamil Nadu, India. Building real AI systems while job hunting.
 Follow for weekly posts: adithyaai.is-cool.dev</em></p>
     `
   },
@@ -93,9 +93,9 @@ Follow for weekly posts: adithyaai.is-cool.dev</em></p>
     content: `
 <h2>Geopatriation & Tech Sovereignty: Building India's AI Future, One Cloud at a Time</h2>
 
-I remember the feeling, sitting in my small room in Ambur, a town famous for its leather, not its tech startups. My laptop fan whirring, the hum of the inverter a constant companion during power cuts. I was wrestling with an AWS IAM policy, trying to give my application access to Bedrock, and getting hit with "Access Denied" errors like a cricket ball to the helmet. It wasn't just a technical challenge; it felt symbolic. Here I was, a first-generation tech enthusiast from a middle-class family, trying to connect my local ambition to a global cloud infrastructure. This wasn't about building *in* Silicon Valley; it was about building *from* Ambur, *for* India, and beyond. This, to me, is the heart of what I call "Geopatriation" in tech – bringing the advanced capabilities of AI and cloud computing back to our roots, and contributing to India's tech sovereignty.
+I remember the feeling, sitting in my small room in a small town in Tamil Nadu known for its leather industry, not its tech startups. My laptop fan whirring, the hum of the inverter a constant companion during power cuts. I was wrestling with an AWS IAM policy, trying to give my application access to Bedrock, and getting hit with "Access Denied" errors like a cricket ball to the helmet. It wasn't just a technical challenge; it felt symbolic. Here I was, a first-generation tech enthusiast from a middle-class family, trying to connect my local ambition to a global cloud infrastructure. This wasn't about building *in* Silicon Valley; it was about building *from* Tamil Nadu, *for* India, and beyond. This, to me, is the heart of what I call "Geopatriation" in tech – bringing the advanced capabilities of AI and cloud computing back to our roots, and contributing to India's tech sovereignty.
 
-For years, the narrative has been about moving to major tech hubs, chasing opportunities in Bangalore, Hyderabad, or even abroad. And there's nothing wrong with that journey. But what if we could bring those opportunities, those cutting-edge projects, to every corner of India? What if we could build robust, scalable AI solutions from towns like Ambur, Coimbatore, or Madurai? That's the vision that drives me. It’s about leveraging cloud technologies to democratize access to advanced computing, empowering individuals and small teams, and reducing our reliance on entirely foreign-controlled digital infrastructure. It's about ensuring that our data, our innovations, and our talent remain within our borders, contributing directly to our nation's growth and technological independence.
+For years, the narrative has been about moving to major tech hubs, chasing opportunities in Bangalore, Hyderabad, or even abroad. And there's nothing wrong with that journey. But what if we could bring those opportunities, those cutting-edge projects, to every corner of India? What if we could build robust, scalable AI solutions from towns across Tamil Nadu, like Coimbatore or Madurai? That's the vision that drives me. It’s about leveraging cloud technologies to democratize access to advanced computing, empowering individuals and small teams, and reducing our reliance on entirely foreign-controlled digital infrastructure. It's about ensuring that our data, our innovations, and our talent remain within our borders, contributing directly to our nation's growth and technological independence.
 
 <h3>My Cloud Journey: From Localhost to Global Reach</h3>
 
@@ -1989,7 +1989,7 @@ if __name__ == \"__main__\":
 As soon as the risk score crosses the threshold, the system switches the status to <code>BLOCK_AND_FLAG</code>. This is exactly how production systems intercept extraction queries before they can drain the API budget and copy the model's brain!</p>
 
 <h2>The Off-Campus Playbook: How Indian B.Tech Students Can Stand Out</h2>
-<p>If you are a B.Tech or BE engineering student in a tier-3 college in Tamil Nadu (whether in Salem, Ambur, Coimbatore, or Madurai) trying to land a high-paying product-company job (10+ LPA package) off-campus, listen closely:</p>
+<p>If you are a B.Tech or BE engineering student in a tier-3 college in Tamil Nadu (whether in Salem, Vellore, Coimbatore, or Madurai) trying to land a high-paying product-company job (10+ LPA package) off-campus, listen closely:</p>
 <p>Every second resume on a recruiter's desk contains the exact same projects: \"Spam Email Classifier\", \"Movie Recommender\", or a standard \"Chat with your PDF\" wrapper built in five lines of LangChain. Recrutiers know exactly which standard YouTube tutorials these come from. If you want to make them freeze, show them you understand <strong>Production Systems Design &amp; AI Security</strong>.</p>
 <p>Spend your next two weekends building a <strong>Real-Time API Security Gateway for LLM Protection</strong>:</p>
 <ol>
@@ -2266,7 +2266,7 @@ if __name__ == '__main__':
 <p>When you run the simulator, look at the benchmark report. The **KV-Cached** approach saves a massive percentage of computations (FLOPs) because it avoids re-projecting the keys and values of previous tokens. However, notice how the ratio of memory reads remains a core factor. On a GPU, fetching those cache vectors across high-latency buses slows down inference. By building custom silicon like Jalapeño, OpenAI is putting the memory cache physically closer to the arithmetic units, eliminating the bus latency and cutting hardware bills in half!</p>
 
 <h2>The Off-Campus Playbook: How Indian B.Tech Students Can Stand Out</h2>
-<p>If you are a B.Tech or BE engineering student in a tier-3 college in Tamil Nadu (whether in Salem, Ambur, Coimbatore, or Madurai) trying to land a high-paying product-company job (10+ LPA package) off-campus, listen closely:</p>
+<p>If you are a B.Tech or BE engineering student in a tier-3 college in Tamil Nadu (whether in Salem, Vellore, Coimbatore, or Madurai) trying to land a high-paying product-company job (10+ LPA package) off-campus, listen closely:</p>
 <p>Every second resume on a recruiter's desk contains the exact same projects: "Spam Email Classifier", "Movie Recommender", or a standard "Chat with your PDF" wrapper built in five lines of LangChain. Recrutiers know exactly which standard YouTube tutorials these come from. If you want to make them freeze, show them you understand <strong>Production Systems Design</strong> and hardware-aware software development.</p>
 <p>Spend your next two weekends building a <strong>Real-Time LLM KV-Cache Visualizer</strong>:</p>
 <ol>
@@ -2527,7 +2527,7 @@ print(object_subclasses)
 <p>When you run the Python code locally, watch what happens. The first test executes perfectly and prints all the prime numbers. But the moment the script encounters an <code>import os</code> or an <code>open()</code> call, it rejects it instantly! It does not even pass the code to the compiler. This is <strong>Static Code Auditing</strong> in action—ensuring that your agent cannot even compile malicious intentions.</p>
 
 <h2>The Off-Campus Playbook: How Indian B.Tech Students Can Stand Out</h2>
-<p>If you are a B.Tech or BE engineering student in a tier-3 college in Tamil Nadu (whether in Salem, Ambur, Coimbatore, or Madurai) trying to land a high-paying product-company job (10+ LPA package) off-campus, listen closely:</p>
+<p>If you are a B.Tech or BE engineering student in a tier-3 college in Tamil Nadu (whether in Salem, Vellore, Coimbatore, or Madurai) trying to land a high-paying product-company job (10+ LPA package) off-campus, listen closely:</p>
 <p>Every second resume on a recruiter's desk contains the exact same projects: "Spam Email Classifier", "Movie Recommender", or a standard "Chat with your PDF" wrapper built in five lines of LangChain. Recrutiers know exactly which standard YouTube tutorials these come from. If you want to make them freeze, show them you understand <strong>Production Systems Design</strong>.</p>
 <p>Spend your next two weekends building a <strong>Self-Auditing Multi-Agent Workspace Engine</strong> using the exact principles behind NVIDIA OpenShell:</p>
 <ol>
@@ -3011,7 +3011,7 @@ $$P(A = 1 mid P = p) = p$$
   },
   {
     slug: "honest-ai-ml-engineer-roadmap-tier-3-tamil-nadu",
-    title: "The Honest AI/ML Engineer Roadmap for Tier-3 College Students in Tamil Nadu",
+    title: "From Graduate to AI Engineer — My Honest Career Journey",
     excerpt: "No IIT tag? No campus placements? No problem. An honest, realistic roadmap for tier-3 college students in Tamil Nadu to build skills, ignore CP, and land high-paying ML roles in India.",
     category: "Career",
     tags: ["Roadmap", "Career", "Machine Learning", "Tamil Nadu", "College", "Fresher"],
@@ -3021,7 +3021,7 @@ $$P(A = 1 mid P = p) = p$$
     coverImage: '/images/blog/career-journey-cover.jpg',
     content: `
 <h2>The Harsh Reality: The Tier-3 Dilemma</h2>
-<p>If you're studying B.Tech in an engineering college in a tier-2 or tier-3 town in Tamil Nadu (like Ranipet, Ambur, Coimbatore, or Madurai), you know the drill: campus placements mean service companies offering 3 LPA to 4 LPA. Your college professors tell you "learn Java or C++, clear the aptitude, get placed in TCS/Infosys."</p>
+<p>If you're studying B.Tech in an engineering college in a tier-2 or tier-3 town in Tamil Nadu (like Ranipet, Vellore, Coimbatore, or Madurai), you know the drill: campus placements mean service companies offering 3 LPA to 4 LPA. Your college professors tell you "learn Java or C++, clear the aptitude, get placed in TCS/Infosys."</p>
 
 <p>But what if you want to work on **Artificial Intelligence, Machine Learning, or Large Language Models (LLMs)**? What if you want to earn a product-company package (8 LPA to 15+ LPA) without having an IIT or NIT tag on your resume?</p>
 
@@ -3232,7 +3232,7 @@ print(count_nonzero(grid))  # Output: 6
   <li><strong>Formal English</strong> — for professional emails</li>
   <li><strong>Interview-Ready English</strong> — polished, confident, structured</li>
 </ul>
-<p>Each translation comes with clarity notes and pronunciation tips. A student from Ambur or Madurai can now walk into a Bangalore or Chennai interview and express themselves with the same confidence as someone who grew up speaking English at home.</p>
+<p>Each translation comes with clarity notes and pronunciation tips. A student from a small town in Tamil Nadu or Madurai can now walk into a Bangalore or Chennai interview and express themselves with the same confidence as someone who grew up speaking English at home.</p>
 <p>That gap — between knowing and expressing — is what this feature closes.</p>
 
 <h3>7. 30/60/90 Day Fix-Plan Learning Roadmaps</h3>
@@ -4285,7 +4285,7 @@ print(f"Embedding dimensions: {len(embedding)}")  # 1536
     coverImage: '/images/blog/townrise-cover.jpg',
     content: `
 <h2>The Problem TownRise AI Solves</h2>
-<p>Real estate in Tamil Nadu is opaque. Property buyers in cities like Chennai, Coimbatore, Madurai, and Ambur rely on brokers who have information asymmetry — they know more than the buyer, and they use that knowledge to their advantage.</p>
+<p>Real estate in Tamil Nadu is opaque. Property buyers in cities like Chennai, Coimbatore, Madurai, and Trichy rely on brokers who have information asymmetry — they know more than the buyer, and they use that knowledge to their advantage.</p>
 <p>TownRise AI flips that dynamic. It gives property buyers access to AI-powered market analysis, locality insights, price trends, and investment recommendations — completely free, directly in their browser.</p>
 
 <h2>The Zero-Cost Architecture Challenge</h2>

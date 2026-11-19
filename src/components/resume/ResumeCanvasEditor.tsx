@@ -820,7 +820,7 @@ export function ResumeCanvasEditor({
               <span>📍</span>
               <input
                 type="text"
-                value={doc.header.location || "Ambur, Tamil Nadu, India"}
+                value={doc.header.location || "Tamil Nadu, India"}
                 onChange={(e) => updateHeader("location", e.target.value)}
                 style={{
                   border: "none",

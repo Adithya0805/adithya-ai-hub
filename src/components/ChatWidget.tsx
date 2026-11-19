@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, X, Send, Bot, Sparkles, User, FileDown, CheckCircle2, ArrowRight } from "lucide-react";
+import { MessageSquare, MessageCircle, X, Send, Bot, Sparkles, User, Plus } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Message {
   id: string;
@@ -92,7 +93,9 @@ const SUGGESTED_CHIPS = [
 ];
 
 export function ChatWidget() {
+  const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
+  const [fabMenuOpen, setFabMenuOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -250,29 +253,105 @@ Feel free to click any quick chip below!`;
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
-      {/* ── Floating Button ── */}
+    <div
+      className="fixed z-50 font-sans"
+      style={{
+        bottom: isMobile
+          ? "calc(16px + env(safe-area-inset-bottom, 0px))"
+          : "calc(24px + env(safe-area-inset-bottom, 0px))",
+        right: isMobile
+          ? "calc(16px + env(safe-area-inset-right, 0px))"
+          : "calc(24px + env(safe-area-inset-right, 0px))",
+      }}
+    >
+      {/* ── Floating Buttons (Merged Action Menu on <768px, Non-Overlapping Stack on Desktop) ── */}
       <AnimatePresence>
-        {!isOpen && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#151515] border border-[#E6DFD3] text-[#F7F3EC] shadow-xl hover:border-[#151515] transition-all"
-            aria-label="Chat with Adithya's AI"
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span className="text-xs font-semibold tracking-wide flex items-center gap-1.5 text-[#F7F3EC]">
-              <Bot className="w-4 h-4 text-[#C8A96E]" />
-              Ask AI Agent
-            </span>
-          </motion.button>
+        {!isOpen && isMobile && (
+          <div className="flex flex-col items-end gap-2.5">
+            {fabMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ duration: 0.18 }}
+                className="flex flex-col items-end gap-2"
+              >
+                <a
+                  href="https://wa.me/918825714576?text=Hi%20Adithya%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setFabMenuOpen(false)}
+                  className="min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-[#052e16] font-semibold text-sm shadow-xl border border-[#1da851]"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFabMenuOpen(false);
+                    setIsOpen(true);
+                  }}
+                  className="min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151515] border border-[#E6DFD3] text-[#F7F3EC] font-semibold text-sm shadow-xl"
+                >
+                  <Bot className="w-4 h-4 text-[#C8A96E] shrink-0" />
+                  <span>Ask AI Agent</span>
+                </button>
+              </motion.div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setFabMenuOpen((prev) => !prev)}
+              aria-expanded={fabMenuOpen}
+              aria-label={fabMenuOpen ? "Close quick actions" : "Open quick actions: Ask AI Agent or WhatsApp"}
+              className="min-h-[44px] min-w-[44px] flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151515] border border-[#E6DFD3] text-[#F7F3EC] shadow-xl"
+            >
+              {fabMenuOpen ? (
+                <X className="w-4 h-4 text-[#C8A96E]" />
+              ) : (
+                <Plus className="w-4 h-4 text-[#C8A96E]" />
+              )}
+              <span className="text-sm font-semibold">
+                {fabMenuOpen ? "Close" : "Ask / Chat"}
+              </span>
+            </button>
+          </div>
+        )}
+
+        {!isOpen && !isMobile && (
+          <div className="flex flex-col items-end gap-2.5">
+            <a
+              href="https://wa.me/918825714576?text=Hi%20Adithya%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-[#052e16] text-xs font-bold shadow-lg border border-[#1da851] hover:opacity-95 transition-all"
+              aria-label="Chat on WhatsApp"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>WhatsApp</span>
+            </a>
+
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setIsOpen(true)}
+              className="min-h-[44px] group relative flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#151515] border border-[#E6DFD3] text-[#F7F3EC] shadow-xl hover:border-[#151515] transition-all"
+              aria-label="Chat with Adithya's AI"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span className="text-xs font-semibold tracking-wide flex items-center gap-1.5 text-[#F7F3EC]">
+                <Bot className="w-4 h-4 text-[#C8A96E]" />
+                Ask AI Agent
+              </span>
+            </motion.button>
+          </div>
         )}
       </AnimatePresence>
 
@@ -284,7 +363,11 @@ Feel free to click any quick chip below!`;
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.94 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="w-[92vw] sm:w-[420px] h-[580px] rounded-2xl glass-premium flex flex-col overflow-hidden shadow-2xl border border-white/10"
+            style={{
+              width: "min(calc(100vw - 24px), 420px)",
+              height: "min(76dvh, 560px)",
+            }}
+            className="rounded-2xl glass-premium flex flex-col overflow-hidden shadow-2xl border border-white/10"
           >
             {/* Header */}
             <div className="p-4 bg-black/60 border-b border-white/10 flex items-center justify-between">
@@ -298,14 +381,16 @@ Feel free to click any quick chip below!`;
                     Adithya AI Agent
                     <Sparkles className="w-3.5 h-3.5 text-[#c8a96e]" />
                   </h3>
-                  <span className="text-[10px] text-white/50 mt-1 block">Trained on Production Deployments</span>
+                  <span className="text-[11px] text-white/60 mt-1 block">Trained on Production Deployments</span>
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Close AI Agent chat"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-white/50 hover:text-white hover:bg-white/5 transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
@@ -329,7 +414,7 @@ Feel free to click any quick chip below!`;
                   </div>
 
                   <div
-                    className={`p-3 rounded-xl text-xs leading-relaxed shadow-sm border ${
+                    className={`p-3 rounded-xl text-sm leading-relaxed shadow-sm border ${
                       msg.sender === "bot"
                         ? "bg-[#141414] border-white/10 text-white/90 rounded-tl-xs"
                         : "bg-[#c8a96e] text-black font-medium border-transparent rounded-tr-xs"
@@ -361,8 +446,9 @@ Feel free to click any quick chip below!`;
               {SUGGESTED_CHIPS.map((chip, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => handleSend(chip.label)}
-                  className="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#c8a96e] hover:text-black border border-white/10 hover:border-transparent text-[11px] text-white/80 font-medium transition-colors"
+                  className="shrink-0 min-h-[38px] px-3 py-1.5 rounded-full bg-white/5 hover:bg-[#c8a96e] hover:text-black border border-white/10 hover:border-transparent text-xs text-white/85 font-medium transition-colors"
                 >
                   {chip.label}
                 </button>
@@ -377,20 +463,24 @@ Feel free to click any quick chip below!`;
               }}
               className="p-3 border-t border-white/10 bg-black/70 flex gap-2 items-center"
             >
+              <label htmlFor="chat-widget-input" className="sr-only">
+                Ask a question
+              </label>
               <input
+                id="chat-widget-input"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, stack, services..."
-                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-[#c8a96e] focus:outline-none text-xs text-white placeholder:text-white/40"
+                className="flex-1 min-h-[44px] px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-[#c8a96e] focus:outline-none text-base text-white placeholder:text-white/50"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="p-2 rounded-lg bg-[#c8a96e] text-black hover:bg-[#d6b77c] disabled:opacity-30 transition-colors shrink-0 font-bold"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#c8a96e] text-black hover:bg-[#d6b77c] disabled:opacity-30 transition-colors shrink-0 font-bold"
                 aria-label="Send message"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4" />
               </button>
             </form>
           </motion.div>

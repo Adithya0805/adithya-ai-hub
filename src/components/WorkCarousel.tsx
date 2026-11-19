@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink, ArrowUpRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { AranyaLaptopMockup, TravelsPhoneMockup, LeathersPhoneMockup } from "./DeviceMockups";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -11,9 +12,11 @@ function TiltMockup({ children }: TiltCardProps) {
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+  const disableTilt = Boolean(shouldReduceMotion || isMobile);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (shouldReduceMotion) return;
+    if (disableTilt) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -35,8 +38,8 @@ function TiltMockup({ children }: TiltCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{
-        rotateX: shouldReduceMotion ? 0 : rotateX,
-        rotateY: shouldReduceMotion ? 0 : rotateY,
+        rotateX: disableTilt ? 0 : rotateX,
+        rotateY: disableTilt ? 0 : rotateY,
       }}
       transition={{ type: "spring", damping: 20, stiffness: 180 }}
       style={{
@@ -45,6 +48,7 @@ function TiltMockup({ children }: TiltCardProps) {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        width: "100%",
       }}
     >
       {children}
@@ -106,13 +110,13 @@ export function WorkCarousel() {
     {
       id: "leathers",
       title: "Dino Leathers",
-      subtitle: "Ambur, Tamil Nadu · Artisanal Workshop",
+      subtitle: "Tamil Nadu · Artisanal Workshop",
       tagline: "Mobile-first D2C leather catalog with zero-cost WhatsApp checkout.",
       stageClass: "stage-leathers",
       accentColor: "#D4A373",
       demoUrl: "https://leather-hub-chi.vercel.app",
       facts: [
-        "Ambur artisanal leather goods sold direct-to-consumer online",
+        "Handcrafted goods from a leather-goods brand in Tamil Nadu sold direct-to-consumer",
         "Interactive custom monogram embossing initials preview",
         "Zero-fee 1-click WhatsApp order checkout with auto-filled message",
         "High-resolution product photography pipeline with fast WebP delivery",
@@ -358,7 +362,7 @@ export function WorkCarousel() {
         </div>
 
         {/* Carousel Progress Dots */}
-        <div style={{ display: "flex", justifyContent: "center", gap: "8px", marginTop: "16px" }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: "4px", marginTop: "12px" }}>
           {projects.map((_, dotIdx) => (
             <button
               key={dotIdx}
@@ -366,15 +370,28 @@ export function WorkCarousel() {
               onClick={() => scrollToIndex(dotIdx)}
               aria-label={`Jump to project ${dotIdx + 1}`}
               style={{
-                width: activeIndex === dotIdx ? "24px" : "8px",
-                height: "8px",
-                borderRadius: "4px",
-                backgroundColor: activeIndex === dotIdx ? "#151515" : "#D5CCBD",
+                minWidth: "44px",
+                minHeight: "44px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "transparent",
                 border: "none",
                 cursor: "pointer",
-                transition: "all 0.3s ease",
+                padding: 0,
               }}
-            />
+            >
+              <span
+                style={{
+                  width: activeIndex === dotIdx ? "24px" : "8px",
+                  height: "8px",
+                  borderRadius: "4px",
+                  backgroundColor: activeIndex === dotIdx ? "#151515" : "#D5CCBD",
+                  transition: "all 0.3s ease",
+                  display: "block",
+                }}
+              />
+            </button>
           ))}
         </div>
       </div>

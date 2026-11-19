@@ -276,7 +276,7 @@ print(response.text)`;
       </div>
 
       {/* Main Grid: Controls vs Analysis */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px", marginBottom: "32px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "24px", marginBottom: "32px" }}>
         {/* LEFT COLUMN: PARAMETER CONTROLS */}
         <div
           style={{

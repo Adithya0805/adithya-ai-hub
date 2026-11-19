@@ -8,19 +8,21 @@ import { TRANSITION_EASE } from "@/lib/motion";
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [labDropdownOpen, setLabDropdownOpen] = useState(false);
+  const [labMobileExpanded, setLabMobileExpanded] = useState(false);
   const location = useLocation();
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Close mobile menu and dropdown on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setLabDropdownOpen(false);
-  }, [location.pathname]);
 
   const isLabActive =
     location.pathname.startsWith("/tools") ||
     location.pathname.startsWith("/blog") ||
     location.pathname === "/responsible-ai";
+
+  // Close mobile menu and dropdown on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setLabDropdownOpen(false);
+    setLabMobileExpanded(isLabActive);
+  }, [location.pathname, location.hash, isLabActive]);
 
   const labLinks = [
     { label: "AI Tools & Labs", path: "/tools", desc: "Simulated demos & interactive sandboxes" },
@@ -50,7 +52,8 @@ export function Navbar() {
           left: 0,
           right: 0,
           zIndex: 100,
-          height: "64px",
+          height: "calc(64px + env(safe-area-inset-top, 0px))",
+          paddingTop: "env(safe-area-inset-top, 0px)",
           display: "flex",
           alignItems: "center",
           backdropFilter: "blur(20px)",
@@ -64,7 +67,8 @@ export function Navbar() {
             maxWidth: "var(--max)",
             margin: "0 auto",
             width: "100%",
-            padding: "0 24px",
+            paddingLeft: "max(16px, env(safe-area-inset-left, 0px))",
+            paddingRight: "max(16px, env(safe-area-inset-right, 0px))",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -421,7 +425,7 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Hamburger Button (Tap target >= 44px) */}
+          {/* Mobile Menu Toggle Button (Tap target >= 44px) */}
           <button
             type="button"
             className="mobile-menu-btn"
@@ -462,11 +466,13 @@ export function Navbar() {
               left: 0,
               right: 0,
               bottom: 0,
+              height: "100dvh",
               zIndex: 999,
               backgroundColor: "rgba(247, 243, 236, 0.98)",
               backdropFilter: "blur(28px)",
               WebkitBackdropFilter: "blur(28px)",
-              padding: "20px 24px 32px",
+              padding:
+                "calc(16px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px))",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -485,7 +491,9 @@ export function Navbar() {
                   marginBottom: "20px",
                 }}
               >
-                <Logo variant="full" size="md" />
+                <div onClick={() => setMobileMenuOpen(false)}>
+                  <Logo variant="full" size="md" />
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
@@ -543,49 +551,74 @@ export function Navbar() {
                   );
                 })}
 
-                {/* Lab Simple List on Mobile */}
-                <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border)" }}>
-                  <p
+                {/* Expandable Lab Group on Mobile */}
+                <div style={{ marginTop: "8px", paddingTop: "8px", borderTop: "1px solid var(--border)" }}>
+                  <button
+                    type="button"
+                    aria-expanded={labMobileExpanded}
+                    onClick={() => setLabMobileExpanded((prev) => !prev)}
                     style={{
-                      fontSize: "11px",
-                      textTransform: "uppercase",
-                      letterSpacing: "2px",
-                      color: "var(--text-3)",
-                      marginBottom: "8px",
-                      paddingLeft: "14px",
-                      fontFamily: "var(--font-mono)",
+                      width: "100%",
+                      minHeight: "48px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "0 14px",
+                      background: isLabActive ? "#FFFFFF" : "transparent",
+                      border: isLabActive ? "1px solid var(--border)" : "1px solid transparent",
+                      borderRadius: "8px",
+                      color: "#151515",
+                      fontSize: "18px",
+                      fontFamily: "var(--font-serif)",
+                      fontWeight: isLabActive ? "600" : "400",
+                      cursor: "pointer",
+                      textAlign: "left",
                     }}
                   >
-                    Lab & Principles
-                  </p>
-                  {labLinks.map((sub) => {
-                    const isActive = location.pathname === sub.path;
-                    return (
-                      <Link
-                        key={sub.path}
-                        to={sub.path}
-                        onClick={() => setMobileMenuOpen(false)}
-                        style={{
-                          minHeight: "48px",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          padding: "0 14px",
-                          fontSize: "15px",
-                          color: "#151515",
-                          textDecoration: "none",
-                          borderRadius: "8px",
-                          backgroundColor: isActive ? "#FFFFFF" : "transparent",
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: isActive ? "600" : "400" }}>{sub.label}</div>
-                          <div style={{ fontSize: "11px", color: "var(--text-2)" }}>{sub.desc}</div>
-                        </div>
-                        <span style={{ fontSize: "12px", color: "var(--text-3)" }}>↗</span>
-                      </Link>
-                    );
-                  })}
+                    <span>Lab &amp; Principles</span>
+                    <ChevronDown
+                      size={18}
+                      style={{
+                        color: "var(--text-2)",
+                        transform: labMobileExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: "transform 0.2s ease",
+                      }}
+                    />
+                  </button>
+
+                  {labMobileExpanded && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "4px", paddingTop: "6px", paddingLeft: "8px" }}>
+                      {labLinks.map((sub) => {
+                        const isActive = location.pathname === sub.path;
+                        return (
+                          <Link
+                            key={sub.path}
+                            to={sub.path}
+                            onClick={() => setMobileMenuOpen(false)}
+                            style={{
+                              minHeight: "48px",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              padding: "8px 14px",
+                              fontSize: "15px",
+                              color: "#151515",
+                              textDecoration: "none",
+                              borderRadius: "8px",
+                              backgroundColor: isActive ? "#FFFFFF" : "transparent",
+                              border: isActive ? "1px solid var(--border)" : "1px solid transparent",
+                            }}
+                          >
+                            <div>
+                              <div style={{ fontWeight: isActive ? "600" : "500" }}>{sub.label}</div>
+                              <div style={{ fontSize: "12px", color: "var(--text-2)" }}>{sub.desc}</div>
+                            </div>
+                            <span style={{ fontSize: "13px", color: "var(--text-3)", marginLeft: "8px" }}>↗</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

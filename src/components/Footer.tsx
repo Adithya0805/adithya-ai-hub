@@ -7,7 +7,8 @@ export function Footer() {
     <footer
       style={{
         borderTop: "1px solid var(--border)",
-        padding: "64px 24px 36px",
+        padding:
+          "56px max(20px, env(safe-area-inset-right, 0px)) calc(88px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px))",
         backgroundColor: "var(--bg-0)",
       }}
     >
@@ -38,7 +39,7 @@ export function Footer() {
             Adithya Kuppusamy — Freelance Web & AI Developer. Building fast websites and practical AI tools that make small businesses easier to run.
           </p>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "12px", color: "var(--accent)", padding: "4px 10px", background: "rgba(200, 169, 110, 0.08)", border: "1px solid rgba(200, 169, 110, 0.2)", borderRadius: "6px" }}>
-            <span>3 live client sites · 3 AI systems built · Ambur, Tamil Nadu</span>
+            <span>3 live client sites · 3 AI systems built · Tamil Nadu, India</span>
           </div>
         </div>
 

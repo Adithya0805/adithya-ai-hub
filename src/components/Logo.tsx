@@ -15,45 +15,26 @@ export function Logo({
   className = "",
   linkToHome = true,
 }: LogoProps) {
-  const iconSize = size === "sm" ? 28 : size === "lg" ? 40 : 32;
-
+  // A clean monogram — no box, no pill, just the letter in serif
   const logoMark = (
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+    <span
       style={{
-        position: "relative",
-        width: `${iconSize}px`,
-        height: `${iconSize}px`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
+        fontFamily: "var(--font-serif)",
+        fontSize: size === "sm" ? "22px" : size === "lg" ? "30px" : "26px",
+        color: "#151515",
+        fontWeight: "700",
+        lineHeight: 1,
+        letterSpacing: "-1px",
         flexShrink: 0,
-        borderRadius: "8px",
-        overflow: "hidden",
-        border: "1px solid #E6DFD3",
-        backgroundColor: "#151515",
-        boxShadow: "0 2px 8px rgba(21, 21, 21, 0.08)",
       }}
-      className="cursor-pointer"
     >
-      <span
-        style={{
-          fontFamily: "var(--font-serif)",
-          fontSize: size === "sm" ? "16px" : size === "lg" ? "22px" : "18px",
-          color: "#F7F3EC",
-          fontWeight: "700",
-          lineHeight: 1,
-        }}
-      >
-        A
-      </span>
-    </motion.div>
+      A
+    </span>
   );
 
   const typography = (
     <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      <div style={{ display: "flex", alignItems: "baseline", gap: "7px" }}>
         <span
           style={{
             fontFamily: "var(--font-serif)",
@@ -63,41 +44,40 @@ export function Logo({
             letterSpacing: "-0.5px",
           }}
         >
-          ADITHYA
+          DITHYA
         </span>
         <span
           style={{
             fontFamily: "var(--font-mono)",
-            fontSize: "9.5px",
-            fontWeight: "700",
-            letterSpacing: "1px",
-            color: "#151515",
+            fontSize: "9px",
+            fontWeight: "600",
+            letterSpacing: "1.5px",
+            color: "#6B665E",
             textTransform: "uppercase",
-            background: "#FFFFFF",
-            padding: "2px 7px",
-            borderRadius: "4px",
-            border: "1px solid #E6DFD3",
           }}
         >
-          WEB & AI
+          AI
         </span>
       </div>
     </div>
   );
 
   const content = (
-    <div
+    <motion.div
+      whileHover={{ opacity: 0.75 }}
+      transition={{ duration: 0.15 }}
       style={{
         display: "inline-flex",
-        alignItems: "center",
-        gap: "10px",
+        alignItems: "baseline",
+        gap: "2px",
         textDecoration: "none",
+        cursor: "pointer",
       }}
       className={className}
     >
       {logoMark}
       {variant !== "mark-only" && typography}
-    </div>
+    </motion.div>
   );
 
   if (linkToHome) {

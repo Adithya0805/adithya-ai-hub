@@ -878,8 +878,8 @@ export function MediGuardSandbox() {
 
               {/* HL7 FHIR JSON Output */}
               {activeResultTab === "fhir" && (
-                <div className="bg-[#0b0e12] border border-border rounded-xl p-4 font-mono text-xs max-h-[300px] overflow-y-auto custom-scrollbar animate-fade-up">
-                  <pre className="text-neutral-300">
+                <div className="bg-[#0b0e12] border border-border rounded-xl p-4 font-mono text-xs max-h-[300px] overflow-auto custom-scrollbar animate-fade-up">
+                  <pre className="text-neutral-300 overflow-x-auto">
                     <code>
                       <span className="text-purple-400">{"{"}</span>
                       {"\n  "}

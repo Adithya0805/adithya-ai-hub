@@ -11,6 +11,7 @@ export interface Project {
   impact?: string;
   learned?: string;
   flagship?: boolean;
+  clientWork?: boolean; // true = delivered for a paying client; false/absent = personal/research
 }
 
 export const projects: Project[] = [
@@ -30,6 +31,7 @@ export const projects: Project[] = [
     demo: "https://aranyaorganicdairyfarm.com/",
     category: "Full-Stack AI",
     flagship: true,
+    clientWork: true,
   },
   {
     slug: "sr-travels",
@@ -45,13 +47,14 @@ export const projects: Project[] = [
     demo: "https://sr-travels-tau.vercel.app",
     category: "Full-Stack AI",
     flagship: true,
+    clientWork: true,
   },
   {
     slug: "dino-leathers",
     title: "Dino Leathers",
     tagline: "Mobile-first D2C leather catalog with zero-cost WhatsApp checkout.",
     problem:
-      "An artisanal leather goods manufacturer in Ambur, Tamil Nadu had products scattered across WhatsApp photos and chats with no central showcase or structured order capture.",
+      "A leather-goods brand in Tamil Nadu had products scattered across WhatsApp photos and chats with no central showcase or structured order capture.",
     solution:
       "Built a mobile-first D2C e-commerce progressive web app with high-resolution cataloging, AI image enhancement pipeline, monogram embossing option, and a zero-friction 1-click WhatsApp order checkout backed by Supabase inventory.",
     impact:
@@ -60,6 +63,7 @@ export const projects: Project[] = [
     demo: "https://leather-hub-chi.vercel.app",
     category: "Full-Stack AI",
     flagship: true,
+    clientWork: true,
   },
   {
     slug: "mediaguard",

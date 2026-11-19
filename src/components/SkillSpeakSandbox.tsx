@@ -187,18 +187,23 @@ export function SkillSpeakSandbox() {
               </div>
 
               {/* Custom input */}
-              <div className="flex gap-2 items-center">
+              <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                <label htmlFor="skillspeak-custom-tamil" className="sr-only">
+                  Write custom Tamil or Tanglish phrase
+                </label>
                 <input
+                  id="skillspeak-custom-tamil"
                   type="text"
                   value={customTamil}
                   onChange={(e) => setCustomTamil(e.target.value)}
                   placeholder="Or write custom Tamil (e.g. Enaku code panna pudikum...)"
-                  className="flex-1 px-3 py-2 text-xs rounded-xl bg-secondary/40 border border-border focus:border-primary focus:outline-none transition-smooth text-foreground"
+                  className="flex-1 min-h-[44px] px-3 py-2 text-base rounded-xl bg-secondary/40 border border-border focus:border-primary focus:outline-none transition-smooth text-foreground"
                 />
                 <button
+                  type="button"
                   onClick={() => handleTranslate(null)}
                   disabled={!customTamil.trim()}
-                  className="px-3 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 disabled:opacity-50 transition-smooth shrink-0"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 disabled:opacity-50 transition-smooth shrink-0"
                 >
                   Translate
                 </button>
@@ -288,18 +293,23 @@ export function SkillSpeakSandbox() {
                 </div>
               </div>
 
+              <label htmlFor="skillspeak-jd-input" className="sr-only">
+                Paste Recruiter Job Description
+              </label>
               <textarea
+                id="skillspeak-jd-input"
                 value={jdInput}
                 onChange={(e) => setJdInput(e.target.value)}
                 placeholder="Paste your job description requirements here..."
                 rows={6}
-                className="w-full p-3 text-xs rounded-xl bg-secondary/40 border border-border focus:border-primary focus:outline-none transition-smooth text-foreground resize-none"
+                className="w-full p-3 text-base rounded-xl bg-secondary/40 border border-border focus:border-primary focus:outline-none transition-smooth text-foreground resize-none"
               />
 
               <button
+                type="button"
                 onClick={handleScan}
                 disabled={!jdInput.trim() || isScanning}
-                className="w-full py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 disabled:opacity-50 transition-smooth"
+                className="w-full min-h-[44px] py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 disabled:opacity-50 transition-smooth"
               >
                 {isScanning ? "Scanning Matrix..." : "Scan & Match Skill Alignments"}
               </button>
