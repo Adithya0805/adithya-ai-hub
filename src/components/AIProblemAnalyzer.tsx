@@ -2,15 +2,9 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
-  ArrowRight,
-  CheckCircle2,
-  Cpu,
-  Layers,
   ShieldCheck,
   Zap,
-  ArrowUpRight,
   MessageCircle,
-  HelpCircle,
   ChevronRight,
 } from "lucide-react";
 import { TRANSITION_EASE } from "@/lib/motion";
@@ -81,7 +75,7 @@ const BOTTLENECKS: BottleneckItem[] = [
       "Stateful Multi-Agent LangGraph Supervisor. Dedicated sub-agents (Intake, Triage, 50k+ Research RAG, Cross-Safety, Structured Transcription) orchestrate parallel verification, compiling standard compliant reports in <8s.",
     architectureStack: ["LangGraph", "FastAPI", "AWS Bedrock", "HL7 FHIR", "Cloud Run"],
     liveProofProject: "MediGuard V2 Clinical Assistant",
-    liveProofUrl: "/blog/how-i-built-mediaguard-multi-agent-ai-system",
+    liveProofUrl: "/work#mediaguard",
     turnaroundDays: "14–21 Days",
     guarantee: "100% LangSmith Trace Telemetry · Production Edge Rewrites",
   },
@@ -110,11 +104,13 @@ export function AIProblemAnalyzer() {
       id="analyzer"
       style={{
         borderBottom: "1px solid var(--border)",
-        backgroundColor: "#FAF7F2",
-        padding: "clamp(48px, 7vw, 80px) 16px",
+        backgroundColor: "var(--bg-0)",
+        padding: "clamp(64px, 8vw, 110px) 0",
+        position: "relative",
+        overflow: "hidden",
       }}
     >
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+      <div className="site-container">
         {/* Section Header */}
         <div style={{ maxWidth: "780px", marginBottom: "40px" }}>
           <div
@@ -122,26 +118,25 @@ export function AIProblemAnalyzer() {
               display: "inline-flex",
               alignItems: "center",
               gap: "8px",
-              padding: "4px 12px",
+              padding: "5px 14px",
               borderRadius: "100px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "var(--bg-1)",
               border: "1px solid var(--border)",
-              boxShadow: "0 2px 6px rgba(21, 21, 21, 0.04)",
               marginBottom: "16px",
             }}
           >
-            <Sparkles size={13} color="#C8A96E" />
+            <Sparkles size={13} color="#c8a96e" />
             <span
               style={{
                 fontSize: "11px",
                 fontWeight: "700",
                 letterSpacing: "2px",
                 textTransform: "uppercase",
-                color: "#151515",
+                color: "var(--accent)",
                 fontFamily: "var(--font-mono)",
               }}
             >
-              Custom Solution Architecture Analyzer
+              AI Solution Architecture Analyzer
             </span>
           </div>
 
@@ -150,14 +145,14 @@ export function AIProblemAnalyzer() {
               fontFamily: "var(--font-serif)",
               fontSize: "clamp(32px, 4.5vw, 52px)",
               fontWeight: "400",
-              color: "#151515",
+              color: "var(--text-1)",
               lineHeight: "1.1",
               letterSpacing: "-1px",
               marginBottom: "16px",
             }}
           >
             What problem are you facing?{" "}
-            <span style={{ fontStyle: "italic", textDecoration: "underline", textDecorationColor: "var(--border)", textUnderlineOffset: "6px" }}>
+            <span style={{ fontStyle: "italic", color: "var(--accent)" }}>
               See how AI solves it.
             </span>
           </h2>
@@ -165,12 +160,12 @@ export function AIProblemAnalyzer() {
           <p
             style={{
               fontSize: "16px",
-              color: "#555048",
+              color: "var(--text-2)",
               lineHeight: "1.65",
               margin: 0,
             }}
           >
-            AI is not a toy chatbot. When engineered by an applied researcher, autonomous systems replace weeks of manual friction with instant computational speed. Select a scenario below to inspect the architectural blueprint.
+            Practical AI is not a generic chatbot. Select an operational bottleneck below to inspect the real architecture, stack, and production proof behind it.
           </p>
         </div>
 
@@ -181,29 +176,32 @@ export function AIProblemAnalyzer() {
             gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.35fr)",
             gap: "28px",
             alignItems: "start",
+            perspective: "1200px",
           }}
           className="flagship-grid"
         >
           {/* Left Column: Problem Selector Pills */}
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", minWidth: 0 }}>
-            {BOTTLENECKS.map((item, idx) => {
+            {BOTTLENECKS.map((item) => {
               const isSelected = item.id === selectedId;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
+                  whileHover={{ x: 4 }}
+                  whileTap={{ scale: 0.99 }}
                   onClick={() => setSelectedId(item.id)}
                   style={{
                     padding: "16px 20px",
                     borderRadius: "12px",
-                    border: `1px solid ${isSelected ? "#151515" : "var(--border)"}`,
-                    backgroundColor: isSelected ? "#FFFFFF" : "rgba(255, 255, 255, 0.4)",
+                    border: `1px solid ${isSelected ? "var(--border-hover)" : "var(--border)"}`,
+                    backgroundColor: isSelected ? "var(--bg-2)" : "var(--bg-1)",
                     boxShadow: isSelected
-                      ? "0 8px 24px rgba(21, 21, 21, 0.06), 0 2px 6px rgba(21, 21, 21, 0.04)"
+                      ? "0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(200, 169, 110, 0.08)"
                       : "none",
                     textAlign: "left",
                     cursor: "pointer",
-                    transition: "all 0.2s ease",
+                    transition: "border-color 0.2s ease, background-color 0.2s ease",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
@@ -218,7 +216,7 @@ export function AIProblemAnalyzer() {
                         fontWeight: "700",
                         letterSpacing: "1px",
                         textTransform: "uppercase",
-                        color: isSelected ? "#8E6F32" : "var(--text-3)",
+                        color: isSelected ? "var(--accent)" : "var(--text-3)",
                         display: "block",
                         marginBottom: "4px",
                       }}
@@ -229,7 +227,7 @@ export function AIProblemAnalyzer() {
                       style={{
                         fontSize: "14px",
                         fontWeight: isSelected ? "600" : "450",
-                        color: isSelected ? "#151515" : "#4A453E",
+                        color: isSelected ? "var(--text-1)" : "var(--text-2)",
                         lineHeight: "1.4",
                         display: "block",
                       }}
@@ -239,32 +237,33 @@ export function AIProblemAnalyzer() {
                   </div>
                   <ChevronRight
                     size={18}
-                    color={isSelected ? "#151515" : "#C4B9AA"}
+                    color={isSelected ? "#c8a96e" : "#555555"}
                     style={{
                       transform: isSelected ? "translateX(2px)" : "none",
                       transition: "transform 0.2s ease",
                       flexShrink: 0,
                     }}
                   />
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
-          {/* Right Column: Architectural Blueprint Card */}
+          {/* Right Column: 3D Animated Architectural Blueprint Card */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.25, ease: TRANSITION_EASE }}
+              initial={{ opacity: 0, y: 16, rotateX: -6, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, rotateX: 6, scale: 0.985 }}
+              transition={{ duration: 0.28, ease: TRANSITION_EASE }}
               style={{
-                backgroundColor: "#FFFFFF",
+                backgroundColor: "var(--bg-1)",
                 borderRadius: "16px",
                 border: "1px solid var(--border)",
                 padding: "clamp(20px, 4vw, 32px)",
-                boxShadow: "0 12px 32px rgba(21, 21, 21, 0.06)",
+                boxShadow: "0 20px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(200, 169, 110, 0.04)",
+                transformStyle: "preserve-3d",
                 minWidth: 0,
               }}
             >
@@ -288,7 +287,7 @@ export function AIProblemAnalyzer() {
                       fontSize: "10px",
                       fontWeight: "700",
                       letterSpacing: "1px",
-                      color: "#8E6F32",
+                      color: "var(--accent)",
                       textTransform: "uppercase",
                     }}
                   >
@@ -298,7 +297,7 @@ export function AIProblemAnalyzer() {
                     style={{
                       fontFamily: "var(--font-serif)",
                       fontSize: "24px",
-                      color: "#151515",
+                      color: "var(--text-1)",
                       margin: "4px 0 0",
                     }}
                   >
@@ -308,13 +307,13 @@ export function AIProblemAnalyzer() {
 
                 <div
                   style={{
-                    backgroundColor: "#FAF7F2",
+                    backgroundColor: "var(--bg-2)",
                     border: "1px solid var(--border)",
-                    padding: "4px 12px",
+                    padding: "5px 12px",
                     borderRadius: "6px",
                     fontFamily: "var(--font-mono)",
                     fontSize: "11px",
-                    color: "#151515",
+                    color: "var(--accent)",
                     fontWeight: "600",
                   }}
                 >
@@ -327,7 +326,7 @@ export function AIProblemAnalyzer() {
                 <p
                   style={{
                     fontSize: "10.5px",
-                    color: "#DC2626",
+                    color: "#f87171",
                     fontFamily: "var(--font-mono)",
                     textTransform: "uppercase",
                     letterSpacing: "1px",
@@ -335,9 +334,9 @@ export function AIProblemAnalyzer() {
                     fontWeight: "700",
                   }}
                 >
-                  ✕ Why Traditional Software / Manual Work Fails
+                  ✕ Why Manual / Generic Approaches Fail
                 </p>
-                <p style={{ fontSize: "13.5px", color: "#6B665E", lineHeight: "1.6", margin: 0 }}>
+                <p style={{ fontSize: "13.5px", color: "var(--text-2)", lineHeight: "1.6", margin: 0 }}>
                   {activeItem.traditionalPain}
                 </p>
               </div>
@@ -345,19 +344,19 @@ export function AIProblemAnalyzer() {
               {/* The AI Breakthrough */}
               <div
                 style={{
-                  backgroundColor: "#FAF7F2",
-                  border: "1px solid rgba(200, 169, 110, 0.4)",
+                  backgroundColor: "var(--accent-dim)",
+                  border: "1px solid rgba(200, 169, 110, 0.3)",
                   borderRadius: "10px",
                   padding: "18px",
                   marginBottom: "24px",
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "6px" }}>
-                  <Zap size={14} color="#8E6F32" />
+                  <Zap size={14} color="#c8a96e" />
                   <p
                     style={{
                       fontSize: "11px",
-                      color: "#8E6F32",
+                      color: "var(--accent)",
                       fontFamily: "var(--font-mono)",
                       textTransform: "uppercase",
                       letterSpacing: "1px",
@@ -365,10 +364,10 @@ export function AIProblemAnalyzer() {
                       fontWeight: "700",
                     }}
                   >
-                    ✓ The Autonomous AI Breakthrough
+                    ✓ The Applied AI Solution
                   </p>
                 </div>
-                <p style={{ fontSize: "14px", color: "#151515", lineHeight: "1.65", margin: 0, fontWeight: "500" }}>
+                <p style={{ fontSize: "14px", color: "var(--text-1)", lineHeight: "1.65", margin: 0, fontWeight: "500" }}>
                   {activeItem.aiBreakthrough}
                 </p>
               </div>
@@ -395,8 +394,8 @@ export function AIProblemAnalyzer() {
                       style={{
                         fontFamily: "var(--font-mono)",
                         fontSize: "11px",
-                        color: "#4A453E",
-                        backgroundColor: "#FFFFFF",
+                        color: "var(--text-2)",
+                        backgroundColor: "var(--bg-2)",
                         border: "1px solid var(--border)",
                         padding: "3px 9px",
                         borderRadius: "4px",
@@ -415,16 +414,17 @@ export function AIProblemAnalyzer() {
                   alignItems: "center",
                   gap: "8px",
                   padding: "10px 14px",
-                  backgroundColor: "rgba(16, 185, 129, 0.08)",
+                  backgroundColor: "rgba(16, 185, 129, 0.1)",
+                  border: "1px solid rgba(16, 185, 129, 0.2)",
                   borderRadius: "8px",
                   marginBottom: "24px",
                 }}
               >
-                <ShieldCheck size={16} color="#059669" />
+                <ShieldCheck size={16} color="#34d399" />
                 <span
                   style={{
                     fontSize: "12px",
-                    color: "#065F46",
+                    color: "#6ee7b7",
                     fontFamily: "var(--font-mono)",
                     fontWeight: "600",
                   }}
@@ -452,11 +452,11 @@ export function AIProblemAnalyzer() {
                   <a
                     href={activeItem.liveProofUrl}
                     target={activeItem.liveProofUrl.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
+                    rel={activeItem.liveProofUrl.startsWith("http") ? "noopener noreferrer" : undefined}
                     style={{
                       fontSize: "13px",
-                      color: "#151515",
-                      fontWeight: "700",
+                      color: "var(--accent)",
+                      fontWeight: "600",
                       textDecoration: "underline",
                       textUnderlineOffset: "3px",
                     }}
@@ -471,7 +471,7 @@ export function AIProblemAnalyzer() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ink"
+                  className="btn-primary"
                   style={{
                     padding: "11px 20px",
                     fontSize: "13px",

@@ -1,21 +1,20 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { AlertCircle, CheckCircle2, Zap, ExternalLink } from "lucide-react";
+import { AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
 import { TRANSITION_EASE } from "@/lib/motion";
 
 interface SceneData {
   id: number;
   title: string;
   problem: {
-    headline: string;
-    details: string;
-    impact: string;
+    text: string;
+    detail: string;
   };
-  solution: {
-    headline: string;
-    details: string;
-    result: string;
+  fix: {
+    text: string;
+    detail: string;
   };
+  result: string;
   builtIn: {
     text: string;
     links?: { name: string; url: string }[];
@@ -26,78 +25,82 @@ interface SceneData {
 const scenesData: SceneData[] = [
   {
     id: 1,
-    title: "Product photos live in WhatsApp chats",
+    title: "Scene 1: Visual Catalog & Product Showcase",
     problem: {
-      headline: "Scattered photos & endless manual forward loops",
-      details: "Customers message 'send me photos', pictures get compressed or buried in chat threads, out-of-stock items get ordered, and the owner spends hours sending the same images repeatedly.",
-      impact: "Lost sales, slow customer response, and unorganized brand perception.",
+      text: "Product photos live in WhatsApp chats.",
+      detail:
+        "Customers message 'send me photos', pictures get compressed or buried in chat threads, out-of-stock items get ordered, and the owner spends hours sending the same images repeatedly.",
     },
-    solution: {
-      headline: "A clean online catalog with one shareable link",
-      details: "A high-performance web catalog with professional image presentation, clear pricing, inventory status, and one-tap WhatsApp checkout.",
-      result: "Customers browse without asking for photos, view live pricing, and share a single professional link.",
+    fix: {
+      text: "A clean online catalog with enhanced images and one shareable link.",
+      detail:
+        "A fast web catalog with studio-grade image presentation, clear pricing, inventory status, and one-tap WhatsApp checkout link.",
     },
+    result: "Customers browse without asking for photos.",
     builtIn: {
       text: "Built before in: ",
       links: [
-        { name: "Aranya Organic Dairy", url: "https://aranyaorganicdairyfarm.com" },
+        { name: "Aranya", url: "https://aranyaorganicdairyfarm.com" },
         { name: "Dino Leathers", url: "https://leather-hub-chi.vercel.app" },
       ],
     },
   },
   {
     id: 2,
-    title: "Customers ask the same price questions all day",
+    title: "Scene 2: In-Catalog AI Support",
     problem: {
-      headline: "Repeated calls & missed night-time buyers",
-      details: "The phone rings non-stop for basic questions: 'What is the price?', 'Do you deliver to my area?', 'Is this in stock?'. Inquiries after 9 PM go unanswered until morning.",
-      impact: "Constant owner distraction during work hours and lost nighttime sales.",
+      text: "Customers ask the same price questions all day.",
+      detail:
+        "The phone rings repeatedly for basic queries: 'What is the price?', 'Do you deliver to my area?', 'Is this in stock?'. Inquiries after work hours go completely unanswered.",
     },
-    solution: {
-      headline: "An AI assistant answering from the shop's catalog",
-      details: "A 24/7 AI assistant answering customer questions directly from the shop's own catalog, product descriptions, and delivery guidelines.",
-      result: "Fewer repeat calls, immediate answers at night too, and qualified buyers handed to WhatsApp.",
+    fix: {
+      text: "An AI assistant answering from the shop's own catalog.",
+      detail:
+        "A 24/7 AI assistant grounded directly in the shop's catalog, product descriptions, shelf life, and delivery guidelines.",
     },
+    result: "Fewer repeat calls, answers at night too.",
     builtIn: {
-      text: "Built before in: Ask Farm AI at ",
+      text: "Built before in: ",
       links: [
-        { name: "Aranya Organic Dairy", url: "https://aranyaorganicdairyfarm.com" },
+        { name: "Ask Farm AI (Aranya)", url: "https://aranyaorganicdairyfarm.com" },
       ],
     },
   },
   {
     id: 3,
-    title: "Orders scattered across calls and messages",
+    title: "Scene 3: Centralized Operations & Stock Control",
     problem: {
-      headline: "Messy notes, missed orders & stock surprises",
-      details: "Orders arrive simultaneously via WhatsApp chats, phone calls, and diary scraps. Items get missed, customer addresses get lost, and sold-out items are promised by mistake.",
-      impact: "Embarrassing delivery errors, unorganized billing, and frustrated buyers.",
+      text: "Orders scattered across calls and messages.",
+      detail:
+        "Orders arrive haphazardly via phone calls, WhatsApp messages, and scraps of paper. Items get missed, customer addresses get lost, and sold-out items are promised by mistake.",
     },
-    solution: {
-      headline: "One unified order system with admin panel & tracking",
-      details: "A centralized order system with admin panel, real-time stock decrements, low-stock alerts, customer-facing delivery tracking, and WhatsApp status updates.",
-      result: "The owner sees every order in one unified place, with zero manual paperwork.",
+    fix: {
+      text: "One order system with admin panel, order tracking and low-stock alerts.",
+      detail:
+        "A unified admin dashboard with real-time stock decrements, low-inventory notifications to the owner, and transparent customer tracking links.",
     },
+    result: "The owner sees every order in one place.",
     builtIn: {
       text: "Built before in: ",
       links: [
-        { name: "Aranya Organic Dairy", url: "https://aranyaorganicdairyfarm.com" },
+        { name: "Aranya", url: "https://aranyaorganicdairyfarm.com" },
       ],
     },
   },
   {
     id: 4,
-    title: "Bookings and enquiries get lost",
+    title: "Scene 4: Dynamic Booking Flow",
     problem: {
-      headline: "Lost trip requests & manual route calculation",
-      details: "During busy driving hours, phone calls go unanswered. Customers requesting trip estimates wait hours for manual distance math and fuel price calculations.",
-      impact: "High drop-off rate as urgent travelers book with competing operators.",
+      text: "Bookings and enquiries get lost.",
+      detail:
+        "During busy operations, calls are missed. Travelers waiting for manual route math and fuel price calculations give up and book elsewhere.",
     },
-    solution: {
-      headline: "A booking flow with dynamic calculator & WhatsApp confirmation",
-      details: "An interactive booking flow with live fuel-adjusted fare calculation (Sedan, SUV, MUV), driver bata rules, and automated WhatsApp confirmation to the traveler and owner.",
-      result: "Every booking request is saved, fares are transparent, and travelers get instant confirmation.",
+    fix: {
+      text: "A booking flow with a dashboard and WhatsApp confirmation.",
+      detail:
+        "An interactive booking flow with dynamic fuel/distance pricing, route selection, driver allowances, and instant automated WhatsApp confirmation.",
     },
+    result: "Every request is saved.",
     builtIn: {
       text: "Built before in: ",
       links: [
@@ -107,17 +110,18 @@ const scenesData: SceneData[] = [
   },
   {
     id: 5,
-    title: "Posting regularly takes hours",
+    title: "Scene 5: AI Marketing Assistant",
     problem: {
-      headline: "Creative burnout & weeks of marketing silence",
-      details: "Writing engaging marketing copy and posting regularly takes hours that small business owners don't have, leading to stagnant social channels.",
-      impact: "Inconsistent audience reach, missed seasonal festivals, and low repeat purchases.",
+      text: "Posting regularly takes hours.",
+      detail:
+        "Small business owners struggle to write daily social media posts, find the right captions, and balance marketing while managing physical inventory and daily operations.",
     },
-    solution: {
-      headline: "AI drafts captions from product photos for approval",
-      details: "AI drafts ready-to-publish social captions, hashtags, and product highlights directly from uploaded product photos, and the owner approves with one tap.",
-      result: "Marketing stays consistent every week with under 5 minutes of owner review.",
+    fix: {
+      text: "AI drafts captions from product photos, the owner approves.",
+      detail:
+        "An AI workflow that reviews product photography, drafts localized bilingual captions, and queues them up for quick 1-tap owner review and approval.",
     },
+    result: "Marketing stays consistent.",
     builtIn: {
       text: "Proposed, not yet delivered for a client",
       isProposed: true,
@@ -125,134 +129,477 @@ const scenesData: SceneData[] = [
   },
   {
     id: 6,
-    title: "Old websites are slow, broken or forgotten",
+    title: "Scene 6: Digital Care & Maintenance",
     problem: {
-      headline: "Crashed plugins, outdated prices & security vulnerabilities",
-      details: "Websites built years ago get neglected: plugins crash, security certificates lapse, forms break silently, and slow loading drives mobile customers away.",
-      impact: "Security breaches, broken checkouts, and negative first impressions.",
+      text: "Old websites are slow, broken or forgotten.",
+      detail:
+        "Abandoned plugins, slow page loads, expired SSL certificates, broken contact forms, unbacked databases, and security vulnerabilities pile up over time.",
     },
-    solution: {
-      headline: "Comprehensive care plan for speed, security & data",
-      details: "A dedicated care plan covering regular updates, automated backups, speed optimization, security monitoring, and continuous data cleanup.",
-      result: "The site keeps working seamlessly (<1.2s load), stays secure, and customer data remains safe.",
+    fix: {
+      text: "Care plan covering updates, backups, speed, security and data cleanup.",
+      detail:
+        "Ongoing monthly reliability and data care covering regular software updates, weekly backups, sub-second load times, security safeguards, and database maintenance.",
     },
+    result: "The site keeps working and the data stays safe.",
     builtIn: {
-      text: "Standard ongoing operational care for client deployments",
+      text: "Available across all client engagements",
     },
   },
 ];
 
 export function StoryScenes() {
-  const [sceneModes, setSceneModes] = useState<Record<number, "before" | "withAI">>({
-    0: "withAI",
-    1: "withAI",
-    2: "withAI",
-    3: "withAI",
-    4: "withAI",
-    5: "withAI",
+  const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  // Track toggle mode per scene: "before" or "with-ai"
+  const [sceneStates, setSceneStates] = useState<Record<number, "before" | "with-ai">>({
+    1: "with-ai",
+    2: "with-ai",
+    3: "with-ai",
+    4: "with-ai",
+    5: "with-ai",
+    6: "with-ai",
   });
 
-  const toggleMode = (sceneIndex: number, mode: "before" | "withAI") => {
-    setSceneModes((prev) => ({ ...prev, [sceneIndex]: mode }));
+  const shouldReduceMotion = useReducedMotion();
+  const currentScene = scenesData[activeSceneIndex];
+  const currentState = sceneStates[currentScene.id] || "with-ai";
+
+  const toggleSceneState = (sceneId: number, state: "before" | "with-ai") => {
+    setSceneStates((prev) => ({ ...prev, [sceneId]: state }));
   };
 
   return (
     <section
-      id="scenes"
+      id="story-scenes"
       style={{
-        borderBottom: "1px solid var(--border)",
         backgroundColor: "var(--bg-0)",
+        borderBottom: "1px solid var(--border)",
       }}
       className="section-spacing"
     >
       <div className="site-container">
-        {/* Sticky Section Heading */}
-        <div
-          style={{
-            marginBottom: "56px",
-            borderBottom: "1px solid var(--border)",
-            paddingBottom: "32px",
-          }}
-        >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
-            <span style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "var(--accent)" }} />
-            <span
-              style={{
-                fontSize: "11px",
-                letterSpacing: "3px",
-                textTransform: "uppercase",
-                color: "#151515",
-                fontFamily: "var(--font-mono)",
-                fontWeight: "700",
-              }}
-            >
-              The Operations Story
-            </span>
-          </div>
-
-          <h2
-            className="text-section-title"
+        {/* Sticky Heading & Story Intro */}
+        <div style={{ marginBottom: "56px" }}>
+          <p
             style={{
+              fontSize: "12px",
+              color: "var(--accent)",
+              letterSpacing: "3px",
+              textTransform: "uppercase",
+              fontWeight: "600",
+              marginBottom: "12px",
+            }}
+          >
+            Real Small Business Friction
+          </p>
+          <h2
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: "clamp(32px, 5vw, 52px)",
+              fontWeight: "400",
+              lineHeight: "1.15",
+              color: "var(--text-1)",
               marginBottom: "16px",
-              color: "#151515",
             }}
           >
             A day in a small business
           </h2>
-
           <p
             style={{
-              fontSize: "16px",
+              fontSize: "17px",
               color: "var(--text-2)",
-              maxWidth: "680px",
-              lineHeight: "1.7",
-              margin: 0,
+              maxWidth: "600px",
+              lineHeight: "1.6",
             }}
           >
-            Where manual hours get lost across scattered WhatsApp chats, phone calls, and paperwork — and how practical web engineering and AI give those hours back.
+            Six moments where scattered messages, missed calls, and manual paperwork slow down a growing shop — and how thoughtful software and AI fix each one.
           </p>
         </div>
 
-        {/* Six Scenes Stack */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-          {scenesData.map((scene, index) => {
-            const currentMode = sceneModes[index] || "withAI";
-
-            return (
+        {/* ── DESKTOP VIEW: Scroll/Tab Driven with Progress Indicator ── */}
+        <div className="hidden md:block">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "320px 1fr",
+              gap: "48px",
+              alignItems: "start",
+            }}
+          >
+            {/* Left: Progress Indicator & Scene Selector */}
+            <div
+              style={{
+                position: "sticky",
+                top: "100px",
+                backgroundColor: "var(--bg-1)",
+                border: "1px solid var(--border)",
+                borderRadius: "12px",
+                padding: "20px",
+              }}
+            >
               <div
-                key={scene.id}
-                className="card-standard"
                 style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #E6DFD3",
-                  borderRadius: "14px",
-                  padding: "clamp(24px, 4vw, 36px)",
-                  boxShadow: "0 4px 20px rgba(21, 21, 21, 0.04)",
+                  fontSize: "11px",
+                  fontWeight: "600",
+                  letterSpacing: "1.5px",
+                  textTransform: "uppercase",
+                  color: "var(--text-3)",
+                  marginBottom: "16px",
                 }}
               >
-                {/* Top Header of Card: Scene Number, Title & Slider Toggle */}
+                Progress: Scene {activeSceneIndex + 1} of {scenesData.length}
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                {scenesData.map((s, idx) => {
+                  const isActive = idx === activeSceneIndex;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setActiveSceneIndex(idx)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "12px",
+                        padding: "10px 12px",
+                        borderRadius: "8px",
+                        border: "1px solid",
+                        borderColor: isActive ? "var(--border-hover)" : "transparent",
+                        backgroundColor: isActive ? "var(--bg-2)" : "transparent",
+                        cursor: "pointer",
+                        textAlign: "left",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: "24px",
+                          height: "24px",
+                          borderRadius: "50%",
+                          backgroundColor: isActive ? "var(--accent)" : "var(--bg-3)",
+                          color: isActive ? "#0a0a0a" : "var(--text-2)",
+                          fontSize: "11px",
+                          fontWeight: "700",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {s.id}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: "13px",
+                          fontWeight: isActive ? "600" : "400",
+                          color: isActive ? "var(--text-1)" : "var(--text-2)",
+                          lineHeight: "1.3",
+                        }}
+                      >
+                        {s.problem.text}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right: Active Scene Interactive Stage */}
+            <div>
+              <div
+                className="ds-card"
+                style={{
+                  minHeight: "440px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                {/* Scene Header & Mode Toggle Slider */}
+                <div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: "28px",
+                      flexWrap: "wrap",
+                      gap: "16px",
+                    }}
+                  >
+                    <div>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "11px",
+                          color: "var(--accent)",
+                          textTransform: "uppercase",
+                          letterSpacing: "2px",
+                        }}
+                      >
+                        SCENE 0{currentScene.id}
+                      </span>
+                      <h3
+                        style={{
+                          fontFamily: "var(--font-serif)",
+                          fontSize: "26px",
+                          fontWeight: "400",
+                          color: "var(--text-1)",
+                          marginTop: "4px",
+                        }}
+                      >
+                        {currentScene.problem.text}
+                      </h3>
+                    </div>
+
+                    {/* Before / With-AI Sliding Toggle */}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        backgroundColor: "var(--bg-2)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "30px",
+                        padding: "4px",
+                        position: "relative",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleSceneState(currentScene.id, "before")}
+                        style={{
+                          padding: "6px 14px",
+                          fontSize: "12px",
+                          fontWeight: "600",
+                          borderRadius: "20px",
+                          border: "none",
+                          cursor: "pointer",
+                          backgroundColor: currentState === "before" ? "#282828" : "transparent",
+                          color: currentState === "before" ? "#ff6b6b" : "var(--text-2)",
+                          transition: "all 0.2s ease",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        <AlertCircle size={13} />
+                        <span>Before</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleSceneState(currentScene.id, "with-ai")}
+                        style={{
+                          padding: "6px 14px",
+                          fontSize: "12px",
+                          fontWeight: "600",
+                          borderRadius: "20px",
+                          border: "none",
+                          cursor: "pointer",
+                          backgroundColor: currentState === "with-ai" ? "var(--accent)" : "transparent",
+                          color: currentState === "with-ai" ? "#0a0a0a" : "var(--text-2)",
+                          transition: "all 0.2s ease",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        <CheckCircle2 size={13} />
+                        <span>With AI / Better Web</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Scene Content Transition Container */}
+                  <AnimatePresence mode="wait">
+                    {currentState === "before" ? (
+                      <motion.div
+                        key={`before-${currentScene.id}`}
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 12 }}
+                        transition={{ duration: 0.35, ease: TRANSITION_EASE }}
+                        style={{
+                          padding: "24px",
+                          borderRadius: "8px",
+                          backgroundColor: "rgba(255, 107, 107, 0.05)",
+                          border: "1px solid rgba(255, 107, 107, 0.2)",
+                          marginBottom: "24px",
+                        }}
+                      >
+                        <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
+                          <span style={{ fontSize: "11px", fontWeight: "700", color: "#ff6b6b", textTransform: "uppercase" }}>
+                            The Problem State
+                          </span>
+                        </div>
+                        <h4 style={{ fontSize: "18px", color: "var(--text-1)", fontWeight: "600", marginBottom: "10px" }}>
+                          {currentScene.problem.text}
+                        </h4>
+                        <p style={{ fontSize: "15px", color: "var(--text-2)", lineHeight: "1.7" }}>
+                          {currentScene.problem.detail}
+                        </p>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key={`with-ai-${currentScene.id}`}
+                        initial={{ opacity: 0, x: 12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -12 }}
+                        transition={{ duration: 0.35, ease: TRANSITION_EASE }}
+                        style={{
+                          padding: "24px",
+                          borderRadius: "8px",
+                          backgroundColor: "rgba(200, 169, 110, 0.08)",
+                          border: "1px solid rgba(200, 169, 110, 0.25)",
+                          marginBottom: "24px",
+                        }}
+                      >
+                        <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
+                          <span style={{ fontSize: "11px", fontWeight: "700", color: "var(--accent)", textTransform: "uppercase" }}>
+                            The Solution &amp; Result
+                          </span>
+                        </div>
+                        <h4 style={{ fontSize: "18px", color: "var(--text-1)", fontWeight: "600", marginBottom: "8px" }}>
+                          Fix: {currentScene.fix.text}
+                        </h4>
+                        <p style={{ fontSize: "15px", color: "var(--text-2)", lineHeight: "1.7", marginBottom: "16px" }}>
+                          {currentScene.fix.detail}
+                        </p>
+                        <div
+                          style={{
+                            padding: "10px 14px",
+                            borderRadius: "6px",
+                            backgroundColor: "var(--bg-2)",
+                            border: "1px solid var(--border)",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "8px",
+                            fontSize: "14px",
+                            fontWeight: "500",
+                            color: "var(--text-1)",
+                          }}
+                        >
+                          <span style={{ color: "var(--accent)" }}>✓</span>
+                          <span><strong>Result:</strong> {currentScene.result}</span>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Footer Tag: Built Before In ... */}
                 <div
                   style={{
+                    paddingTop: "20px",
+                    borderTop: "1px solid var(--border)",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
                     flexWrap: "wrap",
-                    gap: "16px",
-                    paddingBottom: "20px",
-                    borderBottom: "1px solid #E6DFD3",
-                    marginBottom: "24px",
+                    gap: "12px",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <div style={{ fontSize: "13px", color: "var(--text-2)" }}>
+                    <span style={{ fontWeight: "600", color: "var(--text-1)" }}>
+                      {currentScene.builtIn.text}
+                    </span>
+                    {currentScene.builtIn.links?.map((link, i) => (
+                      <span key={link.name}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            color: "var(--accent)",
+                            textDecoration: "underline",
+                            textUnderlineOffset: "3px",
+                            marginLeft: "4px",
+                          }}
+                        >
+                          {link.name}
+                        </a>
+                        {i < currentScene.builtIn.links!.length - 1 && " · "}
+                      </span>
+                    ))}
+                    {currentScene.builtIn.isProposed && (
+                      <span
+                        style={{
+                          display: "inline-block",
+                          marginLeft: "6px",
+                          padding: "2px 8px",
+                          fontSize: "11px",
+                          borderRadius: "4px",
+                          backgroundColor: "rgba(255, 255, 255, 0.08)",
+                          color: "var(--accent)",
+                          border: "1px solid rgba(200, 169, 110, 0.3)",
+                        }}
+                      >
+                        Proposed
+                      </span>
+                    )}
+                  </div>
+
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <button
+                      type="button"
+                      disabled={activeSceneIndex === 0}
+                      onClick={() => setActiveSceneIndex((prev) => Math.max(0, prev - 1))}
+                      style={{
+                        padding: "6px 12px",
+                        fontSize: "12px",
+                        borderRadius: "6px",
+                        backgroundColor: "var(--bg-2)",
+                        border: "1px solid var(--border)",
+                        color: activeSceneIndex === 0 ? "var(--text-3)" : "var(--text-1)",
+                        cursor: activeSceneIndex === 0 ? "not-allowed" : "pointer",
+                      }}
+                    >
+                      ← Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={activeSceneIndex === scenesData.length - 1}
+                      onClick={() => setActiveSceneIndex((prev) => Math.min(scenesData.length - 1, prev + 1))}
+                      style={{
+                        padding: "6px 12px",
+                        fontSize: "12px",
+                        borderRadius: "6px",
+                        backgroundColor: "var(--bg-2)",
+                        border: "1px solid var(--border)",
+                        color: activeSceneIndex === scenesData.length - 1 ? "var(--text-3)" : "var(--text-1)",
+                        cursor: activeSceneIndex === scenesData.length - 1 ? "not-allowed" : "pointer",
+                      }}
+                    >
+                      Next →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── MOBILE VIEW: Stacked Cards (No Pinning, No Horizontal Scroll) ── */}
+        <div className="block md:hidden">
+          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+            {scenesData.map((scene) => {
+              const state = sceneStates[scene.id] || "with-ai";
+              return (
+                <div
+                  key={scene.id}
+                  className="ds-card"
+                  style={{
+                    padding: "20px",
+                  }}
+                >
+                  <div style={{ marginBottom: "14px" }}>
                     <span
                       style={{
-                        fontSize: "11.5px",
                         fontFamily: "var(--font-mono)",
-                        color: "#151515",
-                        fontWeight: "700",
-                        backgroundColor: "#F0EAE1",
-                        padding: "3px 8px",
-                        borderRadius: "4px",
+                        fontSize: "10.5px",
+                        color: "var(--accent)",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
                       }}
                     >
                       SCENE 0{scene.id}
@@ -260,210 +607,134 @@ export function StoryScenes() {
                     <h3
                       style={{
                         fontFamily: "var(--font-serif)",
-                        fontSize: "clamp(19px, 2.5vw, 24px)",
-                        color: "#151515",
-                        margin: 0,
+                        fontSize: "20px",
+                        color: "var(--text-1)",
+                        marginTop: "4px",
+                        marginBottom: "12px",
                       }}
                     >
-                      {scene.title}
+                      {scene.problem.text}
                     </h3>
+
+                    {/* Mobile Toggle */}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        backgroundColor: "var(--bg-2)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "30px",
+                        padding: "3px",
+                        width: "fit-content",
+                        marginBottom: "16px",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleSceneState(scene.id, "before")}
+                        style={{
+                          padding: "5px 10px",
+                          fontSize: "11px",
+                          fontWeight: "600",
+                          borderRadius: "16px",
+                          border: "none",
+                          backgroundColor: state === "before" ? "#282828" : "transparent",
+                          color: state === "before" ? "#ff6b6b" : "var(--text-2)",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Before
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleSceneState(scene.id, "with-ai")}
+                        style={{
+                          padding: "5px 10px",
+                          fontSize: "11px",
+                          fontWeight: "600",
+                          borderRadius: "16px",
+                          border: "none",
+                          backgroundColor: state === "with-ai" ? "var(--accent)" : "transparent",
+                          color: state === "with-ai" ? "#0a0a0a" : "var(--text-2)",
+                          cursor: "pointer",
+                        }}
+                      >
+                        With AI
+                      </button>
+                    </div>
                   </div>
 
-                  {/* "Before / With AI" Slider Control */}
+                  {state === "before" ? (
+                    <div
+                      style={{
+                        padding: "16px",
+                        borderRadius: "8px",
+                        backgroundColor: "rgba(255, 107, 107, 0.05)",
+                        border: "1px solid rgba(255, 107, 107, 0.2)",
+                        marginBottom: "16px",
+                      }}
+                    >
+                      <div style={{ fontSize: "11px", fontWeight: "700", color: "#ff6b6b", marginBottom: "4px" }}>
+                        PROBLEM
+                      </div>
+                      <p style={{ fontSize: "13.5px", color: "var(--text-2)", lineHeight: "1.6" }}>
+                        {scene.problem.detail}
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        padding: "16px",
+                        borderRadius: "8px",
+                        backgroundColor: "rgba(200, 169, 110, 0.08)",
+                        border: "1px solid rgba(200, 169, 110, 0.25)",
+                        marginBottom: "16px",
+                      }}
+                    >
+                      <div style={{ fontSize: "11px", fontWeight: "700", color: "var(--accent)", marginBottom: "4px" }}>
+                        WITH AI / BETTER EXPERIENCE
+                      </div>
+                      <p style={{ fontSize: "13.5px", color: "var(--text-1)", fontWeight: "500", marginBottom: "6px" }}>
+                        Fix: {scene.fix.text}
+                      </p>
+                      <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: "1.5", marginBottom: "10px" }}>
+                        {scene.fix.detail}
+                      </p>
+                      <div style={{ fontSize: "12.5px", color: "var(--text-1)", fontWeight: "600" }}>
+                        Result: {scene.result}
+                      </div>
+                    </div>
+                  )}
+
                   <div
                     style={{
-                      display: "inline-flex",
-                      padding: "3px",
-                      borderRadius: "8px",
-                      backgroundColor: "#F0EAE1",
-                      border: "1px solid #E6DFD3",
+                      paddingTop: "12px",
+                      borderTop: "1px solid var(--border)",
+                      fontSize: "12px",
+                      color: "var(--text-2)",
                     }}
-                    role="group"
-                    aria-label={`Toggle state for ${scene.title}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => toggleMode(index, "before")}
-                      aria-pressed={currentMode === "before"}
-                      style={{
-                        padding: "6px 14px",
-                        fontSize: "12px",
-                        fontWeight: "600",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        border: "none",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        backgroundColor: currentMode === "before" ? "#FFFFFF" : "transparent",
-                        color: currentMode === "before" ? "#B91C1C" : "#6B665E",
-                        boxShadow: currentMode === "before" ? "0 2px 6px rgba(21, 21, 21, 0.08)" : "none",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <AlertCircle size={13} />
-                      <span>Before</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => toggleMode(index, "withAI")}
-                      aria-pressed={currentMode === "withAI"}
-                      style={{
-                        padding: "6px 14px",
-                        fontSize: "12px",
-                        fontWeight: "600",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        border: "none",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        backgroundColor: currentMode === "withAI" ? "#151515" : "transparent",
-                        color: currentMode === "withAI" ? "#F7F3EC" : "#6B665E",
-                        boxShadow: currentMode === "withAI" ? "0 2px 6px rgba(21, 21, 21, 0.15)" : "none",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <Zap size={13} color={currentMode === "withAI" ? "#C8A96E" : "#6B665E"} />
-                      <span>With AI</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* State Content Area */}
-                <div style={{ minHeight: "135px" }}>
-                  <AnimatePresence mode="wait">
-                    {currentMode === "before" ? (
-                      <motion.div
-                        key={`before-${scene.id}`}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 10 }}
-                        transition={{ duration: 0.25, ease: TRANSITION_EASE }}
-                        style={{
-                          padding: "20px",
-                          borderRadius: "10px",
-                          backgroundColor: "#FEF2F2",
-                          border: "1px solid #FEE2E2",
-                        }}
-                      >
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
-                          <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#DC2626" }} />
-                          <span style={{ fontSize: "11px", fontWeight: "700", color: "#B91C1C", textTransform: "uppercase", letterSpacing: "1px" }}>
-                            The Friction
-                          </span>
-                        </div>
-                        <h4 style={{ fontSize: "16px", color: "#151515", fontWeight: "600", marginBottom: "6px" }}>
-                          {scene.problem.headline}
-                        </h4>
-                        <p style={{ fontSize: "14.5px", color: "#4B5563", lineHeight: "1.7", marginBottom: "12px" }}>
-                          {scene.problem.details}
-                        </p>
-                        <div style={{ fontSize: "13px", color: "#B91C1C", display: "flex", alignItems: "center", gap: "6px", fontWeight: "500" }}>
-                          <span><strong>The Cost:</strong> {scene.problem.impact}</span>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key={`withai-${scene.id}`}
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{ duration: 0.25, ease: TRANSITION_EASE }}
-                        style={{
-                          padding: "20px",
-                          borderRadius: "10px",
-                          backgroundColor: "#F7F3EC",
-                          border: "1px solid #E6DFD3",
-                        }}
-                      >
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
-                          <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#B8934A" }} />
-                          <span style={{ fontSize: "11px", fontWeight: "700", color: "#151515", textTransform: "uppercase", letterSpacing: "1px" }}>
-                            With AI / Better Experience
-                          </span>
-                        </div>
-                        <h4 style={{ fontSize: "16px", color: "#151515", fontWeight: "600", marginBottom: "6px" }}>
-                          {scene.solution.headline}
-                        </h4>
-                        <p style={{ fontSize: "14.5px", color: "#6B665E", lineHeight: "1.7", marginBottom: "12px" }}>
-                          {scene.solution.details}
-                        </p>
-                        <div style={{ fontSize: "13.5px", color: "#065F46", display: "flex", alignItems: "center", gap: "6px", fontWeight: "500" }}>
-                          <CheckCircle2 size={16} color="#059669" />
-                          <span><strong>Result:</strong> {scene.solution.result}</span>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Built before in footer */}
-                <div
-                  style={{
-                    marginTop: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid #E6DFD3",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: "10px",
-                  }}
-                >
-                  <div style={{ fontSize: "13px", color: "#6B665E", display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px" }}>
                     <span>{scene.builtIn.text}</span>
-                    {scene.builtIn.links?.map((link, lIdx) => (
-                      <a
-                        key={link.name}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          color: "#151515",
-                          fontWeight: "600",
-                          textDecoration: "underline",
-                          textUnderlineOffset: "3px",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "3px",
-                        }}
-                      >
-                        {link.name}
-                        <ExternalLink size={12} />
-                        {lIdx < (scene.builtIn.links?.length || 0) - 1 && <span style={{ textDecoration: "none", color: "#6B665E" }}>,</span>}
-                      </a>
-                    ))}
-                    {scene.builtIn.isProposed && (
-                      <span
-                        style={{
-                          fontSize: "11px",
-                          fontFamily: "var(--font-mono)",
-                          backgroundColor: "#F0EAE1",
-                          border: "1px solid #E6DFD3",
-                          padding: "2px 8px",
-                          borderRadius: "4px",
-                          color: "#6B665E",
-                          fontWeight: "600",
-                        }}
-                      >
-                        Proposed, not yet delivered for a client
+                    {scene.builtIn.links?.map((link, idx) => (
+                      <span key={link.name}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "var(--accent)", textDecoration: "underline" }}
+                        >
+                          {link.name}
+                        </a>
+                        {idx < scene.builtIn.links!.length - 1 && " · "}
                       </span>
-                    )}
+                    ))}
                   </div>
-
-                  <span style={{ fontSize: "11px", color: "#8C857B", fontFamily: "var(--font-mono)" }}>
-                    Scene 0{scene.id} / 06
-                  </span>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
-export default StoryScenes;

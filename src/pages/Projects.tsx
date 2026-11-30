@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { projects, Project } from "@/data/projects";
 import { Github, ArrowUpRight } from "lucide-react";
@@ -16,51 +16,51 @@ interface ProjectBrand {
 
 const projectBrands: Record<string, ProjectBrand> = {
   "aranya-organic-dairy": {
-    barColor: "#2D5A27",
-    badgeBg: "rgba(45, 90, 39, 0.08)",
-    badgeColor: "#1E3A1A",
+    barColor: "#10b981",
+    badgeBg: "rgba(16, 185, 129, 0.12)",
+    badgeColor: "#6ee7b7",
     stageTag: "Client Deployment · Vedic Dairy E-Commerce",
     previewType: "browser-aranya",
   },
   "sr-travels": {
-    barColor: "#0A192F",
-    badgeBg: "rgba(10, 25, 47, 0.08)",
-    badgeColor: "#0A192F",
+    barColor: "#38bdf8",
+    badgeBg: "rgba(56, 189, 248, 0.12)",
+    badgeColor: "#7dd3fc",
     stageTag: "Client Deployment · Travel & Fleet Dispatch",
     previewType: "phone-travel",
   },
   "dino-leathers": {
-    barColor: "#6E3416",
-    badgeBg: "rgba(110, 52, 22, 0.08)",
-    badgeColor: "#5C2C16",
+    barColor: "#c8a96e",
+    badgeBg: "rgba(200, 169, 110, 0.12)",
+    badgeColor: "#c8a96e",
     stageTag: "Client Deployment · Artisanal D2C Catalog",
     previewType: "phone-leather",
   },
   "mediaguard": {
-    barColor: "#0F172A",
-    badgeBg: "rgba(15, 23, 42, 0.08)",
-    badgeColor: "#0F172A",
+    barColor: "#10b981",
+    badgeBg: "rgba(16, 185, 129, 0.12)",
+    badgeColor: "#6ee7b7",
     stageTag: "Production CDSS · Multi-Agent Healthcare AI",
     previewType: "system-cdss",
   },
   "townrise-intelligence": {
-    barColor: "#1E1B4B",
-    badgeBg: "rgba(30, 27, 75, 0.08)",
-    badgeColor: "#1E1B4B",
+    barColor: "#818cf8",
+    badgeBg: "rgba(129, 140, 248, 0.12)",
+    badgeColor: "#a5b4fc",
     stageTag: "Flagship AI Engine · Under Work Process",
     previewType: "system-townrise",
   },
   "townrise-ai": {
-    barColor: "#1E1B4B",
-    badgeBg: "rgba(30, 27, 75, 0.08)",
-    badgeColor: "#1E1B4B",
+    barColor: "#818cf8",
+    badgeBg: "rgba(129, 140, 248, 0.12)",
+    badgeColor: "#a5b4fc",
     stageTag: "Flagship AI Engine · Under Work Process",
     previewType: "system-townrise",
   },
   "job-mail-ai-agent": {
-    barColor: "#18181B",
-    badgeBg: "rgba(24, 24, 27, 0.08)",
-    badgeColor: "#18181B",
+    barColor: "#c8a96e",
+    badgeBg: "rgba(200, 169, 110, 0.12)",
+    badgeColor: "#c8a96e",
     stageTag: "Workflow Automation · Contextual Recruiter Outreach",
   },
 };
@@ -86,9 +86,9 @@ export default function Projects() {
   const renderProjectCard = (p: Project, index: number) => {
     const isFlagship = p.flagship;
     const brand = projectBrands[p.slug] || {
-      barColor: "#151515",
-      badgeBg: "rgba(21, 21, 21, 0.06)",
-      badgeColor: "#151515",
+      barColor: "#c8a96e",
+      badgeBg: "rgba(200, 169, 110, 0.12)",
+      badgeColor: "#c8a96e",
       stageTag: p.category,
     };
 
@@ -101,13 +101,13 @@ export default function Projects() {
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
         style={{
-          backgroundColor: "#FFFFFF",
+          backgroundColor: "var(--bg-1)",
           border: "1px solid var(--border)",
           borderRadius: "16px",
           padding: isFlagship ? "clamp(22px, 4vw, 44px) clamp(16px, 4vw, 36px)" : "clamp(20px, 4vw, 32px) clamp(16px, 3vw, 28px)",
           position: "relative",
           overflow: "hidden",
-          boxShadow: "0 2px 14px rgba(21, 21, 21, 0.04)",
+          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.35)",
         }}
       >
         <div
@@ -158,8 +158,8 @@ export default function Projects() {
                     fontWeight: "700",
                     letterSpacing: "1px",
                     textTransform: "uppercase",
-                    color: "#151515",
-                    backgroundColor: "#FAF7F2",
+                    color: "var(--accent)",
+                    backgroundColor: "var(--accent-dim)",
                     border: "1px solid var(--border)",
                     padding: "2px 8px",
                     borderRadius: "4px",
@@ -191,7 +191,7 @@ export default function Projects() {
                 fontFamily: "var(--font-serif)",
                 fontSize: isFlagship ? "clamp(26px, 4vw, 42px)" : "clamp(22px, 3.5vw, 28px)",
                 fontWeight: "400",
-                color: "#151515",
+                color: "var(--text-1)",
                 letterSpacing: "-0.8px",
                 lineHeight: "1.12",
                 marginBottom: "10px",
@@ -203,7 +203,7 @@ export default function Projects() {
             <p
               style={{
                 fontSize: "16px",
-                color: "#555048",
+                color: "var(--accent)",
                 marginBottom: "24px",
                 fontWeight: "500",
                 lineHeight: "1.55",
@@ -229,8 +229,8 @@ export default function Projects() {
               </p>
               <p
                 style={{
-                  fontSize: "16px",
-                  color: "#3A3630",
+                  fontSize: "15px",
+                  color: "var(--text-2)",
                   lineHeight: "1.7",
                   maxWidth: "68ch",
                 }}
@@ -255,8 +255,8 @@ export default function Projects() {
               </p>
               <p
                 style={{
-                  fontSize: "16px",
-                  color: "#3A3630",
+                  fontSize: "15px",
+                  color: "var(--text-2)",
                   lineHeight: "1.7",
                   maxWidth: "68ch",
                 }}
@@ -279,11 +279,11 @@ export default function Projects() {
                   style={{
                     fontFamily: "var(--font-mono)",
                     fontSize: "11.5px",
-                    color: "#4A453E",
+                    color: "var(--text-2)",
                     border: "1px solid var(--border)",
                     padding: "4px 9px",
                     borderRadius: "4px",
-                    backgroundColor: "#FAF7F2",
+                    backgroundColor: "var(--bg-2)",
                     fontWeight: "500",
                   }}
                 >
@@ -305,7 +305,7 @@ export default function Projects() {
                   href={p.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ink"
+                  className="btn-primary"
                   style={{
                     minHeight: "44px",
                     padding: "10px 20px",
@@ -332,8 +332,8 @@ export default function Projects() {
                     gap: "6px",
                     padding: "10px 18px",
                     border: "1px solid var(--border)",
-                    color: "#151515",
-                    backgroundColor: "#FFFFFF",
+                    color: "var(--text-1)",
+                    backgroundColor: "var(--bg-2)",
                     borderRadius: "6px",
                     fontSize: "14px",
                     fontWeight: "500",
@@ -346,42 +346,6 @@ export default function Projects() {
                 </a>
               )}
 
-              {p.slug === "aranya-organic-dairy" && (
-                <Link
-                  to="/blog/building-and-deploying-aranya-organic-dairy-farm-live-ai-engineer-guide"
-                  style={{
-                    minHeight: "44px",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    fontSize: "14px",
-                    color: "#151515",
-                    fontWeight: "600",
-                    textDecoration: "underline",
-                    textUnderlineOffset: "4px",
-                  }}
-                >
-                  Read Architecture Case Study →
-                </Link>
-              )}
-
-              {p.slug === "mediaguard" && (
-                <Link
-                  to="/blog/how-i-built-mediaguard-multi-agent-ai-system"
-                  style={{
-                    minHeight: "44px",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    fontSize: "14px",
-                    color: "#151515",
-                    fontWeight: "600",
-                    textDecoration: "underline",
-                    textUnderlineOffset: "4px",
-                  }}
-                >
-                  Read Case Study →
-                </Link>
-              )}
-
               {(p.slug === "townrise-intelligence" || p.slug === "townrise-ai") && (
                 <a
                   href="https://github.com/Adithya0805/townrise-intelligence"
@@ -392,7 +356,7 @@ export default function Projects() {
                     display: "inline-flex",
                     alignItems: "center",
                     fontSize: "14px",
-                    color: "#151515",
+                    color: "var(--accent)",
                     fontWeight: "600",
                     textDecoration: "underline",
                     textUnderlineOffset: "4px",
@@ -678,7 +642,7 @@ export default function Projects() {
 
               <div
                 style={{
-                  backgroundColor: "#FAF7F2",
+                  backgroundColor: "var(--bg-2)",
                   border: "1px solid var(--border)",
                   borderRadius: "12px",
                   padding: "20px",
@@ -692,7 +656,7 @@ export default function Projects() {
                     <p
                       style={{
                         fontSize: "11px",
-                        color: "#151515",
+                        color: "var(--accent)",
                         letterSpacing: "1px",
                         textTransform: "uppercase",
                         fontWeight: "700",
@@ -705,7 +669,7 @@ export default function Projects() {
                     <p
                       style={{
                         fontSize: "15px",
-                        color: "#2B2823",
+                        color: "var(--text-1)",
                         lineHeight: "1.65",
                         overflowWrap: "anywhere",
                       }}
@@ -733,7 +697,7 @@ export default function Projects() {
                     <p
                       style={{
                         fontSize: "14px",
-                        color: "#555048",
+                        color: "var(--text-2)",
                         lineHeight: "1.65",
                       }}
                     >
@@ -741,31 +705,6 @@ export default function Projects() {
                     </p>
                   </div>
                 )}
-
-                <div
-                  style={{
-                    borderTop: "1px solid var(--border)",
-                    paddingTop: "12px",
-                    marginTop: "auto",
-                  }}
-                >
-                  <Link
-                    to="/tools"
-                    style={{
-                      minHeight: "44px",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      fontSize: "13.5px",
-                      color: "#151515",
-                      fontWeight: "600",
-                      textDecoration: "none",
-                    }}
-                  >
-                    <span>Explore interactive sandbox in AI Tools</span>
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </div>
               </div>
             </div>
           )}
@@ -813,9 +752,8 @@ export default function Projects() {
               gap: "8px",
               padding: "4px 12px",
               borderRadius: "100px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "var(--bg-1)",
               border: "1px solid var(--border)",
-              boxShadow: "0 2px 6px rgba(21, 21, 21, 0.04)",
               marginBottom: "20px",
             }}
           >
@@ -824,7 +762,7 @@ export default function Projects() {
                 width: "6px",
                 height: "6px",
                 borderRadius: "50%",
-                backgroundColor: "#059669",
+                backgroundColor: "#4ade80",
               }}
             />
             <span
@@ -833,7 +771,7 @@ export default function Projects() {
                 fontWeight: "700",
                 letterSpacing: "2.5px",
                 textTransform: "uppercase",
-                color: "#151515",
+                color: "var(--text-1)",
                 fontFamily: "var(--font-mono)",
               }}
             >
@@ -856,14 +794,14 @@ export default function Projects() {
                 fontFamily: "var(--font-serif)",
                 fontSize: "clamp(40px, 6vw, 76px)",
                 fontWeight: "400",
-                color: "#151515",
+                color: "var(--text-1)",
                 lineHeight: "1.02",
                 letterSpacing: "-2px",
                 maxWidth: "680px",
               }}
             >
               Websites and AI systems built for{" "}
-              <span style={{ fontStyle: "italic", textDecoration: "underline", textDecorationColor: "var(--border)", textUnderlineOffset: "6px" }}>
+              <span style={{ fontStyle: "italic", color: "var(--accent)", textDecoration: "underline", textDecorationColor: "var(--border)", textUnderlineOffset: "6px" }}>
                 real operations.
               </span>
             </h1>
@@ -887,7 +825,7 @@ export default function Projects() {
                       fontFamily: "var(--font-serif)",
                       fontSize: "36px",
                       fontWeight: "400",
-                      color: "#151515",
+                      color: "var(--text-1)",
                       lineHeight: "1",
                       marginBottom: "4px",
                     }}
@@ -930,8 +868,8 @@ export default function Projects() {
                 gap: "8px",
                 padding: "5px 14px",
                 borderRadius: "100px",
-                backgroundColor: "#151515",
-                border: "1px solid #151515",
+                backgroundColor: "var(--bg-1)",
+                border: "1px solid var(--border)",
               }}
             >
               <span
@@ -939,7 +877,7 @@ export default function Projects() {
                   width: "6px",
                   height: "6px",
                   borderRadius: "50%",
-                  backgroundColor: "#25D366",
+                  backgroundColor: "#4ade80",
                   flexShrink: 0,
                 }}
               />
@@ -949,7 +887,7 @@ export default function Projects() {
                   fontWeight: "700",
                   letterSpacing: "2px",
                   textTransform: "uppercase",
-                  color: "#F7F3EC",
+                  color: "var(--text-1)",
                   fontFamily: "var(--font-mono)",
                 }}
               >
@@ -990,7 +928,7 @@ export default function Projects() {
                 gap: "8px",
                 padding: "5px 14px",
                 borderRadius: "100px",
-                backgroundColor: "#FAF7F2",
+                backgroundColor: "var(--bg-1)",
                 border: "1px solid var(--border)",
               }}
             >
@@ -999,7 +937,7 @@ export default function Projects() {
                   width: "6px",
                   height: "6px",
                   borderRadius: "50%",
-                  backgroundColor: "#C8A96E",
+                  backgroundColor: "var(--accent)",
                   flexShrink: 0,
                 }}
               />
@@ -1009,11 +947,11 @@ export default function Projects() {
                   fontWeight: "700",
                   letterSpacing: "2px",
                   textTransform: "uppercase",
-                  color: "#151515",
+                  color: "var(--text-1)",
                   fontFamily: "var(--font-mono)",
                 }}
               >
-                Personal &amp; Research
+                AI Systems &amp; Automation
               </span>
             </div>
             <span
@@ -1023,7 +961,7 @@ export default function Projects() {
                 fontFamily: "var(--font-mono)",
               }}
             >
-              {personalProjects.length} projects · AI systems, tools &amp; experiments
+              {personalProjects.length} projects · AI systems &amp; workflows
             </span>
           </div>
 
@@ -1057,14 +995,14 @@ export default function Projects() {
                 fontWeight: "600",
               }}
             >
-              Capabilities & Stack
+              Capabilities &amp; Stack
             </p>
             <h2
               style={{
                 fontFamily: "var(--font-serif)",
                 fontSize: "clamp(28px, 4vw, 38px)",
                 fontWeight: "400",
-                color: "#151515",
+                color: "var(--text-1)",
                 letterSpacing: "-0.5px",
               }}
             >
@@ -1077,11 +1015,10 @@ export default function Projects() {
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(4, 1fr)",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "var(--bg-1)",
               border: "1px solid var(--border)",
               borderRadius: "14px",
               overflow: "hidden",
-              boxShadow: "0 2px 12px rgba(21, 21, 21, 0.04)",
             }}
           >
             {[
@@ -1143,7 +1080,7 @@ export default function Projects() {
                     fontWeight: "700",
                     letterSpacing: "1.5px",
                     textTransform: "uppercase",
-                    color: "#151515",
+                    color: "var(--text-1)",
                     marginBottom: "20px",
                     fontFamily: "var(--font-mono)",
                   }}
@@ -1156,7 +1093,7 @@ export default function Projects() {
                       key={skill}
                       style={{
                         fontSize: "13.5px",
-                        color: "#3A3630",
+                        color: "var(--text-2)",
                         padding: "8px 0",
                         borderBottom: "1px solid var(--border)",
                         display: "flex",

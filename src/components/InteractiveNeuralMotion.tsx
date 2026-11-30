@@ -19,7 +19,7 @@ const HUB_PROJECTS: NeuralHubProject[] = [
     outcome:
       projectBySlug.get("mediaguard")?.impact?.split(".")[0] + "." ||
       "Processes full patient records end-to-end in <8s.",
-    href: "/blog/how-i-built-mediaguard-multi-agent-ai-system",
+    href: "/work#mediaguard",
   },
   {
     id: "urimai",
@@ -33,14 +33,14 @@ const HUB_PROJECTS: NeuralHubProject[] = [
     name: "TownRise AI",
     outcome:
       "Geospatial growth scoring across 50+ regional Tamil Nadu corridors.",
-    href: "/blog/how-i-built-townrise-ai-real-estate-platform",
+    href: "/work#townrise-intelligence",
   },
   {
     id: "aranya",
     name: "Aranya",
     outcome:
       "Live A2 dairy storefront with <1.1s LCP, 100/100 SEO & Ask Farm AI.",
-    href: "/blog/building-and-deploying-aranya-organic-dairy-farm-live-ai-engineer-guide",
+    href: "/work#aranya-organic-dairy",
   },
   {
     id: "sr-travels",
@@ -61,9 +61,9 @@ const HUB_PROJECTS: NeuralHubProject[] = [
 // Spread 6 hub indices evenly across the Fibonacci sphere bands
 const HUB_INDEX_RATIOS = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9];
 
-const INK_HEX = "#151515";
-const GOLD_HEX = "#B8934A";
-const CREAM_HEX = "#F7F3EC";
+const INK_HEX = "#f0f0f0";
+const GOLD_HEX = "#c8a96e";
+const CREAM_HEX = "#0d0d10";
 
 interface HubHitBox {
   hubIndex: number;
@@ -871,7 +871,7 @@ export function InteractiveNeuralMotion() {
         userSelect: "none",
       }}
     >
-      {/* Decorative cream-warm radial glow */}
+      {/* Decorative warm-gold radial glow */}
       <div
         aria-hidden="true"
         style={{
@@ -879,7 +879,7 @@ export function InteractiveNeuralMotion() {
           inset: "10%",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(184, 147, 74, 0.14) 0%, rgba(247, 243, 236, 0) 70%)",
+            "radial-gradient(circle, rgba(200, 169, 110, 0.18) 0%, rgba(10, 10, 10, 0) 70%)",
           filter: "blur(36px)",
           pointerEvents: "none",
         }}
@@ -925,11 +925,11 @@ export function InteractiveNeuralMotion() {
             left: `${cardPos.left}px`,
             top: `${cardPos.top}px`,
             width: "248px",
-            backgroundColor: "#FFFFFF",
-            border: "1px solid var(--border)",
+            backgroundColor: "#141417",
+            border: "1px solid var(--border-hover)",
             borderRadius: "12px",
             padding: "14px 16px",
-            boxShadow: "0 14px 32px rgba(21, 21, 21, 0.12)",
+            boxShadow: "0 16px 36px rgba(0, 0, 0, 0.65)",
             zIndex: 10,
           }}
         >
@@ -940,8 +940,8 @@ export function InteractiveNeuralMotion() {
                 width: "8px",
                 height: "8px",
                 borderRadius: "50%",
-                backgroundColor: INK_HEX,
-                boxShadow: `0 0 0 2px ${GOLD_HEX}`,
+                backgroundColor: GOLD_HEX,
+                boxShadow: `0 0 0 2px rgba(200, 169, 110, 0.3)`,
                 flexShrink: 0,
               }}
             />
@@ -961,7 +961,7 @@ export function InteractiveNeuralMotion() {
             style={{
               fontSize: "12.5px",
               lineHeight: "1.45",
-              color: "#4A453E",
+              color: "var(--text-2)",
               marginBottom: "10px",
             }}
           >
@@ -982,7 +982,7 @@ export function InteractiveNeuralMotion() {
               textUnderlineOffset: "4px",
             }}
           >
-            <span>View case study</span>
+            <span>View project details</span>
             <ArrowUpRight size={13} />
           </Link>
         </div>
@@ -1007,9 +1007,9 @@ export function InteractiveNeuralMotion() {
           style={{
             fontFamily: "var(--font-mono)",
             fontSize: "10.5px",
-            color: "#8C857B",
-            backgroundColor: "rgba(247, 243, 236, 0.92)",
-            padding: "3px 10px",
+            color: "var(--text-2)",
+            backgroundColor: "rgba(17, 17, 20, 0.9)",
+            padding: "4px 12px",
             borderRadius: "100px",
             border: "1px solid var(--border)",
             letterSpacing: "0.4px",
@@ -1018,9 +1018,9 @@ export function InteractiveNeuralMotion() {
             gap: "5px",
           }}
         >
-          <span style={{ color: GOLD_HEX, fontWeight: "700" }}>φ ≈ 1.618</span>
+          <span style={{ color: GOLD_HEX, fontWeight: "700" }}>3D Mesh</span>
           <span>·</span>
-          <span>{isTouchDevice ? "Drag to rotate · Tap node" : "Tilt cursor · Hover node"}</span>
+          <span>{isTouchDevice ? "Drag to rotate · Tap node" : "Move cursor · Hover node"}</span>
         </span>
       </div>
 
@@ -1034,7 +1034,7 @@ export function InteractiveNeuralMotion() {
           style={{
             position: "fixed",
             inset: 0,
-            backgroundColor: "rgba(21, 21, 21, 0.36)",
+            backgroundColor: "rgba(0, 0, 0, 0.65)",
             zIndex: 200,
             display: "flex",
             alignItems: "flex-end",
@@ -1046,12 +1046,12 @@ export function InteractiveNeuralMotion() {
             style={{
               width: "100%",
               maxWidth: "480px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "#141417",
               borderTopLeftRadius: "18px",
               borderTopRightRadius: "18px",
               border: "1px solid var(--border)",
               padding: "20px 20px calc(24px + env(safe-area-inset-bottom, 0px))",
-              boxShadow: "0 -12px 36px rgba(21, 21, 21, 0.16)",
+              boxShadow: "0 -12px 36px rgba(0, 0, 0, 0.55)",
             }}
           >
             <div
@@ -1070,8 +1070,8 @@ export function InteractiveNeuralMotion() {
                     width: "9px",
                     height: "9px",
                     borderRadius: "50%",
-                    backgroundColor: INK_HEX,
-                    boxShadow: `0 0 0 2.5px ${GOLD_HEX}`,
+                    backgroundColor: GOLD_HEX,
+                    boxShadow: `0 0 0 2.5px rgba(200, 169, 110, 0.3)`,
                     flexShrink: 0,
                   }}
                 />
@@ -1097,7 +1097,7 @@ export function InteractiveNeuralMotion() {
                   height: "36px",
                   borderRadius: "999px",
                   border: "1px solid var(--border)",
-                  backgroundColor: CREAM_HEX,
+                  backgroundColor: "var(--bg-2)",
                   color: INK_HEX,
                   display: "inline-flex",
                   alignItems: "center",
@@ -1114,7 +1114,7 @@ export function InteractiveNeuralMotion() {
               style={{
                 fontSize: "14px",
                 lineHeight: "1.55",
-                color: "#4A453E",
+                color: "var(--text-2)",
                 marginBottom: "16px",
               }}
             >
@@ -1124,14 +1124,14 @@ export function InteractiveNeuralMotion() {
             <Link
               to={activeSheetProject.href}
               onClick={() => updateSheetHub(null)}
-              className="btn-ink"
+              className="btn-primary"
               style={{
                 width: "100%",
                 padding: "12px 18px",
                 fontSize: "14px",
               }}
             >
-              <span>View case study</span>
+              <span>View project details</span>
               <ArrowUpRight size={15} />
             </Link>
           </div>

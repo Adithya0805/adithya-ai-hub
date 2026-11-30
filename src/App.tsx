@@ -14,21 +14,13 @@ initThemeMode();
 const Index = lazy(() => import("./pages/Index.tsx"));
 const About = lazy(() => import("./pages/About.tsx"));
 const Projects = lazy(() => import("./pages/Projects.tsx"));
-const Freelance = lazy(() => import("./pages/Freelance.tsx"));
 const Services = lazy(() => import("./pages/Services.tsx"));
 const Blog = lazy(() => import("./pages/Blog.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
-const Resume = lazy(() => import("./pages/Resume.tsx"));
-const Tools = lazy(() => import("./pages/Tools.tsx"));
-const ATSScanner = lazy(() => import("./pages/tools/ATSScanner.tsx"));
-const ResumeEditor = lazy(() => import("./pages/tools/ResumeEditor.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Terms = lazy(() => import("./pages/Terms.tsx"));
-const Resources = lazy(() => import("./pages/Resources.tsx"));
-const ResponsibleAI = lazy(() => import("./pages/ResponsibleAI.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
-const AdminNewsletter = lazy(() => import("./pages/AdminNewsletter.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -56,16 +48,9 @@ const App = () => (
               <Route path="/services" element={<Services />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
-              <Route path="/resume" element={<Resume />} />
-              <Route path="/tools" element={<Tools />} />
-              <Route path="/tools/ats-scanner" element={<ATSScanner />} />
-              <Route path="/tools/resume-editor" element={<ResumeEditor />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
-              <Route path="/resources" element={<Resources />} />
-              <Route path="/responsible-ai" element={<ResponsibleAI />} />
-              <Route path="/admin/newsletter" element={<AdminNewsletter />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

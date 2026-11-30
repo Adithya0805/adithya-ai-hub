@@ -1,96 +1,171 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
+import { AranyaLaptopMockup, SRTravelsPhoneMockup, DinoPhoneMockup } from "@/components/DeviceMockups";
+import { NeuralCanvas } from "@/components/NeuralCanvas";
 import { InteractiveNeuralMotion } from "@/components/InteractiveNeuralMotion";
 import { AIProblemAnalyzer } from "@/components/AIProblemAnalyzer";
-import { WorkCarousel } from "@/components/WorkCarousel";
-import { NewsletterForm } from "@/components/NewsletterForm";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { PrimaryButton, SecondaryButton } from "@/components/ui/DesignSystemButtons";
 import { TRANSITION_EASE } from "@/lib/motion";
 import {
-  ArrowRight,
+  ExternalLink,
   MessageCircle,
   Mail,
-  ShieldCheck,
+  Cpu,
+  Database,
+  Languages,
+  Workflow,
   ArrowUpRight,
+  Sparkles,
 } from "lucide-react";
 
 export default function Index() {
+  const shouldReduceMotion = useReducedMotion();
+  const [heroStageMode, setHeroStageMode] = useState<"mesh" | "devices">("mesh");
 
-  const deliverySteps = [
+  const aiPillars = [
+    {
+      icon: Cpu,
+      tag: "MULTI-AGENT ORCHESTRATION",
+      title: "LangGraph State & Tool Agents",
+      desc: "Supervisor-coordinated multi-agent pipelines handling intake, red-flag triage, and cross-verification with deterministic state routing.",
+      proof: "MediGuard V2 · 5-agent clinical CDSS (<8s)",
+      stack: ["LangGraph", "FastAPI", "AWS Bedrock"],
+    },
+    {
+      icon: Database,
+      tag: "GROUNDED RAG & RETRIEVAL",
+      title: "Zero-Hallucination Knowledge Search",
+      desc: "Hybrid vector + metadata retrieval grounded strictly on verified product catalogs, medical corpora, and codified eligibility rules.",
+      proof: "Ask Farm AI · MediGuard (50k+ papers)",
+      stack: ["Pinecone", "FAISS", "Gemini RAG"],
+    },
+    {
+      icon: Languages,
+      tag: "TAMIL & VOICE AI",
+      title: "Bilingual Conversational Pipelines",
+      desc: "Whisper speech-to-text and Tamil/English glossary-aligned NLP making complex services accessible in plain spoken Tamil.",
+      proof: "Urimai AI · 64 TN schemes · 199 rules",
+      stack: ["Whisper", "Tamil NLP", "gTTS"],
+    },
+    {
+      icon: Workflow,
+      tag: "APPLIED AUTOMATION & SPATIAL AI",
+      title: "Operational Engines & Workflows",
+      desc: "Geospatial corridor scoring, dynamic fuel/fare math, LSTM vitals anomaly detection, and automated outreach pipelines.",
+      proof: "TownRise AI · SR Travels · Health Sense Nexus",
+      stack: ["OpenStreetMap", "Python", "Supabase"],
+    },
+  ];
+
+  const processSteps = [
     {
       num: "01",
-      title: "Understand the problem",
-      desc: "We review your operational workflows, customer buying habits, and bottlenecks across WhatsApp, calls, or legacy software.",
-      detail: "Audit product inventory, clarify order/booking flows, and define the exact AI integration points.",
+      title: "Understand",
+      desc: "Audit your product catalog, booking workflow, and customer bottlenecks across WhatsApp, calls, or legacy sites.",
+      detail: "Clear scope, requirements, and customer journey.",
     },
     {
       num: "02",
-      title: "Engineer & Build",
-      desc: "Fast, focused engineering sprint crafting a custom, high-performance web platform powered by modern production design and AI.",
-      detail: "Clean catalog UI, instant WhatsApp checkout, database integration, and optional AI assistant answering customer questions.",
+      title: "Build",
+      desc: "Focused sprint building a custom mobile-first web platform with clean UI, database backend, and practical AI.",
+      detail: "Catalog, WhatsApp checkout, and optional AI assistant.",
     },
     {
       num: "03",
-      title: "Launch to Production",
-      desc: "Edge CDN deployment, custom domain mapping, SEO schema configuration, and full operational handoff.",
-      detail: "Sub-second load times, instant mobile responsiveness, zero dropped inquiries, and simple owner training.",
+      title: "Launch",
+      desc: "Edge CDN deployment, custom domain setup, SEO configuration, and simple owner handoff.",
+      detail: "Sub-second load times and zero dropped inquiries.",
     },
     {
       num: "04",
-      title: "Care & Manage Data",
-      desc: "Ongoing reliability so your team never has to worry about broken forms, slow servers, or lost records.",
-      detail: "Regular updates, weekly backups, security monitoring, catalog price refreshes, and database cleanup.",
+      title: "Care",
+      desc: "Ongoing reliability, updates, backups, and data management so your site stays fast and accurate.",
+      detail: "Security monitoring, price refreshes, and support.",
     },
   ];
 
   return (
     <Layout>
       <Helmet>
-        <title>Adithya Kuppusamy — Web &amp; AI Developer · Tamil Nadu, India</title>
+        <title>Adithya Kuppusamy — Freelance Web &amp; AI Developer</title>
         <meta
           name="description"
-          content="Websites and AI systems that answer customers, run orders and protect your data. Built for small businesses entering the AI era."
+          content="Websites and AI that make small businesses easier to run. Custom platforms, smart automations, and practical AI tools by Adithya Kuppusamy."
         />
-        <link rel="canonical" href="https://adithya-ai-hub.vercel.app/" />
-        <meta property="og:title" content="Adithya Kuppusamy — Web & AI Developer · Tamil Nadu, India" />
+        <meta property="og:title" content="Adithya Kuppusamy — Freelance Web &amp; AI Developer" />
         <meta
           property="og:description"
-          content="Websites and AI systems that answer customers, run orders and protect your data. Built for small businesses entering the AI era."
+          content="Websites and AI that make small businesses easier to run. Custom platforms, smart automations, and practical AI tools by Adithya Kuppusamy."
         />
-        <meta property="og:url" content="https://adithya-ai-hub.vercel.app/" />
-        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content="Adithya Kuppusamy — Freelance Web &amp; AI Developer" />
+        <meta
+          name="twitter:description"
+          content="Websites and AI that make small businesses easier to run. Custom platforms, smart automations, and practical AI tools by Adithya Kuppusamy."
+        />
       </Helmet>
 
-      {/* ── 1. HERO SECTION (Editorial Copy Left, 3D Neural Field Right) ─ */}
+      {/* ── 1. HERO SECTION WITH 3D NEURAL LAYER ───────────────────── */}
       <section
-        className="hero-section"
         style={{
           position: "relative",
-          minHeight: "85vh",
+          minHeight: "88vh",
           display: "flex",
           alignItems: "center",
           borderBottom: "1px solid var(--border)",
           backgroundColor: "var(--bg-0)",
           overflow: "hidden",
           paddingTop: "48px",
-          paddingBottom: "56px",
+          paddingBottom: "72px",
         }}
       >
-        <div className="site-container" style={{ position: "relative", zIndex: 1 }}>
+        {/* Subtle 3D-like Synaptic Canvas Background Layer */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            opacity: 0.45,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        >
+          <NeuralCanvas />
+        </div>
+
+        {/* Radial Depth Glow */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: "-15%",
+            right: "-5%",
+            width: "520px",
+            height: "520px",
+            borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(200, 169, 110, 0.12) 0%, transparent 70%)",
+            filter: "blur(60px)",
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
+
+        <div className="site-container" style={{ position: "relative", zIndex: 2 }}>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "minmax(0, 1.06fr) minmax(0, 0.94fr)",
-              gap: "40px",
+              gridTemplateColumns: "1.05fr 0.95fr",
+              gap: "48px",
               alignItems: "center",
             }}
             className="hero-split-grid"
           >
-            {/* Left Column: Hero Copy */}
-            <div style={{ minWidth: 0 }}>
-              {/* Status Pill */}
+            {/* Left: Typography & Primary Action CTAs */}
+            <div>
+              {/* Status pill */}
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -100,601 +175,920 @@ export default function Index() {
                   alignItems: "center",
                   gap: "8px",
                   padding: "6px 14px",
-                  borderRadius: "100px",
-                  backgroundColor: "#FFFFFF",
+                  borderRadius: "20px",
+                  backgroundColor: "var(--bg-1)",
                   border: "1px solid var(--border)",
-                  boxShadow: "0 2px 8px rgba(21, 21, 21, 0.04)",
+                  fontSize: "12px",
+                  color: "var(--accent)",
                   marginBottom: "24px",
-                  maxWidth: "100%",
                 }}
               >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
                 <span
                   style={{
-                    fontSize: "11px",
-                    color: "#151515",
-                    fontFamily: "var(--font-mono)",
-                    letterSpacing: "0.7px",
-                    fontWeight: "700",
-                    textTransform: "uppercase",
+                    width: "7px",
+                    height: "7px",
+                    borderRadius: "50%",
+                    backgroundColor: "#4ade80",
+                    boxShadow: "0 0 8px #4ade80",
                   }}
-                >
-                  WEB &amp; AI DEVELOPER · TAMIL NADU, INDIA · OPEN FOR PROJECTS
-                </span>
+                />
+                <span>Available for freelance client projects</span>
               </motion.div>
 
-              {/* Main Headline */}
+              {/* Exact Required Headline */}
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: TRANSITION_EASE }}
-                className="text-display"
+                transition={{ duration: 0.6, ease: TRANSITION_EASE }}
                 style={{
-                  marginBottom: "20px",
-                  color: "#151515",
                   fontFamily: "var(--font-serif)",
-                  fontSize: "clamp(40px, 7vw, 92px)",
+                  fontSize: "clamp(36px, 5.5vw, 64px)",
                   fontWeight: "400",
-                  lineHeight: "1.02",
+                  lineHeight: "1.1",
                   letterSpacing: "-1.5px",
-                  textWrap: "balance",
+                  color: "var(--text-1)",
+                  marginBottom: "20px",
                 }}
               >
-                Intelligence,{" "}
-                <span
-                  style={{
-                    fontStyle: "italic",
-                    textDecoration: "underline",
-                    textDecorationColor: "var(--accent)",
-                    textUnderlineOffset: "8px",
-                  }}
-                >
-                  stitched
-                </span>{" "}
-                into real businesses.
+                Websites and AI that make small businesses easier to run.
               </motion.h1>
 
               {/* Supporting Line */}
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2, ease: TRANSITION_EASE }}
+                transition={{ duration: 0.6, delay: 0.1, ease: TRANSITION_EASE }}
                 style={{
-                  fontSize: "clamp(16px, 1.8vw, 19px)",
-                  color: "#4A453E",
+                  fontSize: "18px",
+                  color: "var(--text-2)",
                   lineHeight: "1.6",
-                  marginBottom: "24px",
-                  maxWidth: "560px",
-                  textWrap: "pretty",
+                  marginBottom: "36px",
+                  maxWidth: "540px",
                 }}
               >
-                Websites and AI systems that answer customers, run orders and protect your data. Built for small businesses entering the AI era.
+                I partner with local brands and teams to replace manual WhatsApp orders, missed phone calls, and outdated websites with fast platforms and practical AI assistants.
               </motion.p>
 
-              {/* Proof Chips & Golden Ratio Harmonic Metrics */}
+              {/* Buttons: See my work and WhatsApp me */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.25, ease: TRANSITION_EASE }}
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "10px",
-                  marginBottom: "28px",
-                }}
+                transition={{ duration: 0.6, delay: 0.2, ease: TRANSITION_EASE }}
+                style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "center" }}
               >
-                {["3 client sites live", "3 AI systems built"].map((chip) => (
-                  <span
-                    key={chip}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "7px",
-                      padding: "6px 12px",
-                      borderRadius: "999px",
-                      backgroundColor: "#FFFFFF",
-                      border: "1px solid var(--border)",
-                      fontSize: "12.5px",
-                      fontFamily: "var(--font-mono)",
-                      color: "#151515",
-                      fontWeight: "500",
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        width: "6px",
-                        height: "6px",
-                        borderRadius: "50%",
-                        backgroundColor: "var(--accent)",
-                      }}
-                    />
-                    {chip}
-                  </span>
-                ))}
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "7px",
-                    padding: "6px 12px",
-                    borderRadius: "999px",
-                    backgroundColor: "rgba(200, 169, 110, 0.12)",
-                    border: "1px solid rgba(200, 169, 110, 0.3)",
-                    fontSize: "12.5px",
-                    fontFamily: "var(--font-mono)",
-                    color: "#8C6D2D",
-                    fontWeight: "600",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: "6px",
-                      height: "6px",
-                      borderRadius: "50%",
-                      backgroundColor: "var(--accent)",
-                    }}
-                  />
-                  φ Golden Ratio Harmony
-                </span>
-              </motion.div>
-
-              {/* Action Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3, ease: TRANSITION_EASE }}
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                }}
-              >
-                <Link
-                  to="/work"
-                  className="btn-ink"
-                  style={{
-                    padding: "13px 26px",
-                    fontSize: "14px",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                  }}
-                >
-                  <span>See the work</span>
-                  <ArrowRight size={15} />
-                </Link>
-
-                <a
-                  href="https://wa.me/918825714576?text=Hi%20Adithya%2C%20I%20have%20an%20AI%20system%20or%20complex%20problem%20I%20would%20like%20to%20architect%20with%20you."
+                <PrimaryButton to="/work">See my work</PrimaryButton>
+                <SecondaryButton
+                  href="https://wa.me/918825714576?text=Hi%20Adithya%2C%20I%20have%20a%20small%20business%20project%20and%20would%20like%20to%20discuss."
                   target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                  style={{ padding: "13px 22px", fontSize: "14px" }}
                 >
-                  <MessageCircle size={15} />
+                  <MessageCircle size={16} />
                   <span>WhatsApp me</span>
-                </a>
+                </SecondaryButton>
               </motion.div>
+
+              {/* Real count-up metrics */}
+              <div
+                style={{
+                  display: "flex",
+                  gap: "32px",
+                  marginTop: "48px",
+                  paddingTop: "28px",
+                  borderTop: "1px solid var(--border)",
+                }}
+              >
+                <div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: "28px", color: "var(--text-1)", fontWeight: "400" }}>
+                    3
+                  </div>
+                  <div style={{ fontSize: "12px", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px" }}>
+                    live client sites
+                  </div>
+                </div>
+                <div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: "28px", color: "var(--text-1)", fontWeight: "400" }}>
+                    6+
+                  </div>
+                  <div style={{ fontSize: "12px", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px" }}>
+                    AI systems built
+                  </div>
+                </div>
+                <div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: "28px", color: "var(--text-1)", fontWeight: "400" }}>
+                    100%
+                  </div>
+                  <div style={{ fontSize: "12px", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px" }}>
+                    production deployed
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Right Column: Interactive 3D Neural Field */}
+            {/* Right: Interactive 3D Neural Sphere & Live Client Preview Stage */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: TRANSITION_EASE }}
-              style={{ display: "flex", justifyContent: "center", alignItems: "center", minWidth: 0, width: "100%" }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: TRANSITION_EASE }}
+              style={{
+                perspective: "1200px",
+                minWidth: 0,
+              }}
             >
-              <InteractiveNeuralMotion />
+              <div
+                style={{
+                  borderRadius: "18px",
+                  backgroundColor: "rgba(17, 17, 20, 0.88)",
+                  backdropFilter: "blur(18px)",
+                  WebkitBackdropFilter: "blur(18px)",
+                  border: "1px solid var(--border)",
+                  boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(200, 169, 110, 0.06)",
+                  overflow: "hidden",
+                }}
+              >
+                {/* Stage Header with Mode Switcher */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "10px",
+                    padding: "12px 16px",
+                    borderBottom: "1px solid var(--border)",
+                    backgroundColor: "rgba(255, 255, 255, 0.02)",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <span
+                      style={{
+                        width: "8px",
+                        height: "8px",
+                        borderRadius: "50%",
+                        backgroundColor: "#4ade80",
+                        boxShadow: "0 0 8px #4ade80",
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "11px",
+                        color: "var(--text-1)",
+                        letterSpacing: "0.8px",
+                        textTransform: "uppercase",
+                        fontWeight: "600",
+                      }}
+                    >
+                      {heroStageMode === "mesh" ? "3D AI & Client Mesh" : "Live Client Interfaces"}
+                    </span>
+                  </div>
+
+                  <div
+                    role="tablist"
+                    aria-label="Hero stage view"
+                    style={{
+                      display: "inline-flex",
+                      padding: "3px",
+                      borderRadius: "8px",
+                      backgroundColor: "var(--bg-0)",
+                      border: "1px solid var(--border)",
+                      gap: "2px",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={heroStageMode === "mesh"}
+                      onClick={() => setHeroStageMode("mesh")}
+                      style={{
+                        padding: "5px 10px",
+                        borderRadius: "6px",
+                        border: "none",
+                        cursor: "pointer",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "11px",
+                        fontWeight: "600",
+                        backgroundColor: heroStageMode === "mesh" ? "var(--accent)" : "transparent",
+                        color: heroStageMode === "mesh" ? "#0a0a0a" : "var(--text-2)",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      3D Neural Mesh
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={heroStageMode === "devices"}
+                      onClick={() => setHeroStageMode("devices")}
+                      style={{
+                        padding: "5px 10px",
+                        borderRadius: "6px",
+                        border: "none",
+                        cursor: "pointer",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "11px",
+                        fontWeight: "600",
+                        backgroundColor: heroStageMode === "devices" ? "var(--accent)" : "transparent",
+                        color: heroStageMode === "devices" ? "#0a0a0a" : "var(--text-2)",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      Client Previews
+                    </button>
+                  </div>
+                </div>
+
+                {/* Stage Body with 3D Animated Switch */}
+                <AnimatePresence mode="wait">
+                  {heroStageMode === "mesh" ? (
+                    <motion.div
+                      key="mesh-stage"
+                      initial={{ opacity: 0, rotateY: -8, scale: 0.98 }}
+                      animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                      exit={{ opacity: 0, rotateY: 8, scale: 0.98 }}
+                      transition={{ duration: 0.32, ease: TRANSITION_EASE }}
+                      style={{ padding: "8px 12px 12px", transformStyle: "preserve-3d" }}
+                    >
+                      <InteractiveNeuralMotion />
+                      <div
+                        style={{
+                          marginTop: "8px",
+                          padding: "10px 14px",
+                          borderRadius: "10px",
+                          backgroundColor: "var(--bg-0)",
+                          border: "1px solid var(--border)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "12px",
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        <span style={{ fontSize: "12px", color: "var(--text-2)" }}>
+                          <strong style={{ color: "var(--accent)" }}>Active Systems:</strong> Ask Farm AI · MediGuard V2 · Urimai AI · TownRise
+                        </span>
+                        <Link
+                          to="/work"
+                          style={{
+                            fontFamily: "var(--font-mono)",
+                            fontSize: "11px",
+                            color: "var(--accent)",
+                            textDecoration: "none",
+                            fontWeight: "600",
+                          }}
+                        >
+                          Inspect all →
+                        </Link>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="devices-stage"
+                      initial={{ opacity: 0, rotateY: 8, scale: 0.98 }}
+                      animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                      exit={{ opacity: 0, rotateY: -8, scale: 0.98 }}
+                      transition={{ duration: 0.32, ease: TRANSITION_EASE }}
+                      style={{
+                        position: "relative",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        minHeight: "420px",
+                        padding: "28px 20px 36px",
+                        transformStyle: "preserve-3d",
+                      }}
+                    >
+                      <div style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: "430px" }}>
+                        <AranyaLaptopMockup />
+                      </div>
+                      <motion.div
+                        animate={shouldReduceMotion ? {} : { y: [-6, 6, -6] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                        style={{ position: "absolute", bottom: "12px", right: "10px", zIndex: 3 }}
+                        className="hidden sm:block"
+                      >
+                        <SRTravelsPhoneMockup />
+                      </motion.div>
+                      <motion.div
+                        animate={shouldReduceMotion ? {} : { y: [6, -6, 6] }}
+                        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                        style={{ position: "absolute", bottom: "16px", left: "10px", zIndex: 1 }}
+                        className="hidden lg:block"
+                      >
+                        <DinoPhoneMockup />
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. INTERACTIVE AI CAPABILITY & PROBLEM ANALYZER ──────────────── */}
-      <AIProblemAnalyzer />
-
-      {/* ── 3. WORK SECTION (Horizontal Scroll-Snap Colour Stage Carousel) ─ */}
-      <WorkCarousel />
-
-      {/* ── 4. AI SYSTEMS & RESPONSIBLE AI SECTION ─────────────────────── */}
+      {/* ── 2. LIVE CLIENT PLATFORMS & AI SYSTEMS ──────────────────── */}
       <section
-        id="systems"
         style={{
-          borderBottom: "1px solid var(--border)",
           backgroundColor: "var(--bg-0)",
+          borderBottom: "1px solid var(--border)",
         }}
         className="section-spacing"
       >
         <div className="site-container">
           <div style={{ marginBottom: "48px" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-              <span style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "var(--accent)" }} />
+            <p
+              style={{
+                fontSize: "12px",
+                color: "var(--accent)",
+                letterSpacing: "3px",
+                textTransform: "uppercase",
+                fontWeight: "600",
+                marginBottom: "12px",
+              }}
+            >
+              Selected Work
+            </p>
+            <h2
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 5vw, 48px)",
+                fontWeight: "400",
+                color: "var(--text-1)",
+                marginBottom: "16px",
+              }}
+            >
+              Live client platforms
+            </h2>
+            <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "600px" }}>
+              Production websites, commerce flows, and AI assistants running for real businesses in Tamil Nadu.
+            </p>
+          </div>
+
+          {/* Three Large Cards for Live Client Projects */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
+              gap: "24px",
+              marginBottom: "48px",
+            }}
+          >
+            {/* Aranya Card */}
+            <Tilt3DCard>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>
+                <span
+                  style={{
+                    fontSize: "11px",
+                    fontFamily: "var(--font-mono)",
+                    color: "var(--accent)",
+                    border: "1px solid var(--border)",
+                    padding: "3px 8px",
+                    borderRadius: "4px",
+                  }}
+                >
+                  Live Client · Shoolagiri
+                </span>
+                <a
+                  href="https://aranyaorganicdairyfarm.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--text-2)" }}
+                >
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "24px", fontWeight: "400", marginBottom: "10px", color: "var(--text-1)" }}>
+                Aranya Organic Dairy Farm
+              </h3>
+              <p style={{ fontSize: "14px", color: "var(--accent)", fontWeight: "500", marginBottom: "12px" }}>
+                Outcome: Complete digital storefront with Ask Farm AI assistant, zero manual photo sharing, and direct WhatsApp commerce.
+              </p>
+              <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: "1.6", marginBottom: "20px" }}>
+                A 9-year-old Vedic A2 dairy farm with 32 catalog items, automated stock decrements, low-stock alerts, and bilingual AI customer inquiry handling.
+              </p>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "16px", borderTop: "1px solid var(--border)", marginTop: "auto" }}>
+                <span style={{ fontSize: "12px", color: "var(--text-3)" }}>Next.js · Supabase · RAG AI</span>
+                <a
+                  href="https://aranyaorganicdairyfarm.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "13px", color: "var(--accent)", textDecoration: "none", fontWeight: "600" }}
+                >
+                  aranyaorganicdairyfarm.com →
+                </a>
+              </div>
+            </Tilt3DCard>
+
+            {/* SR Travels Card */}
+            <Tilt3DCard>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>
+                <span
+                  style={{
+                    fontSize: "11px",
+                    fontFamily: "var(--font-mono)",
+                    color: "var(--accent)",
+                    border: "1px solid var(--border)",
+                    padding: "3px 8px",
+                    borderRadius: "4px",
+                  }}
+                >
+                  Live Client · Tamil Nadu
+                </span>
+                <a
+                  href="https://sr-travels-tau.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--text-2)" }}
+                >
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "24px", fontWeight: "400", marginBottom: "10px", color: "var(--text-1)" }}>
+                SR Travels
+              </h3>
+              <p style={{ fontSize: "14px", color: "var(--accent)", fontWeight: "500", marginBottom: "12px" }}>
+                Outcome: Transparent map-based fare estimation and instant booking capture so zero inquiries are lost.
+              </p>
+              <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: "1.6", marginBottom: "20px" }}>
+                Intercity car rental booking system with live fuel calculation (Sedan ₹14/km, SUV ₹20/km), automated driver bata math, and mobile admin panel.
+              </p>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "16px", borderTop: "1px solid var(--border)", marginTop: "auto" }}>
+                <span style={{ fontSize: "12px", color: "var(--text-3)" }}>Next.js · Supabase · Fare Engine</span>
+                <a
+                  href="https://sr-travels-tau.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "13px", color: "var(--accent)", textDecoration: "none", fontWeight: "600" }}
+                >
+                  sr-travels-tau.vercel.app →
+                </a>
+              </div>
+            </Tilt3DCard>
+
+            {/* Dino Leathers Card */}
+            <Tilt3DCard>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>
+                <span
+                  style={{
+                    fontSize: "11px",
+                    fontFamily: "var(--font-mono)",
+                    color: "var(--accent)",
+                    border: "1px solid var(--border)",
+                    padding: "3px 8px",
+                    borderRadius: "4px",
+                  }}
+                >
+                  Live Client · Ambur
+                </span>
+                <a
+                  href="https://leather-hub-chi.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--text-2)" }}
+                >
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "24px", fontWeight: "400", marginBottom: "10px", color: "var(--text-1)" }}>
+                Dino Leathers
+              </h3>
+              <p style={{ fontSize: "14px", color: "var(--accent)", fontWeight: "500", marginBottom: "12px" }}>
+                Outcome: Elevated artisanal leather brand with a 1-tap shareable catalog and 1-click WhatsApp checkout.
+              </p>
+              <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: "1.6", marginBottom: "20px" }}>
+                Mobile-first PWA e-commerce for Ambur artisanal leather goods. Features monogram embossing customization and direct workshop-to-consumer order flow.
+              </p>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "16px", borderTop: "1px solid var(--border)", marginTop: "auto" }}>
+                <span style={{ fontSize: "12px", color: "var(--text-3)" }}>Next.js 14 · PWA · WhatsApp API</span>
+                <a
+                  href="https://leather-hub-chi.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "13px", color: "var(--accent)", textDecoration: "none", fontWeight: "600" }}
+                >
+                  leather-hub-chi.vercel.app →
+                </a>
+              </div>
+            </Tilt3DCard>
+          </div>
+
+          {/* AI Systems: MediGuard, Urimai AI, TownRise AI */}
+          <div style={{ paddingTop: "24px" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: 1 }}>
+                <span
+                  style={{
+                    fontSize: "11px",
+                    color: "var(--accent)",
+                    fontFamily: "var(--font-mono)",
+                    textTransform: "uppercase",
+                    letterSpacing: "1.5px",
+                  }}
+                >
+                  Production AI Systems
+                </span>
+                <span style={{ height: "1px", flex: 1, backgroundColor: "var(--border)" }} />
+              </div>
+              <Link
+                to="/work"
+                style={{
+                  fontSize: "12.5px",
+                  color: "var(--accent)",
+                  textDecoration: "none",
+                  fontWeight: "600",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                }}
+              >
+                <span>All AI systems &amp; case details</span>
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                gap: "18px",
+              }}
+            >
+              {/* MediGuard Card */}
+              <Tilt3DCard style={{ padding: "22px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                  <h4 style={{ fontSize: "17px", fontWeight: "600", color: "var(--text-1)" }}>MediGuard V2</h4>
+                  <span style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--accent)" }}>LangGraph · 5 Agents</span>
+                </div>
+                <p style={{ fontSize: "13.5px", color: "var(--text-2)", lineHeight: "1.55", marginBottom: "14px" }}>
+                  Multi-agent clinical decision support via LangGraph. Coordinates triage, RAG diagnosis over 50k+ medical papers, and drug-allergy safety checks in &lt;8s.
+                </p>
+                <a
+                  href="https://mediguard-v2.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "12.5px", color: "var(--accent)", textDecoration: "none", fontWeight: "600", marginTop: "auto" }}
+                >
+                  View live deployment →
+                </a>
+              </Tilt3DCard>
+
+              {/* Urimai AI Card */}
+              <Tilt3DCard style={{ padding: "22px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                  <h4 style={{ fontSize: "17px", fontWeight: "600", color: "var(--text-1)" }}>Urimai AI</h4>
+                  <span style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--accent)" }}>Tamil NLP · 64 Schemes</span>
+                </div>
+                <p style={{ fontSize: "13.5px", color: "var(--text-2)", lineHeight: "1.55", marginBottom: "14px" }}>
+                  Tamil-first AI assistant for government scheme discovery. Evaluates 199 codified eligibility rules via conversational Tamil voice and text intake.
+                </p>
+                <a
+                  href="https://urimai-ai.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "12.5px", color: "var(--accent)", textDecoration: "none", fontWeight: "600", marginTop: "auto" }}
+                >
+                  View live deployment →
+                </a>
+              </Tilt3DCard>
+
+              {/* TownRise AI Card */}
+              <Tilt3DCard style={{ padding: "22px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                  <h4 style={{ fontSize: "17px", fontWeight: "600", color: "var(--text-1)" }}>TownRise Intelligence</h4>
+                  <span style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--accent)" }}>Geospatial AI · 50+ Towns</span>
+                </div>
+                <p style={{ fontSize: "13.5px", color: "var(--text-2)", lineHeight: "1.55", marginBottom: "14px" }}>
+                  Geospatial &amp; commercial growth intelligence engine analyzing 50+ tier-2/3 Tamil Nadu corridors using OpenStreetMap vectors and Gemini reasoning.
+                </p>
+                <a
+                  href="https://townrise-app-for-real-estates.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "12.5px", color: "var(--accent)", textDecoration: "none", fontWeight: "600", marginTop: "auto" }}
+                >
+                  View live deployment →
+                </a>
+              </Tilt3DCard>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. APPLIED AI ARCHITECTURE PILLARS ─────────────────────── */}
+      <section
+        style={{
+          backgroundColor: "var(--bg-0)",
+          borderBottom: "1px solid var(--border)",
+        }}
+        className="section-spacing"
+      >
+        <div className="site-container">
+          <div style={{ marginBottom: "44px", maxWidth: "680px" }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "5px 14px",
+                borderRadius: "100px",
+                backgroundColor: "var(--bg-1)",
+                border: "1px solid var(--border)",
+                marginBottom: "16px",
+              }}
+            >
+              <Sparkles size={13} color="#c8a96e" />
               <span
                 style={{
                   fontSize: "11px",
-                  letterSpacing: "3px",
-                  textTransform: "uppercase",
-                  color: "#151515",
-                  fontFamily: "var(--font-mono)",
                   fontWeight: "700",
+                  letterSpacing: "2px",
+                  textTransform: "uppercase",
+                  color: "var(--accent)",
+                  fontFamily: "var(--font-mono)",
                 }}
               >
-                Infrastructures & Research
+                Applied AI Engineering
               </span>
             </div>
-            <h2 className="text-section-title" style={{ color: "#151515", margin: 0 }}>
-              AI Systems Built for Real Operation
+            <h2
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 5vw, 48px)",
+                fontWeight: "400",
+                color: "var(--text-1)",
+                marginBottom: "14px",
+              }}
+            >
+              AI architecture built for production reliability
             </h2>
-            <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "600px", lineHeight: "1.7", marginTop: "10px" }}>
-              Beyond websites — multi-agent clinical decision support, stateful knowledge RAG, and automated workflow pipelines deployed in production.
+            <p style={{ fontSize: "16px", color: "var(--text-2)", lineHeight: "1.65" }}>
+              Every AI capability below is grounded in live shipped systems — combining stateful multi-agent graphs, verified RAG retrieval, and Tamil voice pipelines.
             </p>
           </div>
 
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-              gap: "24px",
-            }}
-          >
-            {/* System 1: MediGuard */}
-            <div
-              className="card-standard"
-              style={{
-                backgroundColor: "#FFFFFF",
-                padding: "32px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                  <span style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--accent)", fontWeight: "700" }}>
-                    HEALTHCARE CDSS
-                  </span>
-                  <span style={{ fontSize: "11px", color: "var(--text-3)", border: "1px solid var(--border)", padding: "2px 8px", borderRadius: "4px" }}>
-                    LangGraph · 5 Agents
-                  </span>
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "24px", color: "#151515", marginBottom: "12px" }}>
-                  MediGuard V2
-                </h3>
-                <p style={{ fontSize: "14px", color: "var(--text-2)", lineHeight: "1.65", marginBottom: "20px" }}>
-                  Multi-agent clinical decision support. Five specialized agents intake patient data, triage symptoms, query 50,000+ medical research papers via RAG, verify drug-drug allergies, and compile HL7 FHIR standard PDFs in &lt;8s.
-                </p>
-              </div>
-
-              <div style={{ paddingTop: "16px", borderTop: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "12px", color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                  Cloud Run + Vercel Edge
-                </span>
-                <Link
-                  to="/blog/how-i-built-mediaguard-multi-agent-ai-system"
-                  style={{ fontSize: "13px", color: "#151515", fontWeight: "600", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}
-                >
-                  <span>Case Study</span>
-                  <ArrowUpRight size={14} />
-                </Link>
-              </div>
-            </div>
-
-            {/* System 2: Urimai AI */}
-            <div
-              className="card-standard"
-              style={{
-                backgroundColor: "#FFFFFF",
-                padding: "32px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                  <span style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--accent)", fontWeight: "700" }}>
-                    CIVIC AI · TAMIL NLP
-                  </span>
-                  <span style={{ fontSize: "11px", color: "var(--text-3)", border: "1px solid var(--border)", padding: "2px 8px", borderRadius: "4px" }}>
-                    49/49 Tests Passing
-                  </span>
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "24px", color: "#151515", marginBottom: "12px" }}>
-                  Urimai AI
-                </h3>
-                <p style={{ fontSize: "14px", color: "var(--text-2)", lineHeight: "1.65", marginBottom: "20px" }}>
-                  Multi-agent Tamil Nadu government scheme eligibility platform. Evaluates 64 state schemes with 199 codified rules through conversational Tamil voice and text intake with 0% fabricated eligibility output.
-                </p>
-              </div>
-
-              <div style={{ paddingTop: "16px", borderTop: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "12px", color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                  FastAPI + Supabase
-                </span>
-                <Link
-                  to="/projects"
-                  style={{ fontSize: "13px", color: "#151515", fontWeight: "600", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}
-                >
-                  <span>View Details</span>
-                  <ArrowUpRight size={14} />
-                </Link>
-              </div>
-            </div>
-
-            {/* System 3: TownRise Intelligence */}
-            <div
-              className="card-standard"
-              style={{
-                backgroundColor: "#FFFFFF",
-                padding: "32px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                position: "relative",
-              }}
-            >
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "8px" }}>
-                  <span style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--accent)", fontWeight: "700" }}>
-                    FLAGSHIP · AUTONOMOUS GEOSPATIAL AI
-                  </span>
-                  <span style={{ fontSize: "10.5px", color: "#B45309", backgroundColor: "rgba(245, 158, 11, 0.1)", border: "1px solid rgba(245, 158, 11, 0.25)", padding: "2px 8px", borderRadius: "4px", fontFamily: "var(--font-mono)", fontWeight: "600" }}>
-                    ● Under Work Process
-                  </span>
-                </div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "24px", color: "#151515", marginBottom: "8px" }}>
-                  TownRise Intelligence
-                </h3>
-                <p style={{ fontSize: "12.5px", color: "#8C857B", fontFamily: "var(--font-mono)", marginBottom: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                  Tier-2/3 Growth Corridor Modeling · Active R&D
-                </p>
-                <p style={{ fontSize: "14px", color: "var(--text-2)", lineHeight: "1.65", marginBottom: "20px" }}>
-                  Autonomous geospatial & economic growth intelligence engine modeling real estate clusters and commercial expansion scores across 50+ Tamil Nadu corridors. Currently in active development sprint.
-                </p>
-              </div>
-
-              <div style={{ paddingTop: "16px", borderTop: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
-                <span style={{ fontSize: "12px", color: "var(--text-3)", fontFamily: "var(--font-mono)" }}>
-                  PyTorch + LangGraph + Spatial RAG
-                </span>
-                <a
-                  href="https://github.com/Adithya0805/townrise-intelligence"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: "13px", color: "#151515", fontWeight: "600", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}
-                >
-                  <span>GitHub (Active Sprint)</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Responsible AI Callout Banner */}
-          <div
-            style={{
-              marginTop: "48px",
-              backgroundColor: "#FFFFFF",
-              border: "1px solid var(--border)",
-              borderRadius: "14px",
-              padding: "32px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
+              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
               gap: "20px",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-              <div
-                style={{
-                  width: "44px",
-                  height: "44px",
-                  borderRadius: "10px",
-                  backgroundColor: "rgba(200, 169, 110, 0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--accent)",
-                  flexShrink: 0,
-                }}
-              >
-                <ShieldCheck size={22} />
-              </div>
-              <div>
-                <p style={{ fontSize: "11px", color: "var(--accent)", letterSpacing: "1px", textTransform: "uppercase", fontWeight: "700", margin: "0 0 4px" }}>
-                  OPERATIONAL ETHICS & ANTI-HALLUCINATION
-                </p>
-                <h4 style={{ fontFamily: "var(--font-serif)", fontSize: "20px", color: "#151515", margin: 0 }}>
-                  How we keep production AI secure, private, and hallucination-free.
-                </h4>
-              </div>
-            </div>
+            {aiPillars.map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <motion.div
+                  key={pillar.tag}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: TRANSITION_EASE }}
+                >
+                  <Tilt3DCard style={{ padding: "24px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "10px",
+                          fontWeight: "700",
+                          letterSpacing: "1px",
+                          color: "var(--accent)",
+                        }}
+                      >
+                        {pillar.tag}
+                      </span>
+                      <div
+                        style={{
+                          width: "34px",
+                          height: "34px",
+                          borderRadius: "8px",
+                          backgroundColor: "var(--accent-dim)",
+                          border: "1px solid rgba(200, 169, 110, 0.25)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: "var(--accent)",
+                        }}
+                      >
+                        <Icon size={16} />
+                      </div>
+                    </div>
 
-            <Link to="/responsible-ai" className="btn-ink" style={{ fontSize: "13px", padding: "10px 20px" }}>
-              <span>Read Our Principles</span>
-              <ArrowRight size={14} />
-            </Link>
+                    <h3
+                      style={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: "22px",
+                        fontWeight: "400",
+                        color: "var(--text-1)",
+                        marginBottom: "10px",
+                      }}
+                    >
+                      {pillar.title}
+                    </h3>
+
+                    <p style={{ fontSize: "13.5px", color: "var(--text-2)", lineHeight: "1.6", marginBottom: "16px" }}>
+                      {pillar.desc}
+                    </p>
+
+                    <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border)" }}>
+                      <p
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "11px",
+                          color: "#6ee7b7",
+                          marginBottom: "10px",
+                        }}
+                      >
+                        ✓ {pillar.proof}
+                      </p>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                        {pillar.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            style={{
+                              fontFamily: "var(--font-mono)",
+                              fontSize: "10.5px",
+                              color: "var(--text-2)",
+                              backgroundColor: "var(--bg-2)",
+                              border: "1px solid var(--border)",
+                              padding: "2px 8px",
+                              borderRadius: "4px",
+                            }}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Tilt3DCard>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── 5. ENGINEERING & DEPLOYMENT METHODOLOGY ───────────────────── */}
+      {/* ── 4. STITCH-INSPIRED AI SOLUTION ARCHITECTURE ANALYZER ───── */}
+      <AIProblemAnalyzer />
+
+      {/* ── 3. HOW I WORK ───────────────────────────────────────────── */}
       <section
         style={{
-          borderBottom: "1px solid var(--border)",
           backgroundColor: "var(--bg-0)",
+          borderBottom: "1px solid var(--border)",
         }}
         className="section-spacing"
       >
         <div className="site-container">
           <div style={{ marginBottom: "56px" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-              <span style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "var(--accent)" }} />
-              <span
-                style={{
-                  fontSize: "11px",
-                  letterSpacing: "3px",
-                  textTransform: "uppercase",
-                  color: "#151515",
-                  fontFamily: "var(--font-mono)",
-                  fontWeight: "700",
-                }}
-              >
-                Engineering Flow
-              </span>
-            </div>
-            <h2 className="text-section-title" style={{ color: "#151515", margin: 0 }}>
-              How we engineer and deploy your solution.
+            <p
+              style={{
+                fontSize: "12px",
+                color: "var(--accent)",
+                letterSpacing: "3px",
+                textTransform: "uppercase",
+                fontWeight: "600",
+                marginBottom: "12px",
+              }}
+            >
+              Process
+            </p>
+            <h2
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 5vw, 48px)",
+                fontWeight: "400",
+                color: "var(--text-1)",
+                marginBottom: "16px",
+              }}
+            >
+              How I work
             </h2>
-            <p style={{ fontSize: "16px", color: "var(--text-2)", maxWidth: "620px", lineHeight: "1.7", marginTop: "10px" }}>
-              A clear, transparent four-stage methodology: from deep operational audit to production deployment, custom AI integrations, and ongoing data reliability.
+            <p style={{ fontSize: "17px", color: "var(--text-2)", maxWidth: "600px" }}>
+              A clear, four-step approach from auditing your workflow to production launch and ongoing care.
             </p>
           </div>
 
-          {/* Animated 4-Step Timeline (Zero prices anywhere) */}
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
               gap: "24px",
+              position: "relative",
             }}
           >
-            {deliverySteps.map((step, idx) => (
+            {processSteps.map((step, idx) => (
               <motion.div
                 key={step.num}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1, ease: TRANSITION_EASE }}
-                className="card-standard"
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  padding: "28px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
               >
-                <div>
-                  <div
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "var(--font-mono)",
-                      color: "var(--accent)",
-                      fontWeight: "700",
-                      marginBottom: "16px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <span>STEP {step.num}</span>
-                    <span style={{ width: "24px", height: "1px", backgroundColor: "#E6DFD3" }} />
-                  </div>
-
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-serif)",
-                      fontSize: "22px",
-                      color: "#151515",
-                      marginBottom: "12px",
-                    }}
-                  >
-                    {step.title}
-                  </h3>
-
-                  <p style={{ fontSize: "14px", color: "var(--text-2)", lineHeight: "1.6", marginBottom: "16px" }}>
-                    {step.desc}
-                  </p>
-                </div>
-
-                <div
+                <Tilt3DCard
                   style={{
-                    paddingTop: "16px",
-                    borderTop: "1px solid #E6DFD3",
-                    fontSize: "12.5px",
-                    color: "#8C857B",
-                    lineHeight: "1.6",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
                   }}
                 >
-                  {step.detail}
-                </div>
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "14px",
+                        fontWeight: "700",
+                        color: "var(--accent)",
+                        marginBottom: "16px",
+                      }}
+                    >
+                      STEP {step.num}
+                    </div>
+                    <h3
+                      style={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: "22px",
+                        fontWeight: "400",
+                        color: "var(--text-1)",
+                        marginBottom: "12px",
+                      }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p style={{ fontSize: "14px", color: "var(--text-2)", lineHeight: "1.6", marginBottom: "16px" }}>
+                      {step.desc}
+                    </p>
+                  </div>
+
+                  <div
+                    style={{
+                      paddingTop: "14px",
+                      borderTop: "1px solid var(--border)",
+                      fontSize: "12px",
+                      color: "var(--text-3)",
+                      lineHeight: "1.5",
+                      marginTop: "auto",
+                    }}
+                  >
+                    {step.detail}
+                  </div>
+                </Tilt3DCard>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 6. NEWSLETTER SUBSCRIPTION (At the very bottom of the page) ── */}
+      {/* ── 4. CLOSING CTA ─────────────────────────────────────────── */}
       <section
         style={{
+          backgroundColor: "var(--bg-1)",
           borderBottom: "1px solid var(--border)",
-          backgroundColor: "#FFFFFF",
-          padding: "clamp(48px, 7vw, 72px) 16px",
+          paddingTop: "80px",
+          paddingBottom: "80px",
+          textAlign: "center",
         }}
       >
-        <div style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}>
-          <div
+        <div className="site-container" style={{ maxWidth: "700px" }}>
+          <h2
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "4px 12px",
-              borderRadius: "100px",
-              backgroundColor: "#FAF7F2",
-              border: "1px solid var(--border)",
+              fontFamily: "var(--font-serif)",
+              fontSize: "clamp(34px, 5.5vw, 54px)",
+              fontWeight: "400",
+              color: "var(--text-1)",
+              lineHeight: "1.15",
               marginBottom: "16px",
             }}
           >
-            <Mail size={13} color="#C8A96E" />
-            <span
-              style={{
-                fontSize: "11px",
-                fontFamily: "var(--font-mono)",
-                fontWeight: "700",
-                letterSpacing: "1.5px",
-                textTransform: "uppercase",
-                color: "#151515",
-              }}
-            >
-              The Applied AI Dispatch
-            </span>
-          </div>
-
-          <h3
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(26px, 3.5vw, 40px)",
-              color: "#151515",
-              lineHeight: "1.15",
-              marginBottom: "12px",
-              fontWeight: "400",
-            }}
-          >
-            Frontier AI research & production breakdowns.
-          </h3>
-
+            Let's build something for your next project.
+          </h2>
           <p
             style={{
-              fontSize: "16px",
-              color: "#6B665E",
-              lineHeight: "1.65",
-              maxWidth: "68ch",
-              margin: "0 auto 28px",
+              fontSize: "17px",
+              color: "var(--text-2)",
+              lineHeight: "1.6",
+              marginBottom: "36px",
             }}
           >
-            Monthly engineering deep dives into LangGraph multi-agent orchestration, RAG architectures, and real client deployments. Zero spam.
+            Launching a new brand site, automating customer orders, or adding a practical AI assistant? Reach out directly.
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <NewsletterForm compact />
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              flexWrap: "wrap",
+              gap: "16px",
+            }}
+          >
+            <PrimaryButton
+              href="https://wa.me/918825714576?text=Hi%20Adithya%2C%20I%20have%20a%20client%20project%20and%20would%20like%20to%20discuss%20working%20together."
+              target="_blank"
+            >
+              <MessageCircle size={16} />
+              <span>WhatsApp me</span>
+            </PrimaryButton>
+            <SecondaryButton href="mailto:adithyaadhi0805@gmail.com">
+              <Mail size={16} />
+              <span>Email me</span>
+            </SecondaryButton>
           </div>
         </div>
       </section>
