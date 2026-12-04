@@ -14,6 +14,54 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'crypto-policy-ripples-bitcoin-fell-around-10-to-roughly-55-300-amid-the-ecurity-alarm-while-the-eu-s-ban-on-sexualized-ai-deepfakes-took-effect',
+    title: '• Crypto & policy ripples: Bitcoin fell around 10% to roughly $55,300 amid the ecurity alarm, while the EU\'s ban on sexualized AI deepfakes took effect.',
+    seoTitle: 'AI Engineer Tamil Nadu: Navigating Policy and Tech',
+    date: '2026-12-04',
+    excerpt: 'Navigating the fresher job search India market requires building production-grade systems as an AI engineer Tamil Nadu trusts.',
+    tags: ["Career", "Tamil Nadu", "AI Engineer", "OpenToWork"],
+    category: 'Career',
+    readTime: '2 min read',
+    featured: false,
+    content: `
+<h2>I was debugging a LangGraph workflow for MediGuard at 2 AM when the news hit about Bitcoin crashing past $55k and the EU's strict new deepfake bans.</h2>
+<p>As a 2025 B.Tech AI &amp; DS grad navigating the fresher job search India market from Tamil Nadu, macro chaos and regulatory shifts mean one thing: expectations for builders are changing overnight. If you want to stand out as an AI engineer Tamil Nadu companies actually want to hire, keeping pace with policy and real architecture is non-negotiable.</p>
+
+<h2>The Problem</h2>
+<p>Most freshers build generic CRUD apps wrapped in a thin LLM wrapper and wonder why recruiters ghost them. When global markets panic and governments roll out heavy regulations like the EU AI act, shallow prompt-engineering projects look completely amateur. You need production-grade guardrails and stateful pipelines.</p>
+
+<h2>Building Resilient Workflows with LangGraph</h2>
+<p>To survive regulatory tightening and unpredictable API payloads, I transitioned my projects away from simple chains. When building Urimai AI to parse Tamil Nadu government schemes, handling strict conditional routing saved my application from hallucinating compliance rules.</p>
+<pre><code>
+from langgraph.graph import StateGraph, END
+from typing import TypedDict
+
+class AgentState(TypedDict):
+    query: str
+    response: str
+    flagged: bool
+
+workflow = StateGraph(AgentState)
+# Add secure validation nodes for production AI readiness
+workflow.add_node("validate_input", lambda state: {"flagged": "exploit" in state["query"]})
+workflow.compile()
+</code></pre>
+
+<h2>What I Got Wrong First</h2>
+<p>I initially thought deploying a raw API endpoint with zero error-handling or fallback logic was enough to impress clients like Aranya Organic Dairy Farm, but fragile systems break immediately under real-world usage.</p>
+
+<h2>3 Things to Remember</h2>
+<ul>
+  <li>Anchor your ML engineer career around robust backend stacks like FastAPI, Supabase, and AWS Bedrock rather than just frontend wrappers.</li>
+  <li>Build contextual retrieval systems using vector databases like Pinecone to ensure enterprise data compliance and accuracy.</li>
+  <li>Stay updated on global AI policies because safe, compliant model deployment is the most in-demand skill right now.</li>
+</ul>
+
+<p><em>— Adithya, Tamil Nadu. Building real AI systems while job hunting.
+Follow for weekly posts: adithyaai.is-cool.dev</em></p>
+    `
+  },
+  {
     slug: 'violent-clashes-looting-and-buildings-ablaze-in-france-as-more-than-1-200-arrested-after-protests',
     title: 'Violent clashes, looting and buildings ablaze in France as more than 1,200 arrested after protests',
     seoTitle: 'AWS Bedrock Python Tutorial: LangGraph Deployment',
