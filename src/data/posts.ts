@@ -14,6 +14,56 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'openai-revenue-report-rattles-the-ai-trade-semiconductor-and-ai-linked-stocks-sold-off-after-a-wall-street-journal-report-indicated-openai-s-annualized-revenue-at-the-end-of-november-50-billion-was-roughly-flat-compared-to-the-end-of-q3-reigniting-questions-around-ai-monetization-and-spending',
+    title: 'OpenAI revenue report rattles the AI trade: Semiconductor and AI-linked stocks sold off after a Wall Street Journal report indicated OpenAI\'s annualized revenue at the end of November (~$50 billion) was roughly flat compared to the end of Q3, reigniting questions around AI monetization and spending.',
+    seoTitle: 'AWS Bedrock Python Tutorial: Cloud AI India Cost Control',
+    date: '2026-12-05',
+    excerpt: 'Learn cloud AI India cost control techniques in this practical AWS Bedrock Python tutorial for building efficient AI apps.',
+    tags: ["AWS", "Cloud", "AI", "Python"],
+    category: 'Cloud & AI',
+    readTime: '2 min read',
+    featured: false,
+    content: `
+<h2>I was reviewing deployment scripts on my laptop in Erode at midnight when the OpenAI revenue panic hit the market.</h2>
+<p>Wall Street Journal reports claim OpenAI's annualized run rate stalled around $50 billion at the end of November, instantly triggering a sell-off in AI-linked stocks. For developers building cloud AI India solutions, this market jitter creates real pressure to prove immediate ROI instead of burning unlimited compute on speculative wrappers.</p>
+
+<h2>Cloud AI India Cost Control with AWS Bedrock Python Tutorial</h2>
+<p>When you build production agents using LangGraph and Pinecone like I did for MediGuard, unoptimized API calls will drain your AWS credits in hours. Managing token expenditure dynamically is no longer optional if you want your SaaS to survive funding winters. Here is how I set up resilient fallback models in my Python backend using AWS Bedrock:</p>
+<pre><code>
+import boto3
+from botocore.exceptions import ClientError
+
+def invoke_bedrock_fallback(prompt, primary_model_id, fallback_model_id):
+    client = boto3.client("bedrock-runtime", region_name="ap-south-1")
+    try:
+        response = client.invoke_model(
+            modelId=primary_model_id,
+            body=json.dumps({"inputText": prompt})
+        )
+        return json.loads(response["body"].read())
+    except ClientError:
+        response = client.invoke_model(
+            modelId=fallback_model_id,
+            body=json.dumps({"inputText": prompt})
+        )
+        return json.loads(response["body"].read())
+</code></pre>
+
+<h2>What I Got Wrong First</h2>
+<p>I initially hardcoded expensive flagship models for every simple classification task in Urimai AI, ignoring cheaper regional endpoints that handle structured logic just fine.</p>
+
+<h2>3 Things to Remember</h2>
+<ul>
+  <li>Route lightweight classification tasks to smaller models to slash inference costs.</li>
+  <li>Always implement strict prompt caching and retrieval limits with vector databases like Pinecone.</li>
+  <li>Focus your architecture on solving real local business problems rather than chasing endless scale.</li>
+</ul>
+
+<p><em>— Adithya, Tamil Nadu. Building real AI systems while job hunting.
+Follow for weekly posts: adithyaai.is-cool.dev</em></p>
+    `
+  },
+  {
     slug: 'crypto-policy-ripples-bitcoin-fell-around-10-to-roughly-55-300-amid-the-ecurity-alarm-while-the-eu-s-ban-on-sexualized-ai-deepfakes-took-effect',
     title: '• Crypto & policy ripples: Bitcoin fell around 10% to roughly $55,300 amid the ecurity alarm, while the EU\'s ban on sexualized AI deepfakes took effect.',
     seoTitle: 'AI Engineer Tamil Nadu: Navigating Policy and Tech',
