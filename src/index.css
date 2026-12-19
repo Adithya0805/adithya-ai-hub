@@ -1,74 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Default Mode: Near-black & Warm Gold Accent */
-  --bg-0: #0a0a0a;
-  --bg-1: #111111;
-  --bg-2: #181818;
-  --bg-3: #222222;
+  /* Obsidian Studio Palette (60-30-10) */
+  --bg-0: #050608;
+  --bg-1: #0B0D12;
+  --bg-2: #121620;
+  --bg-3: #1A202E;
 
-  /* Typography Colors */
-  --text-1: #f0f0f0;
-  --text-2: #888888;
-  --text-3: #555555;
+  /* Silver-White Typography Colors */
+  --text-1: #F4F6FA;
+  --text-2: #9AA3B5;
+  --text-3: #646E82;
 
-  /* Accent (Warm Gold) */
-  --accent: #c8a96e;
-  --accent-dim: rgba(200, 169, 110, 0.12);
-  --accent-rgb: 200, 169, 110;
-  --accent-cyan: #38bdf8;
-  --accent-violet: #a855f7;
+  /* Electric Cobalt Accent */
+  --accent: #2563EB;
+  --accent-bright: #3B82F6;
+  --accent-dim: rgba(37, 99, 235, 0.14);
+  --accent-rgb: 37, 99, 235;
+  --accent-cyan: #60A5FA;
+  --accent-violet: #6366F1;
 
-  /* Borders / Hairlines */
+  /* Hairlines & Surfaces */
   --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(200, 169, 110, 0.35);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-hover: rgba(59, 130, 246, 0.45);
 
   /* Scrollbars */
-  --scrollbar-thumb: #222222;
-  --scrollbar-track: #0a0a0a;
+  --scrollbar-thumb: #1E2534;
+  --scrollbar-track: #050608;
 
-  /* Typography */
-  --font-serif: 'Instrument Serif', 'Georgia', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Font Stacks */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Type Scale */
-  --text-xs: 0.75rem;     /* 12px */
-  --text-sm: 0.875rem;    /* 14px */
-  --text-base: 1rem;      /* 16px */
-  --text-lg: 1.125rem;    /* 18px */
-  --text-xl: 1.25rem;     /* 20px */
-  --text-2xl: 1.5rem;     /* 24px */
-  --text-3xl: 1.875rem;   /* 30px */
-  --text-4xl: 2.25rem;    /* 36px */
-  --text-5xl: 3rem;       /* 48px */
-  --text-6xl: 3.75rem;    /* 60px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
 
-  /* Spacing Scale */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-
-  /* Layout & Section Spacing */
-  --max: 1100px;
+  /* Layout Constants */
+  --max: 1200px;
   --gap: 24px;
-  --section-desktop: 120px;
-  --section-mobile: 72px;
+  --section-desktop: 112px;
+  --section-mobile: 64px;
 
-  /* Shared Motion Constants */
+  /* Motion Constants */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-standard: 0.6s;
+  --duration-standard: 0.45s;
 
-  /* Legacy aliases — keep existing pages working */
+  /* Legacy aliases so secondary pages seamlessly inherit Obsidian Studio */
   --bg-primary: var(--bg-0);
   --bg-secondary: var(--bg-1);
   --bg-card: var(--bg-1);
@@ -76,34 +67,35 @@
   --text-secondary: var(--text-2);
   --text-muted: var(--text-3);
   --max-width: var(--max);
-  --content-width: 720px;
+  --content-width: 740px;
   --border-light: rgba(255, 255, 255, 0.05);
 
-  /* HSL fallbacks for Tailwind/shadcn components */
-  --background: 0 0% 4%;
-  --foreground: 0 0% 94%;
-  --card: 0 0% 7%;
-  --card-foreground: 0 0% 94%;
-  --popover: 0 0% 7%;
-  --popover-foreground: 0 0% 94%;
-  --primary: 38 45% 61%;
-  --primary-foreground: 0 0% 4%;
-  --secondary: 0 0% 11%;
-  --secondary-foreground: 0 0% 94%;
-  --muted: 0 0% 13%;
-  --muted-foreground: 0 0% 53%;
-  --accent-hsl: 38 45% 61%;
-  --accent-foreground: 0 0% 4%;
-  --destructive: 0 75% 50%;
+  /* Shadcn HSL tokens mapped to Obsidian Studio */
+  --background: 220 23% 3%;
+  --foreground: 220 33% 97%;
+  --card: 223 24% 6%;
+  --card-foreground: 220 33% 97%;
+  --popover: 223 24% 6%;
+  --popover-foreground: 220 33% 97%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 220 33% 97%;
+  --secondary: 223 28% 10%;
+  --secondary-foreground: 220 33% 97%;
+  --muted: 223 28% 12%;
+  --muted-foreground: 220 15% 66%;
+  --accent-hsl: 217 91% 60%;
+  --accent-foreground: 220 33% 97%;
+  --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --border-hsl: 0 0% 14%;
-  --input: 0 0% 14%;
-  --ring: 38 45% 61%;
+  --border-hsl: 222 18% 14%;
+  --input: 222 18% 14%;
+  --ring: 217 91% 60%;
   --radius: 0.5rem;
 }
 
-/* Global reset */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -113,7 +105,6 @@ html {
   overflow-x: hidden;
 }
 
-/* Isolated WebKit scrollbar fallback */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 8px;
@@ -136,31 +127,33 @@ html {
 }
 
 body {
+  margin: 0;
   background-color: var(--bg-0);
   color: var(--text-1);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
   width: 100%;
 }
 
-/* Background Atmosphere */
+/* Subtle architectural ambient wash */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: 
-    radial-gradient(circle 800px at 50% 0%, rgba(200, 169, 110, 0.05), transparent 70%);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(37, 99, 235, 0.08), transparent 65%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Balanced and pretty typography */
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
   color: var(--text-1);
   text-wrap: balance;
 }
@@ -169,7 +162,12 @@ p {
   text-wrap: pretty;
 }
 
-/* 1100px Max Container */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Container & Section Rhythm */
 .site-container {
   max-width: var(--max);
   margin-left: auto;
@@ -186,7 +184,6 @@ p {
   }
 }
 
-/* Section Spacing Utility */
 .section-spacing {
   padding-top: var(--section-desktop);
   padding-bottom: var(--section-desktop);
@@ -199,21 +196,31 @@ p {
   }
 }
 
-/* ── DESIGN SYSTEM: CARDS & BUTTONS ──────────────────────────────── */
+/* Obsidian Studio Surface Primitives */
+.obsidian-panel {
+  background-color: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color var(--duration-standard) var(--ease-standard),
+              background-color var(--duration-standard) var(--ease-standard);
+}
+
+.obsidian-panel:hover {
+  border-color: var(--border-hover);
+}
+
 .ds-card {
   background-color: var(--bg-1);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 32px;
+  padding: 28px;
   transition: border-color var(--duration-standard) var(--ease-standard),
-              transform var(--duration-standard) var(--ease-standard),
-              box-shadow var(--duration-standard) var(--ease-standard);
+              transform var(--duration-standard) var(--ease-standard);
 }
 
 .ds-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 24px rgba(200, 169, 110, 0.04);
+  transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -222,25 +229,27 @@ p {
   justify-content: center;
   gap: 8px;
   background-color: var(--accent);
-  color: #0a0a0a;
+  color: #F4F6FA;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  padding: 12px 24px;
+  padding: 12px 22px;
   border-radius: 8px;
   border: 1px solid var(--accent);
   text-decoration: none;
   cursor: pointer;
   min-height: 44px;
-  transition: transform var(--duration-standard) var(--ease-standard),
-              background-color var(--duration-standard) var(--ease-standard),
-              box-shadow var(--duration-standard) var(--ease-standard);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.25s var(--ease-standard),
+              border-color 0.25s var(--ease-standard),
+              transform 0.25s var(--ease-standard);
 }
 
 .btn-primary:hover {
-  background-color: #d8be87;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(200, 169, 110, 0.25);
+  background-color: var(--accent-bright);
+  border-color: var(--accent-bright);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -248,34 +257,59 @@ p {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.02);
   color: var(--text-1);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  padding: 12px 24px;
+  padding: 12px 22px;
   border-radius: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   text-decoration: none;
   cursor: pointer;
   min-height: 44px;
-  transition: border-color var(--duration-standard) var(--ease-standard),
-              background-color var(--duration-standard) var(--ease-standard),
-              transform var(--duration-standard) var(--ease-standard);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.25s var(--ease-standard),
+              background-color 0.25s var(--ease-standard),
+              color 0.25s var(--ease-standard);
 }
 
 .btn-secondary:hover {
   border-color: var(--border-hover);
   background-color: var(--bg-2);
-  color: var(--accent);
-  transform: translateY(-2px);
+  color: var(--text-1);
 }
 
-/* Glass & Card Classes */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee Animation */
+@keyframes obsidian-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: obsidian-marquee 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Glass Surfaces */
 .glass-premium {
-  background: rgba(14, 14, 14, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(8, 10, 14, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -283,13 +317,11 @@ p {
   background: var(--bg-1);
   border: 1px solid var(--border);
   border-radius: 12px;
-  transition: border-color var(--duration-standard) var(--ease-standard),
-              transform var(--duration-standard) var(--ease-standard);
+  transition: border-color var(--duration-standard) var(--ease-standard);
 }
 
 .glass-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-4px);
 }
 
 /* Article Prose */
@@ -299,21 +331,22 @@ p {
 }
 
 .article-prose h2 {
-  font-family: var(--font-serif);
-  font-size: 26px;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
   color: var(--text-1);
   margin: 48px 0 16px;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
 .article-prose h3 {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
   color: var(--text-1);
   margin: 36px 0 12px;
+  letter-spacing: -0.015em;
 }
 
 .article-prose p {
@@ -327,43 +360,37 @@ p {
   font-size: 13px;
   background: var(--bg-2);
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid var(--border);
+  color: #C7D7FE;
+}
+
+.article-prose pre {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  margin: 28px 0;
 }
 
 .article-prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 24px;
+  border-left: 2px solid var(--accent-bright);
+  padding-left: 20px;
   margin: 32px 0;
-  font-style: italic;
   color: var(--text-2);
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  .nav-links {
-    display: none !important;
-  }
+.article-prose ul,
+.article-prose ol {
+  color: var(--text-2);
+  padding-left: 22px;
+  margin-bottom: 24px;
+}
 
-  .mobile-menu-btn {
-    display: inline-flex !important;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr !important;
-    gap: 32px !important;
-  }
-
-  .flagship-grid {
-    grid-template-columns: 1fr !important;
-    padding: 32px 24px !important;
-    gap: 32px !important;
-  }
-
-  .hero-split-grid {
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
-  }
+.article-prose li {
+  margin-bottom: 8px;
+  line-height: 1.75;
 }
 
 /* Reduced Motion Support */
@@ -374,7 +401,10 @@ p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .ds-card:hover, .btn-primary:hover, .btn-secondary:hover {
+  .marquee-track {
+    animation: none !important;
+  }
+  .ds-card:hover, .btn-primary:hover {
     transform: none !important;
   }
 }

@@ -5,152 +5,51 @@ export type BlogPost = Post;
 
 export interface BlogCardProps {
   post: Post;
-  size?: 'small' | 'large';
+  size?: "small" | "large";
   featured?: boolean;
 }
 
-// Category background colors fallback
 export function getCategoryColor(category: string): string {
   const colors: Record<string, string> = {
-    'AI Engineering': '#c8a96e',
-    'Machine Learning': '#c4b5a0',
-    'Interview Prep': '#a0b5c4',
-    'Career': '#b5a0c4',
-    'Python': '#a0c4b5',
-    'AWS': '#d4bfa8',
-    'AI Systems': '#b8c4a0',
-    'default': '#c4bdb5'
+    "AI Engineering": "#0F172A",
+    "Machine Learning": "#111827",
+    "Interview Prep": "#0B1220",
+    Career: "#121620",
+    Python: "#0D1524",
+    AWS: "#101828",
+    "AI Systems": "#0B0D12",
+    default: "#0B0D12",
   };
   return colors[category] || colors.default;
 }
 
-// Category cover images
 export function getCategoryCoverImage(category: string): string {
   const covers: Record<string, string> = {
-    'AI Engineering': '/blog/cover_ai_engineering.jpg',
-    'Machine Learning': '/blog/cover_machine_learning.jpg',
-    'Python': '/blog/cover_python.jpg',
-    'AWS': '/blog/cover_aws.jpg',
-    'Interview Prep': '/blog/cover_interview_prep.jpg',
-    'Career': '/blog/cover_career.jpg',
-    'AI Systems': '/blog/cover_ai_systems.jpg',
-    'default': '/blog/cover_machine_learning.jpg'
+    "AI Engineering": "/blog/cover_ai_engineering.jpg",
+    "Machine Learning": "/blog/cover_machine_learning.jpg",
+    Python: "/blog/cover_python.jpg",
+    AWS: "/blog/cover_aws.jpg",
+    "Interview Prep": "/blog/cover_interview_prep.jpg",
+    Career: "/blog/cover_career.jpg",
+    "AI Systems": "/blog/cover_ai_systems.jpg",
+    default: "/blog/cover_machine_learning.jpg",
   };
   return covers[category] || covers.default;
 }
 
-export function BlogCard({ post, size = 'small', featured }: BlogCardProps) {
-  const cardSize = featured ? 'large' : size;
+export function BlogCard({ post, size = "small", featured }: BlogCardProps) {
+  const cardSize = featured ? "large" : size;
   const coverUrl = post.coverImage || getCategoryCoverImage(post.category);
 
   return (
     <Link
       to={`/blog/${post.slug}`}
-      style={{ textDecoration: 'none', display: 'block' }}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0D12] transition-colors hover:border-[#3B82F6]/45"
     >
-      {/* Thumbnail */}
-      <div style={{
-        width: '100%', aspectRatio: '16/9', borderRadius: '4px',
-        marginBottom: '16px', overflow: 'hidden',
-        backgroundColor: getCategoryColor(post.category),
-        position: 'relative'
-      }}>
-        {coverUrl ? (
-          <img
-            src={coverUrl}
-            alt={post.title}
-            width={1376}
-            height={768}
-            loading="lazy"
-            decoding="async"
-            onError={e => {
-              e.currentTarget.src = getCategoryCoverImage(post.category);
-            }}
-            style={{
-              width: '100%', height: '100%',
-              objectFit: 'cover', display: 'block',
-              transition: 'transform 0.4s ease'
-            }}
-            onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.04)')}
-            onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
-          />
-        ) : (
-          <div style={{
-            width: '100%', height: '100%',
-            backgroundColor: getCategoryColor(post.category),
-            display: 'flex', alignItems: 'flex-end', padding: '16px'
-          }}>
-            <span style={{
-              fontSize: '10px', fontWeight: '700', letterSpacing: '2px',
-              textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)',
-              fontFamily: 'var(--font-mono)'
-            }}>{post.category}</span>
-          </div>
-        )}
-      </div>
-
-      {/* Title */}
-      <h3 style={{
-        fontFamily: 'var(--font-serif)',
-        fontSize: cardSize === 'large' ? '24px' : '18px',
-        fontWeight: '600',
-        color: 'var(--text-primary)',
-        lineHeight: '1.3',
-        marginBottom: '8px',
-        letterSpacing: '-0.3px'
-      }}>
-        {post.title}
-      </h3>
-
-      {/* Excerpt — small cards only */}
-      {cardSize === 'small' && (
-        <p style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.5',
-          marginBottom: '12px',
-          display: '-webkit-box',
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden'
-        }}>
-          {post.excerpt}
-        </p>
-      )}
-
-      {/* Meta */}
-      <p style={{
-        fontSize: '12px',
-        color: 'var(--text-muted)',
-        letterSpacing: '0.5px',
-        textTransform: 'uppercase'
-      }}>
-        {new Date(post.date).toLocaleDateString('en-US', {
-          month: 'short', day: 'numeric'
-        })} · {post.readTime} · ADITHYA
-      </p>
-
-    </Link>
-  );
-}
-
-export function FeaturedCard({ post }: { post: Post }) {
-  if (!post) return null;
-  const coverUrl = post.coverImage || getCategoryCoverImage(post.category);
-
-  return (
-    <Link to={`/blog/${post.slug}`} style={{ textDecoration: 'none', display: 'block' }}>
-
-      {/* Large image */}
-      <div style={{
-        width: '100%',
-        aspectRatio: '16/9',
-        backgroundColor: getCategoryColor(post.category),
-        borderRadius: '4px',
-        marginBottom: '24px',
-        overflow: 'hidden',
-        position: 'relative'
-      }}>
+      <div
+        className="relative aspect-[16/9] w-full overflow-hidden"
+        style={{ backgroundColor: getCategoryColor(post.category) }}
+      >
         <img
           src={coverUrl}
           alt={post.title}
@@ -158,81 +57,47 @@ export function FeaturedCard({ post }: { post: Post }) {
           height={768}
           loading="lazy"
           decoding="async"
+          referrerPolicy="no-referrer"
           onError={(e) => {
-            e.currentTarget.src = '/blog/cover_machine_learning.jpg';
+            e.currentTarget.src = getCategoryCoverImage(post.category);
           }}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-            transition: 'transform 0.4s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.05)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'scale(1)';
-          }}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.25) 100%)',
-          pointerEvents: 'none'
-        }} />
-        <span style={{
-          position: 'absolute',
-          top: '12px',
-          left: '12px',
-          fontSize: '11px',
-          fontWeight: '600',
-          letterSpacing: '1.5px',
-          textTransform: 'uppercase',
-          color: '#ffffff',
-          backgroundColor: 'rgba(0,0,0,0.55)',
-          backdropFilter: 'blur(4px)',
-          padding: '4px 10px',
-          borderRadius: '2px',
-          zIndex: 2
-        }}>
-          {post.category}
-        </span>
       </div>
 
-      {/* Large serif title */}
-      <h2 style={{
-        fontFamily: 'var(--font-serif)',
-        fontSize: '28px',
-        fontWeight: '700',
-        color: 'var(--text-primary)',
-        lineHeight: '1.2',
-        marginBottom: '12px',
-        letterSpacing: '-0.5px'
-      }}>
-        {post.title}
-      </h2>
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#60A5FA]">
+            {post.category}
+          </p>
+          <h3
+            className={`mt-2 font-display font-semibold leading-snug tracking-tight text-[#F4F6FA] ${
+              cardSize === "large" ? "text-2xl" : "text-lg"
+            }`}
+          >
+            {post.title}
+          </h3>
+          {cardSize === "small" && (
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#9AA3B5]">
+              {post.excerpt}
+            </p>
+          )}
+        </div>
 
-      <p style={{
-        fontSize: '15px',
-        color: 'var(--text-secondary)',
-        lineHeight: '1.6',
-        marginBottom: '16px'
-      }}>
-        {post.excerpt}
-      </p>
-
-      <p style={{
-        fontSize: '12px',
-        color: 'var(--text-muted)',
-        textTransform: 'uppercase',
-        letterSpacing: '1px'
-      }}>
-        {new Date(post.date).toLocaleDateString('en-US', {
-          month: 'short', day: 'numeric'
-        })} · {post.readTime} · ADITHYA
-      </p>
-
+        <p className="mt-5 border-t border-white/[0.06] pt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#646E82] tabular-nums">
+          {new Date(post.date).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })}{" "}
+          · {post.readTime}
+        </p>
+      </div>
     </Link>
   );
+}
+
+export function FeaturedCard({ post }: { post: Post }) {
+  if (!post) return null;
+  return <BlogCard post={post} size="large" featured />;
 }

@@ -1,33 +1,25 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  Shield,
   Activity,
-  Brain,
-  FileText,
-  Terminal,
-  ArrowRight,
-  AlertTriangle,
-  User,
-  CheckCircle2,
   AlertCircle,
-  ChevronRight,
-  Code2,
-  Play,
-  Sparkles,
-  RefreshCw,
-  FileDown,
-  Dna,
+  AlertTriangle,
+  Brain,
   Check,
-  Smartphone,
-  Eye,
-  Server,
-  Layers
+  CheckCircle2,
+  Code2,
+  Dna,
+  FileDown,
+  FileText,
+  Play,
+  RefreshCw,
+  Terminal,
+  User,
 } from "lucide-react";
 
-// Types
 interface PatientCase {
   id: string;
   name: string;
+  severity: string;
   age: number;
   gender: string;
   symptoms: string;
@@ -36,7 +28,7 @@ interface PatientCase {
     hr: string;
     spo2: string;
     temp: string;
-    resp?: string; // Optional to demonstrate dynamic filtering
+    resp?: string;
   };
   medications: string[];
   allergies: string[];
@@ -46,1013 +38,677 @@ const PATIENT_CASES: PatientCase[] = [
   {
     id: "case-a",
     name: "Adithya Kuppusamy",
+    severity: "Emergency",
     age: 28,
     gender: "Male",
-    symptoms: "Acute, crushing retrosternal chest pain radiating down left arm, accompanied by sudden severe shortness of breath, heavy diaphoresis, and anxiety.",
+    symptoms:
+      "Acute, crushing retrosternal chest pain radiating down left arm, sudden shortness of breath, heavy diaphoresis, and anxiety.",
     vitals: {
       bp: "90/60 mmHg",
       hr: "120 bpm",
       spo2: "88%",
       temp: "98.6°F",
-      resp: "24 breaths/min"
+      resp: "24 breaths/min",
     },
     medications: ["None"],
-    allergies: ["None"]
+    allergies: ["None"],
   },
   {
     id: "case-b",
     name: "Chandru Subramaniam",
+    severity: "Complex",
     age: 62,
     gender: "Male",
-    symptoms: "Progressive productive cough with thick yellow sputum, persistent high fever, chest congestion, and mild fatigue for 3 days.",
+    symptoms:
+      "Progressive productive cough with thick yellow sputum, persistent high fever, chest congestion, and mild fatigue for 3 days.",
     vitals: {
       bp: "130/80 mmHg",
       hr: "74 bpm",
       spo2: "97%",
-      temp: "101.4°F" // Resp is missing to test dynamic "N/A" exclusion!
+      temp: "101.4°F",
     },
     medications: ["Warfarin 5mg daily (Active Anticoagulant)"],
-    allergies: ["Penicillin", "NSAIDs (Aspirin, Ibuprofen)"]
-  }
+    allergies: ["Penicillin", "NSAIDs (Aspirin, Ibuprofen)"],
+  },
 ];
 
 const AGENT_STEPS = [
-  { id: "intake", label: "Intake Nurse Agent", model: "Claude 3 Haiku", desc: "Parses patient EHR and text complaints" },
-  { id: "symptom", label: "Symptom Chief Agent", model: "Claude 3.5 Sonnet", desc: "Analyzes timelines and flags emergency bypasses" },
-  { id: "diagnosis", label: "Diagnosis Research Head", model: "Claude 3.5 Sonnet", desc: "Runs RAG semantic database lookup (50k+ papers)" },
-  { id: "drug", label: "Pharmacist Specialist", model: "Claude 3 Haiku", desc: "Cross-checks chemical, drug & allergy hazards" },
-  { id: "report", label: "Transcriptionist Agent", model: "Claude 3.5 Sonnet", desc: "Compiles ICD-10 codings & HL7 FHIR standards" }
+  { id: "intake", label: "Intake Nurse Agent", model: "Claude 3 Haiku", desc: "Parses patient record and structured vitals" },
+  { id: "symptom", label: "Symptom Chief Agent", model: "Claude 3.5 Sonnet", desc: "Evaluates timeline and emergency red flags" },
+  { id: "diagnosis", label: "Diagnosis Research Agent", model: "Claude 3.5 Sonnet", desc: "Runs RAG retrieval over 50k+ medical papers" },
+  { id: "drug", label: "Drug Safety Agent", model: "Claude 3 Haiku", desc: "Checks medication & allergy contraindications" },
+  { id: "report", label: "Transcription Agent", model: "Claude 3.5 Sonnet", desc: "Compiles ICD-10 summary & HL7 FHIR R4 bundle" },
 ];
 
 const BATTLES = [
   {
     id: "cors-blocking",
-    title: "1. The CORS & ISP Blocking Victory",
-    error: "FastAPI server deployed on Railway worked perfectly, but direct browser connections were frequently blackholed/blocked by ISP DNS overrides (like JioFiber DNS), showing a generic 'Site Can't Be Reached' error.",
-    strategy: "Implemented a robust Edge Rewrite Proxy in Vercel. Instead of connecting direct to Railway, the client sends requests to its own Vercel host under /api/v1/, which proxies transparently to Railway at the CDN edge.",
-    victory: "CORS and DNS overrides are completely bypassed! Secure and clean browser traffic flows smoothly.",
-    before: `// Before: Direct browser-to-backend fetch vulnerable to DNS overrides
-const API_URL = "https://mediguard-v2-production.up.railway.app";
-const response = await fetch(\`\${API_URL}/api/v1/auth/me\`, {
-  headers: { "Content-Type": "application/json" }
-});`,
-    after: `// After: Vercel Global Edge Reverse-Proxy (vercel.json)
-{
-  "rewrites": [
-    {
-      "source": "/api/v1/:path*",
-      "destination": "https://mediguard-v2-production.up.railway.app/api/v1/:path*"
-    }
-  ]
-}`
+    title: "01. Edge Proxy & DNS Bypass",
+    error:
+      "Direct browser requests to Railway were periodically blocked by ISP DNS overrides, causing intermittent unreachable errors.",
+    strategy:
+      "Routed client API calls through a Vercel edge rewrite proxy under /api/v1/ forwarding cleanly to the Railway backend.",
+    victory: "Eliminated CORS friction and ISP DNS timeouts across mobile and broadband clients.",
+    before: `const API_URL = "https://mediguard-v2-production.up.railway.app";\nawait fetch(\`\${API_URL}/api/v1/auth/me\`);`,
+    after: `{\n  "rewrites": [\n    {\n      "source": "/api/v1/:path*",\n      "destination": "https://mediguard-v2-production.up.railway.app/api/v1/:path*"\n    }\n  ]\n}`,
   },
   {
     id: "route-precedence",
-    title: "2. The Vercel Routing Conflict Bug",
-    error: "Adding Vercel rewrites to /api/:path* hijacked local Vercel API routes and internal application page assets, leading to bizarre 404 NOT_FOUND page collapses.",
-    strategy: "Tightened the edge rewrite rule to specifically match /api/v1/:path* instead of the generic wildcard /api/:path*, separating the Railway clinical engine traffic from Vercel's internal directory routes.",
-    victory: "Vercel cleanly distinguishes internal React assets from external clinical API queries, stabilizing routing.",
-    before: `// Before: Broad rewrite rule intercepts Next.js pages/endpoints
-{
-  "source": "/api/:path*",
-  "destination": "https://mediguard-v2-production.up.railway.app/api/:path*"
-}`,
-    after: `// After: Specific namespace isolating external clinical engines
-{
-  "source": "/api/v1/:path*",
-  "destination": "https://mediguard-v2-production.up.railway.app/api/v1/:path*"
-}`
+    title: "02. Route Precedence Conflict",
+    error:
+      "Broad /api/:path* rewrites hijacked local serverless endpoints and triggered 404 responses on internal routes.",
+    strategy:
+      "Scoped the rewrite matcher strictly to /api/v1/:path* so local routes and external clinical engines stay isolated.",
+    victory: "Clean separation between frontend edge routes and Python inference services.",
+    before: `{\n  "source": "/api/:path*",\n  "destination": "https://mediguard-v2-production.up.railway.app/api/:path*"\n}`,
+    after: `{\n  "source": "/api/v1/:path*",\n  "destination": "https://mediguard-v2-production.up.railway.app/api/v1/:path*"\n}`,
   },
   {
     id: "token-sync",
-    title: "3. The authStore Token Desync Lockout",
-    error: "Logging in returned a valid JWT token, but the subsequent clinician profile fetch immediately crashed with a 401 Unauthorized block because Zustand was reading stale cookies/localStorage before saving complete.",
-    strategy: "Updated Zustand async store functions to write JWT keys synchronously to localStorage FIRST, then updated client interceptors to ensure headers fetch fresh keys rather than caching stale memory references.",
-    victory: "Zero-latency dashboard logins. One click provides automated authentication synchrony.",
-    before: `// Before: Interceptor runs immediately while Zustand is asynchronously writing key
-axios.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token; // Async state lagging
-  config.headers.Authorization = \`Bearer \${token}\`;
-  return config;
-});`,
-    after: `// After: Direct synchronous LocalStorage lookup for fresh token write
-axios.interceptors.request.use((config) => {
-  const token = localStorage.getItem("mediguard_auth_token");
-  if (token) {
-    config.headers.Authorization = \`Bearer \${token}\`;
-  }
-  return config;
-});`
+    title: "03. Auth Token Sync Lockout",
+    error:
+      "Immediate profile fetches after login threw 401 because async state persistence lagged behind the Axios interceptor read.",
+    strategy:
+      "Persisted JWT synchronously to localStorage before resolving login and read the fresh token directly inside the interceptor.",
+    victory: "Zero race-condition lockouts on immediate post-login navigation.",
+    before: `const token = useAuthStore.getState().token; // async lag\nconfig.headers.Authorization = \`Bearer \${token}\`;`,
+    after: `const token = localStorage.getItem("mediguard_auth_token");\nif (token) config.headers.Authorization = \`Bearer \${token}\`;`,
   },
   {
     id: "pdf-auth",
-    title: "4. The window.open PDF Tab Auth Barrier",
-    error: "Clicking 'Download Report' opened a new browser tab via window.open, but threw a 401 Unauthorized error since new browser tabs do not carry standard custom axios authorization headers.",
-    strategy: "Appended JWT authorization securely as a transient query string token parameter (?token=...) to the PDF window endpoint, and modified the FastAPI dependencies.py to validate tokens from query params when Authorization headers are missing.",
-    victory: "Physicians download visual PDF logs instantly with one secure click across tabs.",
-    before: `// Before: FastAPI strictly required a Bearer header (fails in new tab)
-def verify_clinical_auth(authorization: str = Header(None)):
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Unauthorized")
-    return parse_jwt(authorization.split(" ")[1])`,
-    after: `// After: Dual-Authorization validator supporting both Header & Query params
-def verify_clinical_auth(
-    authorization: Optional[str] = Header(None),
-    token: Optional[str] = Query(None)
-):
-    jwt_token = None
-    if authorization and authorization.startswith("Bearer "):
-        jwt_token = authorization.split(" ")[1]
-    elif token:
-        jwt_token = token
-        
-    if not jwt_token:
-        raise HTTPException(status_code=401, detail="Missing auth token")
-    return parse_jwt(jwt_token)`
+    title: "04. PDF Tab Auth Validation",
+    error:
+      "Opening PDF exports in a new browser tab dropped custom Authorization headers and failed with 401.",
+    strategy:
+      "Updated FastAPI auth dependency to accept a transient query token when the Bearer header is absent.",
+    victory: "Instant one-click clinical PDF generation inside a secure new tab.",
+    before: `def verify_auth(authorization: str = Header(None)):\n  if not authorization: raise HTTPException(401)`,
+    after: `def verify_auth(\n  authorization: Optional[str] = Header(None),\n  token: Optional[str] = Query(None)\n):\n  jwt_token = extract(authorization) or token`,
   },
   {
     id: "vitals-clutter",
-    title: "5. The Hardcoded 'N/A' PDF Layout Clutter",
-    error: "Optional clinical measurements (like Respiration or Temp) rendered ugly 'N/A bpm', 'N/A mmHg' labels, cluttering critical medical forms and creating a messy layout in generated PDFs.",
-    strategy: "Implemented a dynamic schema parser in both the React UI and ReportLab PDF compilers on the backend. It evaluates the key values, dynamically excluding missing items while rendering fluid layouts without empty rows.",
-    victory: "Beautiful, dynamic, patient-specific visual reports tailored only to clinical records captured.",
-    before: `// Before: Hardcoded report structure printing placeholder rows
-const vitalsRows = [
-  \`Blood Pressure: \${vitals.bp || 'N/A'}\`,
-  \`Respiration: \${vitals.resp || 'N/A'}\`,
-  \`Temperature: \${vitals.temp || 'N/A'}\`
-];`,
-    after: `// After: Filtered parameters ensuring dynamic rendering
-const activeVitals = Object.entries(vitals)
-  .filter(([_, val]) => val && val.trim() !== "" && val !== "N/A")
-  .map(([key, val]) => ({
-    label: key.toUpperCase(),
-    value: val
-  }));
-// Renders only active vitals; displays clean fallback if empty.`
+    title: "05. Dynamic Vitals Filtering",
+    error:
+      "Missing optional vitals rendered repetitive 'N/A' placeholder rows across clinical PDF summaries.",
+    strategy:
+      "Filtered empty values dynamically inside both the React preview schema and ReportLab PDF builder.",
+    victory: "Clean, patient-specific reports showing only captured clinical telemetry.",
+    before: `[\`BP: \${v.bp || 'N/A'}\`, \`Resp: \${v.resp || 'N/A'}\`]`,
+    after: `Object.entries(vitals)\n  .filter(([_, val]) => val && val !== "N/A")`,
   },
   {
     id: "race-condition",
-    title: "6. The Aborted Intake Request Race Condition",
-    error: "Hitting 'Initiate Analysis' registered the patient session but sometimes failed to trigger the pipeline (leaving it stuck in 'Pending') because client-side SPA routing unmounted the form and aborted the fetch call midway.",
-    strategy: "Optimized the backend to return an instantaneous 202 Accepted triage handshake response in <50ms. The frontend awaits this handshake before navigating, then runs a background fetch state hook on mount in the tracker dashboard.",
-    victory: "100% reliable multi-agent execution pipeline triggers without client interruption.",
-    before: `// Before: Trigger and navigate instantly (SPA unmounts active request)
-const handleSubmit = () => {
-  api.post("/analyze", formData); // request aborted on unmount
-  router.push("/cases");
-};`,
-    after: `// After: Handshake check before navigation + background fetch synchronization
-const handleSubmit = async () => {
-  setLoading(true);
-  const res = await api.post("/initiate-triage", patientData); // Fast 202 Handshake
-  if (res.status === 202) {
-    router.push(\`/cases/\${res.data.caseId}?autoTrigger=true\`);
-  }
-};`
-  }
+    title: "06. Aborted Intake Handshake",
+    error:
+      "Navigating immediately on submit unmounted the form and aborted long-running pipeline trigger calls.",
+    strategy:
+      "Returned a fast 202 Accepted handshake in under 50ms before routing, then kicked off execution on destination mount.",
+    victory: "Reliable pipeline initiation without dropped background jobs.",
+    before: `api.post("/analyze", formData); // aborted\nrouter.push("/cases");`,
+    after: `const res = await api.post("/initiate-triage", data);\nif (res.status === 202) router.push(\`/cases/\${res.data.caseId}\`);`,
+  },
 ];
 
 export function MediGuardSandbox() {
   const [activeTab, setActiveTab] = useState<"simulator" | "battles">("simulator");
-  
-  // Simulator states
   const [selectedCaseId, setSelectedCaseId] = useState<string>("case-a");
   const [simulationState, setSimulationState] = useState<"idle" | "running" | "completed">("idle");
   const [activeStepIndex, setActiveStepIndex] = useState<number>(-1);
   const [logs, setLogs] = useState<string[]>([]);
   const [activeResultTab, setActiveResultTab] = useState<"ddx" | "pdf" | "fhir">("ddx");
-  
-  // Battle states
   const [selectedBattleId, setSelectedBattleId] = useState<string>("cors-blocking");
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
 
+  const runTokenRef = useRef(0);
   const consoleEndRef = useRef<HTMLDivElement | null>(null);
 
-  // Selected case helper
   const patient = PATIENT_CASES.find((c) => c.id === selectedCaseId) || PATIENT_CASES[0];
+  const activeBattle = BATTLES.find((b) => b.id === selectedBattleId) || BATTLES[0];
 
-  // Auto scroll console logs
   useEffect(() => {
-    if (consoleEndRef.current) {
-      consoleEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    consoleEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [logs]);
 
-  // Run the multi-agent clinical simulation
   const runSimulation = () => {
+    const token = ++runTokenRef.current;
+    const isStale = () => runTokenRef.current !== token;
+    const delay = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
     setSimulationState("running");
     setActiveStepIndex(0);
     setLogs([]);
-    
-    const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const execute = async () => {
-      // Step 1: Intake
-      setLogs((l) => [...l, `[SYSTEM] 0.00s — Connection secured via Vercel Edge CDN proxy.`]);
-      await delay(400);
-      setLogs((l) => [...l, `[SYSTEM] 0.05s — Route verified: /api/v1/sessions/initiate`]);
-      await delay(400);
-      setLogs((l) => [...l, `[SUPERVISOR] 0.12s — Received triage record. Parsing demographics...`]);
-      await delay(500);
-      setLogs((l) => [
-        ...l,
-        `[INTAKE AGENT] 0.85s — DEMOGRAPHICS: Name: ${patient.name}, Age: ${patient.age}, Gender: ${patient.gender}.`
-      ]);
-      await delay(500);
-      setLogs((l) => [
-        ...l,
-        `[INTAKE AGENT] 1.30s — VITALS CAPTURED: ${Object.entries(patient.vitals)
-          .map(([k, v]) => `${k.toUpperCase()}: ${v}`)
-          .join(" | ")}.`
-      ]);
-      
-      // Highlight Dynamic Vitals exclusion
-      if (selectedCaseId === "case-b") {
-        await delay(550);
-        setLogs((l) => [
-          ...l,
-          `ℹ️ [INTAKE AGENT] 1.60s — NOTE: RESPIRATORY measurement not entered. Dynamically excluded from PDF schemas (exhibiting Victory #5).`
-        ]);
-      }
-      
-      // Step 2: Symptom Assessment
-      await delay(600);
-      setActiveStepIndex(1);
-      setLogs((l) => [...l, `[SUPERVISOR] 2.10s — Intake complete. Passing context to Symptom Chief Agent.`]);
-      await delay(600);
-      setLogs((l) => [
-        ...l,
-        `[SYMPTOM AGENT] 2.70s — Analyzing complaint details: "${patient.symptoms.substring(0, 50)}..."`
-      ]);
-      
-      if (selectedCaseId === "case-a") {
-        await delay(700);
-        setLogs((l) => [
-          ...l,
-          `🚨 [SYMPTOM AGENT] 3.20s — CRITICAL ALERT! Crushing chest pain combined with hypoxia (SpO2 ${patient.vitals.spo2}) detected.`
-        ]);
-        await delay(500);
-        setLogs((l) => [
-          ...l,
-          `⚡ [SYMPTOM AGENT] 3.50s — EMERGENCY BYPASS PROTOCOL TRIGGERED. Fast-tracking diagnostic vectors bypassing standard queues.`
-        ]);
-      } else {
-        await delay(700);
-        setLogs((l) => [
-          ...l,
-          `[SYMPTOM AGENT] 3.20s — Case classified: Stable respiratory disorder. Sub-acute timeline (3 days). Continuing default supervisor loop.`
-        ]);
+      const steps: { delayMs: number; step?: number; line: string }[] = [
+        { delayMs: 0, line: "[SYSTEM] 0.00s — Connected via edge rewrite proxy /api/v1/sessions/initiate" },
+        { delayMs: 260, line: `[INTAKE] 0.85s — Parsed record: ${patient.name}, ${patient.age}y ${patient.gender}` },
+        {
+          delayMs: 260,
+          line: `[INTAKE] 1.30s — Vitals: ${Object.entries(patient.vitals)
+            .map(([k, v]) => `${k.toUpperCase()} ${v}`)
+            .join(" · ")}`,
+        },
+        ...(selectedCaseId === "case-b"
+          ? [
+              {
+                delayMs: 240,
+                line: "[SCHEMA] 1.60s — Respiratory rate omitted; dynamically excluded from PDF output.",
+              },
+            ]
+          : []),
+        { delayMs: 320, step: 1, line: "[SUPERVISOR] 2.10s — Routed to Symptom Chief Agent." },
+        {
+          delayMs: 300,
+          line:
+            selectedCaseId === "case-a"
+              ? `[SYMPTOM] 3.20s — RED FLAG: Chest pain + SpO2 ${patient.vitals.spo2}. Emergency bypass triggered.`
+              : "[SYMPTOM] 3.20s — Classified sub-acute respiratory presentation (3-day timeline).",
+        },
+        { delayMs: 320, step: 2, line: "[DIAGNOSIS] 4.70s — Pinecone RAG lookup across 50,000+ indexed guidelines." },
+        { delayMs: 300, line: "[DIAGNOSIS] 5.50s — Retrieved 3 clinical matches above 0.92 cosine threshold." },
+        { delayMs: 300, step: 3, line: `[DRUG SAFETY] 6.60s — Checking allergies: ${patient.allergies.join(", ")}` },
+        {
+          delayMs: 320,
+          line:
+            selectedCaseId === "case-b"
+              ? "[DRUG SAFETY] 7.20s — CONTRAINDICATION: Warfarin + NSAID bleeding hazard; Penicillin blocked. Suggesting Azithromycin + Acetaminophen."
+              : "[DRUG SAFETY] 7.20s — No conflicting medications or documented allergies detected.",
+        },
+        { delayMs: 320, step: 4, line: "[REPORT] 9.10s — Compiled ICD-10 summary and HL7 FHIR R4 Composition bundle." },
+        { delayMs: 240, step: 5, line: "[SYSTEM] Complete — Trace persisted and ready for review." },
+      ];
+
+      for (const entry of steps) {
+        if (entry.delayMs > 0) await delay(entry.delayMs);
+        if (isStale()) return;
+        if (typeof entry.step === "number") setActiveStepIndex(entry.step);
+        setLogs((prev) => [...prev, entry.line]);
       }
 
-      // Step 3: Diagnosis RAG
-      await delay(700);
-      setActiveStepIndex(2);
-      setLogs((l) => [...l, `[SUPERVISOR] 4.10s — Routing to Diagnosis Research Head for literature checks.`]);
-      await delay(600);
-      setLogs((l) => [
-        ...l,
-        `[DIAGNOSIS AGENT] 4.70s — Constructing dense queries. Querying Pinecone Vector Index (50,000+ medical journals and guidelines)...`
-      ]);
-      await delay(800);
-      setLogs((l) => [
-        ...l,
-        `[DIAGNOSIS AGENT] 5.50s — RAG RESULTS: Found 3 relevant clinical matching guidelines with relevance score > 92%. prioritizing differential diagnoses.`
-      ]);
-
-      // Step 4: Drug Specialist
-      await delay(700);
-      setActiveStepIndex(3);
-      setLogs((l) => [...l, `[SUPERVISOR] 6.10s — Querying Drug Specialist Agent with active statements & allergies.`]);
-      await delay(600);
-      setLogs((l) => [
-        ...l,
-        `[DRUG SPECIALIST] 6.60s — Checking allergy profile [${patient.allergies.join(", ")}] against proposed therapies.`
-      ]);
-      
-      if (selectedCaseId === "case-b") {
-        await delay(800);
-        setLogs((l) => [
-          ...l,
-          `⚠️ [DRUG SPECIALIST] 7.20s — CONTRAINDICATION ALERT! Active medication Warfarin has high bleeding hazards with common NSAIDs (Aspirin, Ibuprofen). Penicillin allergy blocks default antibiotic therapy.`
-        ]);
-        await delay(700);
-        setLogs((l) => [
-          ...l,
-          `💡 [DRUG SPECIALIST] 7.80s — PHARMACOLOGICAL RECOMMENDATION: Override default treatment. Suggest alternative Macrolide (Azithromycin 500mg) and non-NSAID antipyretics (Acetaminophen 650mg).`
-        ]);
-      } else {
-        await delay(800);
-        setLogs((l) => [
-          ...l,
-          `[DRUG SPECIALIST] 7.20s — No active medications or allergies reported. Proposed clinical drugs cleared for administration.`
-        ]);
+      if (!isStale()) {
+        setSimulationState("completed");
       }
-
-      // Step 5: Report Agent
-      await delay(800);
-      setActiveStepIndex(4);
-      setLogs((l) => [...l, `[SUPERVISOR] 8.50s — Pipeline routing to final Transcriptionist Agent.`]);
-      await delay(700);
-      setLogs((l) => [
-        ...l,
-        `[REPORT AGENT] 9.10s — Compiling ICD-10 medical codings. Generating visual PDF formatting.`
-      ]);
-      await delay(500);
-      setLogs((l) => [
-        ...l,
-        `[REPORT AGENT] 9.40s — Constructing HL7 FHIR R4 standard JSON composition bundle.`
-      ]);
-      await delay(500);
-      setLogs((l) => [...l, `[SYSTEM] 9.80s — Session state pushed to Supabase audit log. File generated.`]);
-      await delay(300);
-      setLogs((l) => [...l, `✨ [SYSTEM] 10.00s — MULTI-AGENT STATE GRAPH PIPELINE COMPLETE (Processed in 10s).`]);
-      
-      setActiveStepIndex(5);
-      setSimulationState("completed");
     };
 
-    execute();
+    void execute();
   };
 
   const resetSimulation = () => {
+    runTokenRef.current += 1;
     setSimulationState("idle");
     setActiveStepIndex(-1);
     setLogs([]);
   };
 
-  const activeBattle = BATTLES.find((b) => b.id === selectedBattleId) || BATTLES[0];
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(activeBattle.after);
+      setCopiedCode(true);
+      window.setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      setCopiedCode(false);
+    }
+  };
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(activeBattle.after);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
+  const activeVitals = Object.entries(patient.vitals).filter(
+    ([, value]) => value && value.trim() !== ""
+  );
+
+  const ddxRows =
+    selectedCaseId === "case-a"
+      ? [
+          {
+            rank: "01",
+            dx: "Acute ST-Elevation Myocardial Infarction (STEMI)",
+            confidence: "94%",
+            support: "Crushing retrosternal chest pain radiating left, diaphoresis, hypoxia, hypotension",
+            action: "Immediate 12-lead ECG, high-sensitivity troponin, emergent cath lab consult",
+          },
+          {
+            rank: "02",
+            dx: "Pulmonary Embolism (Massive / High-Risk)",
+            confidence: "62%",
+            support: "Acute dyspnea, SpO2 88%, tachycardia (120 bpm), hypotension (90/60)",
+            action: "STAT D-dimer & CT pulmonary angiography once hemodynamically stabilized",
+          },
+        ]
+      : [
+          {
+            rank: "01",
+            dx: "Community-Acquired Pneumonia (CAP)",
+            confidence: "89%",
+            support: "Productive yellow sputum, fever 101.4°F, chest congestion over 72h",
+            action: "Chest radiograph, CBC, sputum culture; non-penicillin macrolide therapy",
+          },
+          {
+            rank: "02",
+            dx: "Acute Bacterial Bronchitis",
+            confidence: "54%",
+            support: "Productive cough without severe hypoxia (SpO2 97%)",
+            action: "Monitor fever curve, INR safety review with active Warfarin",
+          },
+        ];
+
+  const fhirPayload = {
+    resourceType: "Bundle",
+    id: "mediguard-composition-fhir-r4",
+    type: "document",
+    entry: [
+      {
+        resource: {
+          resourceType: "Composition",
+          status: "final",
+          subject: {
+            reference: `Patient/${patient.id}`,
+            display: patient.name,
+          },
+          date: "2026-06-01T11:58:00+05:30",
+          title: "Clinical Triage Composition",
+          section: [
+            {
+              title: "Chief Complaints",
+              text: {
+                status: "generated",
+                div: `<div>${patient.symptoms}</div>`,
+              },
+            },
+          ],
+        },
+      },
+    ],
   };
 
   return (
-    <div className="mt-8 border-t border-border/80 pt-8 select-none font-sans max-w-full overflow-hidden">
-      {/* Tab Selectors */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
         <div>
-          <h4 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Shield className="w-5 h-5 text-primary animate-pulse" />
-            MediGuard V2 Workspace Console
-          </h4>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Test the live multi-agent simulation or explore the engineering chronicle.
+          <h3 className="font-display text-xl font-semibold text-[#F4F6FA]">
+            MediGuard V2 Multi-Agent Sandbox
+          </h3>
+          <p className="mt-1 text-sm text-[#9AA3B5]">
+            Simulate the 5-agent clinical pipeline or inspect six real production bugs solved while
+            shipping MediGuard V2.
           </p>
         </div>
 
-        {/* Tab switchers */}
-        <div className="flex rounded-xl bg-secondary/80 p-0.5 border border-border">
+        <div
+          role="tablist"
+          aria-label="MediGuard sandbox mode"
+          className="inline-flex rounded-lg border border-white/[0.08] bg-[#050608] p-1"
+        >
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "simulator"}
             onClick={() => setActiveTab("simulator")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+            className={`min-h-[38px] whitespace-nowrap rounded-md px-3.5 text-xs font-medium transition-colors ${
               activeTab === "simulator"
-                ? "bg-primary text-primary-foreground shadow-[0_0_10px_rgba(6,182,212,0.25)]"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-[#2563EB] text-[#F4F6FA]"
+                : "text-[#9AA3B5] hover:text-[#F4F6FA]"
             }`}
           >
-            <Activity className="w-3.5 h-3.5" />
-            Multi-Agent Triage Simulator
+            Triage Simulator
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "battles"}
             onClick={() => setActiveTab("battles")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+            className={`min-h-[38px] whitespace-nowrap rounded-md px-3.5 text-xs font-medium transition-colors ${
               activeTab === "battles"
-                ? "bg-primary text-primary-foreground shadow-[0_0_10px_rgba(6,182,212,0.25)]"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-[#2563EB] text-[#F4F6FA]"
+                : "text-[#9AA3B5] hover:text-[#F4F6FA]"
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
-            Chronicle of Debugging Battles
+            Debugging Chronicle
           </button>
         </div>
       </div>
 
-      {/* ────────────────────────────────────────────────────────── */}
-      {/* ── TAB 1: MULTI-AGENT TRIAGE SIMULATOR ────────────────── */}
-      {/* ────────────────────────────────────────────────────────── */}
-      {activeTab === "simulator" && (
-        <div className="space-y-6 animate-fade-up animate-duration-300">
-          
-          {/* Top Panel: Patient profiles selection */}
-          <div className="grid md:grid-cols-3 gap-4">
-            
-            {/* Left Column: Selector */}
-            <div className="md:col-span-1 space-y-3">
-              <label className="block text-xs font-bold font-mono text-muted-foreground uppercase tracking-widest">
-                Select Patient Triage Record
-              </label>
-              
-              <div className="space-y-2">
-                {PATIENT_CASES.map((pc) => (
+      {activeTab === "simulator" ? (
+        <div className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Case Selector */}
+            <div className="space-y-3 lg:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#646E82]">
+                Select Sample Case
+              </p>
+
+              {PATIENT_CASES.map((pc) => {
+                const selected = selectedCaseId === pc.id;
+                return (
                   <button
                     key={pc.id}
-                    onClick={() => {
-                      if (simulationState !== "running") {
-                        setSelectedCaseId(pc.id);
-                        resetSimulation();
-                      }
-                    }}
+                    type="button"
                     disabled={simulationState === "running"}
-                    className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex flex-col justify-between min-h-[100px] ${
-                      selectedCaseId === pc.id
-                        ? "bg-primary/5 border-primary text-foreground shadow-[0_0_15px_rgba(6,182,212,0.12)]"
-                        : "bg-card hover:bg-secondary/40 border-border hover:border-muted-foreground/30 text-muted-foreground disabled:opacity-50"
+                    onClick={() => {
+                      setSelectedCaseId(pc.id);
+                      resetSimulation();
+                    }}
+                    className={`w-full rounded-xl border p-4 text-left transition-colors disabled:opacity-60 ${
+                      selected
+                        ? "border-[#3B82F6] bg-[#2563EB]/10"
+                        : "border-white/[0.08] bg-[#050608] hover:border-white/20"
                     }`}
                   >
-                    <div className="flex items-center justify-between w-full">
-                      <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-primary" />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#F4F6FA]">
+                        <User className="h-4 w-4 text-[#60A5FA]" />
                         {pc.name}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary text-secondary-foreground border border-border">
-                        {pc.id === "case-a" ? "🚨 Emergency" : "⚠️ Complex"}
+                      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#60A5FA]">
+                        {pc.severity}
                       </span>
                     </div>
-                    
-                    <p className="text-[11px] text-muted-foreground line-clamp-2 mt-2 leading-relaxed">
-                      "{pc.symptoms}"
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#9AA3B5]">
+                      {pc.symptoms}
                     </p>
-
-                    <div className="flex items-center gap-3 mt-2 pt-2 border-t border-border/50 text-[10px] font-mono text-muted-foreground">
-                      <span>Age: {pc.age}</span>
-                      <span>•</span>
-                      <span>Gender: {pc.gender}</span>
-                    </div>
+                    <p className="mt-3 border-t border-white/[0.06] pt-2 font-mono text-[11px] text-[#646E82] tabular-nums">
+                      {pc.age}y · {pc.gender} · SpO2 {pc.vitals.spo2}
+                    </p>
                   </button>
-                ))}
-              </div>
+                );
+              })}
 
-              {/* Actions */}
-              <div className="pt-2">
-                {simulationState === "idle" && (
-                  <button
-                    onClick={runSimulation}
-                    className="w-full py-3 rounded-xl bg-gradient-primary hover:opacity-95 text-primary-foreground text-xs font-bold hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-200 flex items-center justify-center gap-2"
-                  >
-                    <Play className="w-4 h-4 fill-current" />
-                    Initiate AI Clinical Analysis
-                  </button>
-                )}
-
-                {simulationState === "running" && (
-                  <div className="w-full py-3 rounded-xl bg-secondary/50 border border-border text-xs font-semibold text-muted-foreground flex items-center justify-center gap-2">
-                    <RefreshCw className="w-4 h-4 animate-spin text-primary" />
-                    Pipeline Running (10s)...
-                  </div>
-                )}
-
-                {simulationState === "completed" && (
-                  <button
-                    onClick={resetSimulation}
-                    className="w-full py-3 rounded-xl border border-primary/40 hover:border-primary text-primary bg-primary/5 hover:bg-primary/10 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2"
-                  >
-                    <RefreshCw className="w-4 h-4" />
-                    Reset Simulation Workspace
-                  </button>
-                )}
-              </div>
+              {simulationState === "idle" && (
+                <button type="button" onClick={runSimulation} className="btn-primary w-full">
+                  <Play className="h-4 w-4" />
+                  Initiate Analysis
+                </button>
+              )}
+              {simulationState === "running" && (
+                <button
+                  type="button"
+                  disabled
+                  className="btn-secondary w-full cursor-wait opacity-80"
+                >
+                  <RefreshCw className="h-4 w-4 animate-spin text-[#60A5FA]" />
+                  Running pipeline...
+                </button>
+              )}
+              {simulationState === "completed" && (
+                <button type="button" onClick={resetSimulation} className="btn-secondary w-full">
+                  <RefreshCw className="h-4 w-4" />
+                  Reset Sandbox
+                </button>
+              )}
             </div>
 
-            {/* Right Column: Dynamic Agent Stepper Workflow */}
-            <div className="md:col-span-2 glass border border-border/80 bg-secondary/10 rounded-2xl p-5 flex flex-col justify-between">
+            {/* Agent Graph & Console */}
+            <div className="flex flex-col justify-between gap-5 rounded-xl border border-white/[0.08] bg-[#050608] p-5 lg:col-span-8">
               <div>
-                <span className="text-[10px] font-mono text-primary font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3.5">
-                  <Brain className="w-4 h-4 text-accent animate-pulse" />
-                  LangGraph Active State Topology
-                </span>
+                <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#60A5FA]">
+                  <Brain className="h-4 w-4" />
+                  Supervisor State Graph
+                </p>
 
-                {/* 5 Nodes Stepper */}
-                <div className="grid grid-cols-5 gap-2 relative mt-4">
-                  {/* Background connecting bar */}
-                  <div className="absolute top-5 left-[10%] right-[10%] h-0.5 bg-border/60 z-0" />
-                  
+                <div className="mt-5 grid grid-cols-5 gap-2">
                   {AGENT_STEPS.map((step, idx) => {
                     const isActive = activeStepIndex === idx;
-                    const isCompleted = activeStepIndex > idx || activeStepIndex === 5;
+                    const isDone = activeStepIndex > idx || activeStepIndex === 5;
                     return (
-                      <div key={step.id} className="flex flex-col items-center text-center z-10">
+                      <div key={step.id} className="flex flex-col items-center text-center">
                         <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs border transition-all duration-500 relative ${
+                          className={`flex h-10 w-10 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-colors ${
                             isActive
-                              ? "bg-primary text-primary-foreground border-primary shadow-[0_0_20px_rgba(6,182,212,0.65)] scale-110"
-                              : isCompleted
-                              ? "bg-green-500/20 border-green-500 text-green-400"
-                              : "bg-card border-border text-muted-foreground"
+                              ? "border-[#3B82F6] bg-[#2563EB] text-[#F4F6FA]"
+                              : isDone
+                              ? "border-[#3B82F6]/60 bg-[#2563EB]/20 text-[#93C5FD]"
+                              : "border-white/10 bg-[#0B0D12] text-[#646E82]"
                           }`}
                         >
-                          {isActive && (
-                            <span className="absolute inset-0 rounded-full border-2 border-primary animate-ping opacity-60" />
-                          )}
-                          {isCompleted ? <Check className="w-4 h-4" /> : idx + 1}
+                          {isDone ? <Check className="h-4 w-4" /> : idx + 1}
                         </div>
-                        <span className="text-[10px] font-bold text-foreground mt-2 block truncate w-full px-1">
-                          {step.id.toUpperCase()}
-                        </span>
-                        <span className="text-[8px] text-muted-foreground block truncate w-full font-mono">
-                          {step.model.split(" ")[1] || step.model}
+                        <span className="mt-2 truncate w-full font-mono text-[10px] uppercase tracking-[0.06em] text-[#D0D7E3]">
+                          {step.id}
                         </span>
                       </div>
                     );
                   })}
                 </div>
 
-                {/* Step Detailed Card */}
-                <div className="mt-5 p-3 rounded-xl border border-border bg-card/60">
+                <div className="mt-5 rounded-lg border border-white/[0.08] bg-[#0B0D12] p-4">
                   {activeStepIndex >= 0 && activeStepIndex < 5 ? (
-                    <div className="flex items-start gap-3 animate-fade-up animate-duration-200">
-                      <span className="p-2 rounded-lg bg-primary/10 border border-primary/20 text-primary mt-0.5">
-                        {activeStepIndex === 0 && <User className="w-4 h-4" />}
-                        {activeStepIndex === 1 && <Activity className="w-4 h-4" />}
-                        {activeStepIndex === 2 && <Dna className="w-4 h-4" />}
-                        {activeStepIndex === 3 && <AlertTriangle className="w-4 h-4" />}
-                        {activeStepIndex === 4 && <FileText className="w-4 h-4" />}
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 text-[#60A5FA]">
+                        {activeStepIndex === 0 && <User className="h-4 w-4" />}
+                        {activeStepIndex === 1 && <Activity className="h-4 w-4" />}
+                        {activeStepIndex === 2 && <Dna className="h-4 w-4" />}
+                        {activeStepIndex === 3 && <AlertTriangle className="h-4 w-4" />}
+                        {activeStepIndex === 4 && <FileText className="h-4 w-4" />}
                       </span>
                       <div>
-                        <h5 className="text-xs font-bold text-foreground">
-                          Active Agent: {AGENT_STEPS[activeStepIndex].label}
-                        </h5>
-                        <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
-                          {AGENT_STEPS[activeStepIndex].desc}
+                        <p className="text-sm font-medium text-[#F4F6FA]">
+                          {AGENT_STEPS[activeStepIndex].label}
                         </p>
-                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-secondary text-primary border border-border mt-2 inline-block">
-                          Model Core: {AGENT_STEPS[activeStepIndex].model}
-                        </span>
+                        <p className="mt-0.5 text-xs text-[#9AA3B5]">
+                          {AGENT_STEPS[activeStepIndex].desc} · {AGENT_STEPS[activeStepIndex].model}
+                        </p>
                       </div>
                     </div>
                   ) : activeStepIndex === 5 ? (
-                    <div className="flex items-start gap-3 animate-fade-up">
-                      <span className="p-2 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400">
-                        <CheckCircle2 className="w-4 h-4" />
-                      </span>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#60A5FA]" />
                       <div>
-                        <h5 className="text-xs font-bold text-green-400">LangGraph Pipeline Completed!</h5>
-                        <p className="text-[11px] text-muted-foreground mt-0.5 leading-normal">
-                          Relational variables saved and structured PDF & HL7 FHIR formats compiled with 100% telemetry traces in LangSmith.
+                        <p className="text-sm font-medium text-[#F4F6FA]">Pipeline Complete</p>
+                        <p className="mt-0.5 text-xs text-[#9AA3B5]">
+                          Review differential diagnoses, dynamic vitals report, and HL7 FHIR R4 JSON
+                          output below.
                         </p>
                       </div>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-center py-4 text-muted-foreground/60 text-xs">
-                      Select a patient record and click "Initiate AI Clinical Analysis" to activate the agent state loop.
-                    </div>
+                    <p className="text-xs text-[#9AA3B5]">
+                      Select a sample case and run the pipeline to watch each agent execute in order.
+                    </p>
                   )}
                 </div>
               </div>
 
-              {/* Console log outputs */}
-              <div className="mt-4 border border-border/80 bg-[#0c1015] rounded-xl p-3.5 h-[140px] flex flex-col justify-between">
-                <div className="flex items-center justify-between border-b border-border/40 pb-1.5 mb-2 shrink-0">
-                  <span className="text-[9px] font-mono text-cyan-400 flex items-center gap-1">
-                    <Terminal className="w-3 h-3 animate-pulse" />
-                    LIVE PIPELINE CONSOLE LOGS
+              <div className="rounded-lg border border-white/[0.08] bg-[#0B0D12] p-4">
+                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2 font-mono text-[11px] text-[#9AA3B5]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Terminal className="h-3.5 w-3.5 text-[#3B82F6]" />
+                    Execution Trace
                   </span>
-                  <span className="text-[8px] font-mono text-muted-foreground">SUPABASE_STREAM // ACTIVE</span>
+                  <span className="text-[#646E82] tabular-nums">{logs.length} events</span>
                 </div>
-                
-                <div className="flex-1 overflow-y-auto font-mono text-[10px] space-y-1 pr-1 custom-scrollbar">
-                  {logs.length > 0 ? (
-                    logs.map((log, i) => {
-                      let color = "text-muted-foreground";
-                      if (log.startsWith("🚨") || log.includes("CRITICAL")) color = "text-red-400 font-bold";
-                      else if (log.startsWith("⚠️") || log.includes("CONTRAINDICATION")) color = "text-amber-400 font-bold";
-                      else if (log.startsWith("✨") || log.includes("COMPLETE")) color = "text-green-400 font-bold";
-                      else if (log.startsWith("💡") || log.includes("RECOMMENDATION")) color = "text-cyan-400";
-                      else if (log.startsWith("ℹ️")) color = "text-blue-400";
-                      else if (log.includes("[SUPERVISOR]")) color = "text-purple-400";
-                      else if (log.includes("[SYSTEM]")) color = "text-neutral-500";
-                      
-                      return (
-                        <div key={i} className={`leading-normal ${color}`}>
-                          {log}
-                        </div>
-                      );
-                    })
+                <div className="mt-2 h-[140px] space-y-1.5 overflow-y-auto pr-1 font-mono text-[11px] leading-relaxed">
+                  {logs.length === 0 ? (
+                    <p className="py-8 text-center text-[#646E82]">
+                      Waiting for pipeline start...
+                    </p>
                   ) : (
-                    <div className="text-neutral-600 italic py-6 text-center">
-                      Waiting for telemetry initialization stream...
-                    </div>
+                    logs.map((line, idx) => (
+                      <p
+                        key={`${idx}-${line.slice(0, 12)}`}
+                        className={
+                          line.includes("RED FLAG") || line.includes("CONTRAINDICATION")
+                            ? "text-[#93C5FD]"
+                            : line.includes("Complete")
+                            ? "text-[#F4F6FA]"
+                            : "text-[#9AA3B5]"
+                        }
+                      >
+                        {line}
+                      </p>
+                    ))
                   )}
                   <div ref={consoleEndRef} />
                 </div>
               </div>
-
             </div>
-
           </div>
 
-          {/* Bottom Panel: Tabbed Outputs (PDF / FHIR / Differential Diagnoses) */}
           {simulationState === "completed" && (
-            <div className="border border-border/80 bg-secondary/5 rounded-2xl p-5 animate-fade-up animate-duration-500">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-3 mb-4">
-                <div>
-                  <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
-                    <FileText className="w-4 h-4 text-primary" />
-                    Generated Clinical Compositions
-                  </h4>
-                  <p className="text-[10px] text-muted-foreground">Review the differential diagnosis outputs and export structures.</p>
-                </div>
-                
-                {/* Result selector */}
-                <div className="flex rounded-lg bg-secondary p-0.5 border border-border">
-                  <button
-                    onClick={() => setActiveResultTab("ddx")}
-                    className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all ${
-                      activeResultTab === "ddx" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
-                    }`}
-                  >
-                    Differential Diagnoses (DDx)
-                  </button>
-                  <button
-                    onClick={() => setActiveResultTab("pdf")}
-                    className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all ${
-                      activeResultTab === "pdf" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
-                    }`}
-                  >
-                    Visual PDF Form Preview
-                  </button>
-                  <button
-                    onClick={() => setActiveResultTab("fhir")}
-                    className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all ${
-                      activeResultTab === "fhir" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
-                    }`}
-                  >
-                    HL7 FHIR R4 JSON
-                  </button>
+            <div className="rounded-xl border border-white/[0.08] bg-[#050608] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+                <h4 className="font-display text-lg font-semibold text-[#F4F6FA]">
+                  Generated Clinical Outputs
+                </h4>
+                <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#0B0D12] p-0.5">
+                  {[
+                    { id: "ddx" as const, label: "DDx Table" },
+                    { id: "pdf" as const, label: "Vitals Preview" },
+                    { id: "fhir" as const, label: "FHIR R4 JSON" },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveResultTab(tab.id)}
+                      className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                        activeResultTab === tab.id
+                          ? "bg-[#2563EB] text-[#F4F6FA]"
+                          : "text-[#9AA3B5] hover:text-[#F4F6FA]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Dynamic Content */}
               {activeResultTab === "ddx" && (
-                <div className="space-y-4 animate-fade-up">
-                  <div className="overflow-x-auto rounded-xl border border-border">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="bg-secondary/40 border-b border-border font-bold">
-                          <th className="p-3">Rank</th>
-                          <th className="p-3">Differential Diagnosis</th>
-                          <th className="p-3">Confidence</th>
-                          <th className="p-3">Supporting Arguments</th>
-                          <th className="p-3">Recommended Diagnostics</th>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-[0.08em] text-[#646E82]">
+                        <th className="py-3 pr-4">Rank</th>
+                        <th className="py-3 pr-4">Condition</th>
+                        <th className="py-3 pr-4">Score</th>
+                        <th className="py-3 pr-4">Rationale</th>
+                        <th className="py-3">Next Steps</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/[0.06]">
+                      {ddxRows.map((row) => (
+                        <tr key={row.rank}>
+                          <td className="py-3 pr-4 font-mono text-xs text-[#60A5FA] tabular-nums">
+                            {row.rank}
+                          </td>
+                          <td className="py-3 pr-4 font-medium text-[#F4F6FA]">{row.dx}</td>
+                          <td className="py-3 pr-4 font-mono text-xs text-[#F4F6FA] tabular-nums">
+                            {row.confidence}
+                          </td>
+                          <td className="py-3 pr-4 text-xs text-[#9AA3B5]">{row.support}</td>
+                          <td className="py-3 text-xs text-[#CBD5E1]">{row.action}</td>
                         </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border/60">
-                        {selectedCaseId === "case-a" ? (
-                          <>
-                            <tr className="hover:bg-secondary/20 transition-all">
-                              <td className="p-3 font-bold text-red-400">#1</td>
-                              <td className="p-3 font-semibold">Acute Coronary Syndrome (ACS) / STEMI</td>
-                              <td className="p-3 font-mono text-primary font-bold">96%</td>
-                              <td className="p-3 text-muted-foreground leading-relaxed">
-                                Retrosternal crushing chest pain radiating to left arm. Accompanying diaphoresis and hypoxemic distress.
-                              </td>
-                              <td className="p-3 text-muted-foreground font-mono">12-Lead ECG, Serum Troponin T/I, Coronary Angiography</td>
-                            </tr>
-                            <tr className="hover:bg-secondary/20 transition-all">
-                              <td className="p-3 font-bold text-amber-500">#2</td>
-                              <td className="p-3 font-semibold">Acute Pulmonary Embolism (PE)</td>
-                              <td className="p-3 font-mono text-primary">68%</td>
-                              <td className="p-3 text-muted-foreground leading-relaxed">
-                                Sudden severe shortness of breath, acute chest pain, hypoxemia (SpO2 88%), and marked sinus tachycardia (HR 120).
-                              </td>
-                              <td className="p-3 text-muted-foreground font-mono">D-Dimer assay, CT Pulmonary Angiography (CTPA)</td>
-                            </tr>
-                            <tr className="hover:bg-secondary/20 transition-all">
-                              <td className="p-3 font-bold text-neutral-400">#3</td>
-                              <td className="p-3 font-semibold">Aortic Dissection</td>
-                              <td className="p-3 font-mono text-primary">45%</td>
-                              <td className="p-3 text-muted-foreground leading-relaxed">
-                                Severe sudden chest pain. Severe tachycardia and borderline hypoxemia. Requires urgent ruling out.
-                              </td>
-                              <td className="p-3 text-muted-foreground font-mono">Chest CT Contrast, Transesophageal Echocardiogram (TEE)</td>
-                            </tr>
-                          </>
-                        ) : (
-                          <>
-                            <tr className="hover:bg-secondary/20 transition-all">
-                              <td className="p-3 font-bold text-primary">#1</td>
-                              <td className="p-3 font-semibold">Community-Acquired Bacterial Pneumonia</td>
-                              <td className="p-3 font-mono text-primary font-bold">89%</td>
-                              <td className="p-3 text-muted-foreground leading-relaxed">
-                                Productive cough with yellow sputum, persistent high fever (101.4°F), and chest congestion. Age 62 increases susceptibility.
-                              </td>
-                              <td className="p-3 text-muted-foreground font-mono">Chest X-Ray, Sputum Culture, CBC, Sputum Gram Stain</td>
-                            </tr>
-                            <tr className="hover:bg-secondary/20 transition-all">
-                              <td className="p-3 font-bold text-neutral-400">#2</td>
-                              <td className="p-3 font-semibold">Acute Bronchitis</td>
-                              <td className="p-3 font-mono text-primary">70%</td>
-                              <td className="p-3 text-muted-foreground leading-relaxed">
-                                Productive cough, chest congestion, fever, and bronchial irritation. Generally self-limiting but requires observation.
-                              </td>
-                              <td className="p-3 text-muted-foreground font-mono">Clinical evaluation, Pulse Oximetry monitoring</td>
-                            </tr>
-                          </>
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
 
-              {/* Simulated PDF Form Preview */}
               {activeResultTab === "pdf" && (
-                <div className="bg-[#12161a]/90 border border-border p-6 rounded-xl font-sans max-w-2xl mx-auto shadow-2xl relative text-slate-200 animate-fade-up">
-                  {/* Decorative background grids representing ECG watermark */}
-                  <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
-
-                  {/* Header */}
-                  <div className="border-b-2 border-primary pb-4 mb-5 flex justify-between items-start relative z-10">
-                    <div>
-                      <h2 className="text-base font-extrabold text-primary flex items-center gap-1.5 tracking-wide">
-                        <Shield className="w-4.5 h-4.5 text-primary" />
-                        MEDIGUARD V2 CDSS COMPOSITION
-                      </h2>
-                      <p className="text-[9px] font-mono text-muted-foreground mt-0.5">
-                        Generated by Multi-Agent Engine v2.0.4 // HIPAA Compliant Record
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="inline-block px-2.5 py-0.5 text-[8px] font-bold rounded bg-primary/10 text-primary border border-primary/30">
-                        {patient.id === "case-a" ? "🚨 CRITICAL TRIAGE BYPASS" : "📋 WORKFLOW NORMAL"}
-                      </span>
-                      <p className="text-[9px] font-mono text-muted-foreground mt-1">Ref: {patient.id.toUpperCase()}-79A5</p>
-                    </div>
-                  </div>
-
-                  {/* Patient Data Grid */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-secondary/35 border border-border/80 p-4 rounded-lg mb-4 text-[11px] relative z-10">
-                    <div>
-                      <span className="text-[8px] font-mono text-muted-foreground uppercase block">Patient Name:</span>
-                      <span className="font-bold text-foreground">{patient.name}</span>
-                    </div>
-                    <div>
-                      <span className="text-[8px] font-mono text-muted-foreground uppercase block">Age / Gender:</span>
-                      <span>{patient.age} Yrs / {patient.gender}</span>
-                    </div>
-                    <div>
-                      <span className="text-[8px] font-mono text-muted-foreground uppercase block">Allergies:</span>
-                      <span className={patient.allergies[0] !== "None" ? "text-red-400 font-bold" : "text-slate-300"}>
-                        {patient.allergies.join(", ")}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[8px] font-mono text-muted-foreground uppercase block">Home Meds:</span>
-                      <span className="truncate block max-w-full font-mono text-[10px]">{patient.medications[0]}</span>
-                    </div>
-                  </div>
-
-                  {/* Vitals Section - Dynamic Filtering Proof */}
-                  <div className="mb-5 relative z-10">
-                    <h4 className="text-[10px] font-mono text-primary font-bold uppercase tracking-wider mb-2 border-b border-border/40 pb-1">
-                      Physiological Vitals Summary
-                    </h4>
-                    <div className="flex flex-wrap gap-3">
-                      {Object.entries(patient.vitals)
-                        .filter(([_, val]) => val && val.trim() !== "" && val !== "N/A")
-                        .map(([k, v]) => (
-                          <div key={k} className="px-3 py-1.5 rounded bg-secondary/40 border border-border text-center min-w-[70px]">
-                            <span className="text-[8px] font-mono text-muted-foreground uppercase block">{k}</span>
-                            <span className="text-xs font-bold text-foreground font-mono">{v}</span>
-                          </div>
-                        ))}
-                    </div>
-                    {/* Excluded vitals list check */}
-                    {patient.id === "case-b" && (
-                      <p className="text-[9px] text-muted-foreground italic mt-2 flex items-center gap-1 bg-primary/5 p-1 px-2 rounded border border-primary/10">
-                        <Check className="w-3 h-3 text-green-400 shrink-0" />
-                        Dynamic Vitals Filtering active: Excluded 'RESPIRATORY' as no baseline vitals were recorded.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Drug Warnings */}
-                  {patient.id === "case-b" && (
-                    <div className="mb-5 p-3 rounded-lg bg-red-950/20 border border-red-500/30 text-[11px] relative z-10 flex items-start gap-2.5">
-                      <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                      <div>
-                        <span className="font-bold text-red-400 block mb-0.5">⚠️ PHARMACOLOGICAL HAZARD ALERT DETECTED</span>
-                        <p className="text-muted-foreground leading-normal">
-                          Patient is allergic to Penicillin. Home medication <strong className="text-slate-200">Warfarin</strong> exhibits severe drug-drug interactions with recommended NSAIDs. System override active: Prescribed alternative Macrolide therapy.
+                <div className="mt-4 rounded-lg border border-white/[0.08] bg-[#0B0D12] p-5">
+                  <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#60A5FA]">
+                    Filtered Vitals Summary ({activeVitals.length} captured)
+                  </p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {activeVitals.map(([key, value]) => (
+                      <div key={key} className="border-b border-white/[0.08] pb-2">
+                        <p className="font-mono text-[11px] uppercase text-[#646E82]">{key}</p>
+                        <p className="mt-1 text-base font-medium text-[#F4F6FA] tabular-nums">
+                          {value}
                         </p>
                       </div>
-                    </div>
-                  )}
-
-                  {/* Differential Diagnoses */}
-                  <div className="mb-5 relative z-10">
-                    <h4 className="text-[10px] font-mono text-primary font-bold uppercase tracking-wider mb-2 border-b border-border/40 pb-1">
-                      Differential Diagnoses Map
-                    </h4>
-                    <div className="space-y-2">
-                      {patient.id === "case-a" ? (
-                        <div className="flex justify-between items-center text-xs p-2 rounded bg-red-500/10 border border-red-500/20">
-                          <span className="font-bold text-foreground flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
-                            #1 Acute Coronary Syndrome (ACS) / STEMI
-                          </span>
-                          <span className="font-mono text-red-400 font-bold">96% Match</span>
-                        </div>
-                      ) : (
-                        <div className="flex justify-between items-center text-xs p-2 rounded bg-primary/10 border border-primary/20">
-                          <span className="font-bold text-foreground">
-                            #1 Community-Acquired Bacterial Pneumonia
-                          </span>
-                          <span className="font-mono text-primary font-bold">89% Match</span>
-                        </div>
-                      )}
-                    </div>
+                    ))}
                   </div>
-
-                  {/* Bottom validation signature */}
-                  <div className="border-t border-border/60 pt-4 mt-6 flex justify-between items-center text-[10px] font-mono relative z-10">
-                    <span className="text-muted-foreground">Validated securely via digital signature parameters</span>
-                    <span className="text-foreground border-b border-dashed border-border px-4 py-0.5 font-bold italic">
-                      MD. Adithya AI-CDSS
-                    </span>
-                  </div>
+                  <p className="mt-4 text-xs text-[#9AA3B5]">
+                    Unrecorded measurements are omitted automatically instead of printing empty N/A
+                    rows.
+                  </p>
                 </div>
               )}
 
-              {/* HL7 FHIR JSON Output */}
               {activeResultTab === "fhir" && (
-                <div className="bg-[#0b0e12] border border-border rounded-xl p-4 font-mono text-xs max-h-[300px] overflow-auto custom-scrollbar animate-fade-up">
-                  <pre className="text-neutral-300 overflow-x-auto">
-                    <code>
-                      <span className="text-purple-400">{"{"}</span>
-                      {"\n  "}
-                      <span className="text-amber-400">"resourceType"</span>: <span className="text-emerald-400">"Bundle"</span>,
-                      {"\n  "}
-                      <span className="text-amber-400">"id"</span>: <span className="text-emerald-400">"mediguard-composition-fhir-r4"</span>,
-                      {"\n  "}
-                      <span className="text-amber-400">"type"</span>: <span className="text-emerald-400">"document"</span>,
-                      {"\n  "}
-                      <span className="text-amber-400">"entry"</span>: <span className="text-purple-400">[</span>
-                      {"\n    "}
-                      <span className="text-purple-400">{"{"}</span>
-                      {"\n      "}
-                      <span className="text-amber-400">"resource"</span>: <span className="text-purple-400">{"{"}</span>
-                      {"\n        "}
-                      <span className="text-amber-400">"resourceType"</span>: <span className="text-emerald-400">"Composition"</span>,
-                      {"\n        "}
-                      <span className="text-amber-400">"status"</span>: <span className="text-emerald-400">"final"</span>,
-                      {"\n        "}
-                      <span className="text-amber-400">"subject"</span>: <span className="text-purple-400">{"{"}</span>
-                      {"\n          "}
-                      <span className="text-amber-400">"reference"</span>: <span className="text-emerald-400">"Patient/{patient.id}"</span>,
-                      {"\n          "}
-                      <span className="text-amber-400">"display"</span>: <span className="text-emerald-400">"{patient.name}"</span>
-                      {"\n        "}
-                      <span className="text-purple-400">{"}"}</span>,
-                      {"\n        "}
-                      <span className="text-amber-400">"date"</span>: <span className="text-emerald-400">"2026-06-01T11:58:00+05:30"</span>,
-                      {"\n        "}
-                      <span className="text-amber-400">"title"</span>: <span className="text-emerald-400">"Clinical Triage Composition"</span>,
-                      {"\n        "}
-                      <span className="text-amber-400">"section"</span>: <span className="text-purple-400">[</span>
-                      {"\n          "}
-                      <span className="text-purple-400">{"{"}</span>
-                      {"\n            "}
-                      <span className="text-amber-400">"title"</span>: <span className="text-emerald-400">"Chief Complaints"</span>,
-                      {"\n            "}
-                      <span className="text-amber-400">"text"</span>: <span className="text-purple-400">{"{"}</span>
-                      {"\n              "}
-                      <span className="text-amber-400">"status"</span>: <span className="text-emerald-400">"generated"</span>,
-                      {"\n              "}
-                      <span className="text-amber-400">"div"</span>: <span className="text-emerald-400">"&lt;div&gt;{patient.symptoms}&lt;/div&gt;"</span>
-                      {"\n            "}
-                      <span className="text-purple-400">{"}"}</span>
-                      {"\n          "}
-                      <span className="text-purple-400">{"}"}</span>
-                      {"\n        "}
-                      <span className="text-purple-400">]</span>
-                      {"\n      "}
-                      <span className="text-purple-400">{"}"}</span>
-                      {"\n    "}
-                      <span className="text-purple-400">{"}"}</span>
-                      {"\n  "}
-                      <span className="text-purple-400">]</span>
-                      {"\n"}
-                      <span className="text-purple-400">{"}"}</span>
-                    </code>
-                  </pre>
-                </div>
+                <pre className="mt-4 max-h-[300px] overflow-auto rounded-lg border border-white/[0.08] bg-[#0B0D12] p-4 font-mono text-xs leading-relaxed text-[#CBD5E1]">
+                  {JSON.stringify(fhirPayload, null, 2)}
+                </pre>
               )}
-
             </div>
           )}
-
         </div>
-      )}
-
-      {/* ────────────────────────────────────────────────────────── */}
-      {/* ── TAB 2: CHRONICLE OF DEBUGGING BATTLES ───────────────── */}
-      {/* ────────────────────────────────────────────────────────── */}
-      {activeTab === "battles" && (
-        <div className="space-y-5 animate-fade-up animate-duration-300">
-          
-          <div className="grid md:grid-cols-3 gap-5">
-            
-            {/* Left Sidebar - Battle Buttons */}
-            <div className="md:col-span-1 space-y-2 max-h-[350px] overflow-y-auto pr-1 border-r border-border/40 custom-scrollbar">
-              {BATTLES.map((b) => (
+      ) : (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-4">
+            {BATTLES.map((battle) => {
+              const selected = selectedBattleId === battle.id;
+              return (
                 <button
-                  key={b.id}
+                  key={battle.id}
+                  type="button"
                   onClick={() => {
-                    setSelectedBattleId(b.id);
+                    setSelectedBattleId(battle.id);
                     setCopiedCode(false);
                   }}
-                  className={`w-full text-left p-3.5 rounded-xl border text-xs font-bold leading-normal transition-all duration-200 ${
-                    selectedBattleId === b.id
-                      ? "bg-primary/10 border-primary text-foreground shadow-sm"
-                      : "bg-card hover:bg-secondary/40 border-border hover:border-muted-foreground/30 text-muted-foreground"
+                  className={`w-full rounded-xl border p-3.5 text-left text-sm font-medium transition-colors ${
+                    selected
+                      ? "border-[#3B82F6] bg-[#2563EB]/10 text-[#F4F6FA]"
+                      : "border-white/[0.08] bg-[#050608] text-[#9AA3B5] hover:border-white/20 hover:text-[#F4F6FA]"
                   }`}
                 >
-                  {b.title}
+                  {battle.title}
                 </button>
-              ))}
-            </div>
-
-            {/* Right Display - Battle Detail Pane */}
-            <div className="md:col-span-2 space-y-4">
-              
-              {/* Battle Header */}
-              <div className="p-4 bg-[#1b1010]/30 border border-red-500/20 rounded-xl space-y-2">
-                <h5 className="text-xs font-bold font-mono text-red-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <AlertCircle className="w-4.5 h-4.5" />
-                  THE PROBLEM BOTTLENECK
-                </h5>
-                <p className="text-xs text-muted-foreground leading-relaxed font-medium">
-                  {activeBattle.error}
-                </p>
-              </div>
-
-              <div className="p-4 bg-[#101b15]/30 border border-green-500/20 rounded-xl space-y-2">
-                <h5 className="text-xs font-bold font-mono text-green-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4.5 h-4.5" />
-                  THE ENGINEERING STRATEGY & VICTORY
-                </h5>
-                <p className="text-xs text-muted-foreground leading-relaxed font-medium">
-                  {activeBattle.strategy}
-                </p>
-                <div className="pt-2 border-t border-green-500/10 text-[10px] text-green-400 font-bold flex items-center gap-1">
-                  ⚔️ Result: {activeBattle.victory}
-                </div>
-              </div>
-
-              {/* Code Editor Preview */}
-              <div className="border border-border/80 bg-[#0e1115] rounded-xl overflow-hidden shadow-2xl">
-                <div className="flex justify-between items-center bg-[#161a20] px-4 py-2 border-b border-border/80 shrink-0">
-                  <span className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
-                    <Code2 className="w-3.5 h-3.5 text-primary" />
-                    ARCHITECTURE SPECIFICATION FILE
-                  </span>
-                  
-                  <button
-                    onClick={handleCopyCode}
-                    className="text-[10px] px-2.5 py-1 rounded bg-secondary hover:bg-secondary-foreground hover:text-secondary text-muted-foreground transition-all flex items-center gap-1"
-                  >
-                    {copiedCode ? <Check className="w-3 h-3 text-green-400" /> : <FileDown className="w-3 h-3" />}
-                    {copiedCode ? "Copied Victory" : "Copy Solution"}
-                  </button>
-                </div>
-
-                {/* Split pane for Code comparisons */}
-                <div className="grid md:grid-cols-2 divide-x divide-border/60 text-[10px] font-mono leading-relaxed h-[200px] overflow-y-auto custom-scrollbar">
-                  
-                  {/* Before */}
-                  <div className="p-3 bg-[#1e0f0f]/40">
-                    <div className="text-[8px] font-bold text-red-400 uppercase tracking-widest mb-2 border-b border-red-500/10 pb-1">
-                      🛑 ORIGINAL FAILED CODE
-                    </div>
-                    <pre className="text-neutral-400 select-text whitespace-pre-wrap">
-                      <code>{activeBattle.before}</code>
-                    </pre>
-                  </div>
-
-                  {/* After */}
-                  <div className="p-3 bg-[#0f1e14]/40">
-                    <div className="text-[8px] font-bold text-green-400 uppercase tracking-widest mb-2 border-b border-green-500/10 pb-1">
-                      ✅ REFINED PRODUCTION RESOLUTION
-                    </div>
-                    <pre className="text-emerald-300/90 select-text whitespace-pre-wrap">
-                      <code>{activeBattle.after}</code>
-                    </pre>
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
+              );
+            })}
           </div>
 
+          <div className="space-y-4 lg:col-span-8">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050608] p-5">
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#9AA3B5]">
+                <AlertCircle className="h-4 w-4 text-[#60A5FA]" />
+                Failure Mode
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[#D0D7E3]">{activeBattle.error}</p>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#050608] p-5">
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#60A5FA]">
+                <CheckCircle2 className="h-4 w-4" />
+                Resolution &amp; Outcome
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[#D0D7E3]">{activeBattle.strategy}</p>
+              <p className="mt-3 border-t border-white/[0.06] pt-3 text-xs text-[#9AA3B5]">
+                {activeBattle.victory}
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#050608]">
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-[#9AA3B5]">
+                  <Code2 className="h-3.5 w-3.5 text-[#3B82F6]" />
+                  Diff Snapshot
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyCode}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#0B0D12] px-2.5 py-1 text-xs text-[#D0D7E3] hover:border-[#3B82F6]"
+                >
+                  {copiedCode ? <Check className="h-3.5 w-3.5 text-[#60A5FA]" /> : <FileDown className="h-3.5 w-3.5" />}
+                  {copiedCode ? "Copied" : "Copy Fix"}
+                </button>
+              </div>
+              <div className="grid divide-y divide-white/[0.08] font-mono text-xs md:grid-cols-2 md:divide-x md:divide-y-0">
+                <div className="p-4">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.08em] text-[#646E82]">
+                    Before
+                  </p>
+                  <pre className="whitespace-pre-wrap text-[#9AA3B5]">{activeBattle.before}</pre>
+                </div>
+                <div className="p-4">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.08em] text-[#60A5FA]">
+                    After
+                  </p>
+                  <pre className="whitespace-pre-wrap text-[#E2E8F0]">{activeBattle.after}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       )}
-
     </div>
   );
 }
+
+export default MediGuardSandbox;

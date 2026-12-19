@@ -1,6 +1,4 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 
 interface LogoProps {
   variant?: "mark-only" | "full" | "stacked";
@@ -9,94 +7,89 @@ interface LogoProps {
   linkToHome?: boolean;
 }
 
+export function BrandMark({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const dims = size === "sm" ? 26 : size === "lg" ? 40 : 30;
+  return (
+    <svg
+      width={dims}
+      height={dims}
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0 transition-transform duration-300 group-hover:scale-[1.05]"
+    >
+      <rect width="40" height="40" rx="10" fill="#0B0D12" />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="38.5"
+        height="38.5"
+        rx="9.25"
+        stroke="rgba(59,130,246,0.42)"
+        strokeWidth="1.25"
+      />
+      <path
+        d="M8.5 29L16.2 11L20.4 20.8"
+        stroke="#F4F6FA"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M11.6 23.2H18.8"
+        stroke="#F4F6FA"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M23.2 11V29"
+        stroke="#3B82F6"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M31.8 11L23.8 20.4L32.1 29"
+        stroke="#60A5FA"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Logo({
   variant = "full",
   size = "md",
   className = "",
   linkToHome = true,
 }: LogoProps) {
-  // A clean monogram — no box, no pill, just the letter in serif
-  const logoMark = (
-    <span
-      style={{
-        fontFamily: "var(--font-serif)",
-        fontSize: size === "sm" ? "22px" : size === "lg" ? "30px" : "26px",
-        color: "#151515",
-        fontWeight: "700",
-        lineHeight: 1,
-        letterSpacing: "-1px",
-        flexShrink: 0,
-      }}
-    >
-      A
+  const textSize = size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-[15px]";
+
+  const content = (
+    <span className={`group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+      <BrandMark size={size} />
+      {variant !== "mark-only" && (
+        <span
+          className={`font-display ${textSize} font-semibold tracking-[-0.025em] text-[#F4F6FA]`}
+        >
+          Adithya Kuppusamy
+        </span>
+      )}
     </span>
   );
 
-  const typography = (
-    <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: "7px" }}>
-        <span
-          style={{
-            fontFamily: "var(--font-serif)",
-            fontSize: size === "sm" ? "17px" : size === "lg" ? "24px" : "20px",
-            fontWeight: "600",
-            color: "#151515",
-            letterSpacing: "-0.5px",
-          }}
-        >
-          DITHYA
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "9px",
-            fontWeight: "600",
-            letterSpacing: "1.5px",
-            color: "#6B665E",
-            textTransform: "uppercase",
-          }}
-        >
-          AI
-        </span>
-      </div>
-    </div>
-  );
+  if (!linkToHome) return content;
 
-  const content = (
-    <motion.div
-      whileHover={{ opacity: 0.75 }}
-      transition={{ duration: 0.15 }}
-      style={{
-        display: "inline-flex",
-        alignItems: "baseline",
-        gap: "2px",
-        textDecoration: "none",
-        cursor: "pointer",
-      }}
-      className={className}
+  return (
+    <Link
+      to="/"
+      aria-label="Adithya Kuppusamy — Home"
+      className="inline-flex items-center whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
     >
-      {logoMark}
-      {variant !== "mark-only" && typography}
-    </motion.div>
+      {content}
+    </Link>
   );
-
-  if (linkToHome) {
-    return (
-      <Link
-        to="/"
-        style={{
-          textDecoration: "none",
-          display: "inline-flex",
-          alignItems: "center",
-        }}
-        aria-label="Adithya — Home"
-      >
-        {content}
-      </Link>
-    );
-  }
-
-  return content;
 }
 
 export default Logo;

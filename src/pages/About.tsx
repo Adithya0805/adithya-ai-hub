@@ -1,194 +1,166 @@
-import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
+import { ArrowUpRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { BuilderJourney } from "@/components/BuilderJourney";
-import { Logo } from "@/components/Logo";
 
-const skillCols = [
+const SKILL_COLUMNS = [
   {
-    cat: 'AI & Agents',
-    skills: ['LangGraph', 'LangChain', 'RAG', 'Pinecone', 'AWS Bedrock', 'Gemini API'],
+    category: "AI & Agents",
+    skills: ["LangGraph", "LangChain", "RAG Pipelines", "Pinecone", "AWS Bedrock", "Gemini API"],
   },
   {
-    cat: 'Backend',
-    skills: ['Python', 'FastAPI', 'Supabase', 'PostgreSQL', 'Node.js', 'GitHub Actions'],
+    category: "Backend",
+    skills: ["Python", "FastAPI", "Node.js", "Supabase", "PostgreSQL", "GitHub Actions"],
   },
   {
-    cat: 'Frontend',
-    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Vite'],
+    category: "Frontend",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "WebGL"],
   },
   {
-    cat: 'Cloud',
-    skills: ['AWS EC2', 'Google Cloud Run', 'Vercel', 'Railway', 'Docker'],
+    category: "Cloud & Ops",
+    skills: ["Google Cloud Run", "AWS EC2", "Vercel", "Railway", "Docker", "Edge Proxies"],
   },
 ];
 
-const certs = [
-  'AWS re/Start (Amazon-certified)',
-  'BCG Data Science Simulation',
-  'Prompt Engineering — Internshala',
-  'LangGraph Orchestration',
-  'RAG Pipeline Engineering',
-  'Cisco Networking Essentials',
-  'Cisco Entry Level Python',
-  'Tata Data Visualisation',
+const CERTIFICATIONS = [
+  { title: "AWS re/Start", issuer: "Amazon Web Services" },
+  { title: "Data Science Simulation", issuer: "Boston Consulting Group" },
+  { title: "Prompt Engineering", issuer: "Internshala" },
+  { title: "LangGraph Orchestration", issuer: "Applied Systems" },
+  { title: "RAG Pipeline Engineering", issuer: "Applied Systems" },
+  { title: "Networking Essentials", issuer: "Cisco" },
+  { title: "Entry-Level Python", issuer: "Cisco" },
+  { title: "Data Visualisation", issuer: "Tata" },
 ];
 
-const links = [
-  { label: 'GitHub', href: 'https://github.com/Adithya0805' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adithya-kuppusamy-76baab204/' },
-  { label: 'Email', href: 'mailto:adithyaadhi0805@gmail.com' },
-  { label: 'WhatsApp', href: 'https://wa.me/918825714576' },
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: "https://github.com/Adithya0805" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/adithya-kuppusamy-76baab204/" },
+  { label: "Email", href: "mailto:adithyaadhi0805@gmail.com" },
+  { label: "WhatsApp", href: "https://wa.me/918825714576" },
 ];
 
 export default function About() {
   return (
     <Layout>
       <Helmet>
-        <title>About Adithya Kuppusamy — AI Engineer</title>
+        <title>About — Adithya Kuppusamy</title>
         <meta
           name="description"
-          content="AI & Data Science graduate from Tamil Nadu, India. Building real AI systems with LangGraph, RAG, and AWS Bedrock."
+          content="Creative Technologist and AI Product Builder from Tamil Nadu, India. Designing multi-agent architectures, RAG platforms, and production web software."
         />
       </Helmet>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-      >
-        <div style={{ maxWidth: 'var(--max)', margin: '0 auto', padding: 'clamp(48px, 8vw, 120px) 16px' }}>
+      <section className="bg-[#050608] pb-20 pt-14 md:pb-28 md:pt-20">
+        <div className="site-container">
+          {/* Identity & Narrative Split */}
+          <div className="grid gap-12 border-b border-white/[0.08] pb-16 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#60A5FA]">
+                About
+              </p>
+              <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[#F4F6FA]">
+                Adithya Kuppusamy
+              </h1>
+              <p className="mt-2 text-sm text-[#9AA3B5]">
+                Creative Technologist &amp; AI Product Builder · Tamil Nadu, India
+              </p>
 
-        {/* ── Identity + Bio ────────────────────────────────────────── */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
-          gap: 'clamp(32px, 6vw, 80px)', alignItems: 'start',
-          borderBottom: '1px solid var(--border)', paddingBottom: 'clamp(40px, 6vw, 80px)',
-          marginBottom: 'clamp(40px, 6vw, 80px)'
-        }} className="flagship-grid">
-
-          {/* Left — identity */}
-          <div style={{ minWidth: 0 }}>
-            <div style={{ marginBottom: '24px' }}>
-              <Logo variant="mark-only" size="lg" linkToHome={false} />
+              <div className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                {SOCIAL_LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="flex min-h-[48px] items-center justify-between text-sm text-[#9AA3B5] transition-colors hover:text-[#F4F6FA]"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#646E82]" />
+                  </a>
+                ))}
+              </div>
             </div>
-            <h1 style={{
-              fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 5vw, 40px)',
-              fontWeight: '400', letterSpacing: '-0.5px', marginBottom: '8px',
-              color: 'var(--text-1)'
-            }}>Adithya Kuppusamy</h1>
-            <p style={{ fontSize: '16px', color: 'var(--text-2)', marginBottom: '28px' }}>
-              AI Engineer · Tamil Nadu, India
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-              {links.map(link => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith('http') ? '_blank' : undefined}
-                  rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                  style={{
-                    minHeight: '44px',
-                    fontSize: '14px', color: 'var(--text-2)',
-                    textDecoration: 'none', display: 'flex',
-                    justifyContent: 'space-between', alignItems: 'center',
-                    padding: '10px 0', borderBottom: '1px solid var(--border)'
-                  }}
-                >
-                  {link.label} <span style={{ color: 'var(--text-3)' }}>→</span>
-                </a>
-              ))}
+
+            <div className="space-y-6 lg:col-span-8 lg:pl-8">
+              <p className="font-display text-2xl font-medium leading-snug tracking-tight text-[#F4F6FA] sm:text-3xl">
+                I build AI systems and web products that solve real operational gaps — not fragile
+                weekend demos.
+              </p>
+              <p className="max-w-[66ch] text-base leading-relaxed text-[#9AA3B5]">
+                I graduated with a B.Tech in AI &amp; Data Science in 2025 from a small town in
+                Tamil Nadu better known for leather workshops than software engineering. Every
+                flagship project I have built came from friction I saw firsthand: fragmented medical
+                intake, dense government welfare PDFs, and regional businesses stuck managing orders
+                inside raw chat threads.
+              </p>
+              <p className="max-w-[66ch] text-base leading-relaxed text-[#9AA3B5]">
+                My focus sits at the intersection of applied AI architecture and high-craft product
+                design — combining LangGraph agents, deterministic guardrails, bilingual NLP, and
+                fast modern interfaces. I am open to full-time AI/ML product engineering roles and
+                select client engagements.
+              </p>
             </div>
           </div>
 
-          {/* Right — bio */}
-          <div style={{ minWidth: 0 }}>
-            <p style={{
-              fontFamily: 'var(--font-serif)', fontSize: 'clamp(20px, 3vw, 24px)',
-              lineHeight: '1.55', color: 'var(--text-1)', marginBottom: '28px',
-              fontWeight: '400', maxWidth: '68ch'
-            }}>
-              I build AI systems that solve real problems —
-              not demos, not tutorials, not toy projects.
+          {/* Builder Journey */}
+          <div className="border-b border-white/[0.08] py-16">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#60A5FA]">
+              Timeline
             </p>
-            <p style={{
-              fontSize: '16px', color: 'var(--text-2)',
-              lineHeight: '1.85', marginBottom: '24px', maxWidth: '68ch'
-            }}>
-              I am a 2025 B.Tech graduate in AI & Data Science from Tamil Nadu.
-              I grew up in a small town in Tamil Nadu known for its leather industry, not software engineers.
-              Every project I have built started from a real gap I personally witnessed:
-              patients getting wrong health information, property buyers with no tools,
-              Tamil Nadu citizens unable to navigate government schemes.
-            </p>
-            <p style={{
-              fontSize: '16px', color: 'var(--text-2)', lineHeight: '1.85', maxWidth: '68ch'
-            }}>
-              Through FutureLogic AI, I also freelance — building production platforms
-              for Tamil Nadu businesses that need real digital infrastructure, not
-              templated websites. Currently seeking an ML Engineer or AI Engineer role
-              while continuing to build.
-            </p>
-          </div>
-        </div>
-
-        {/* ── Builder Journey Timeline ──────────────────────────────── */}
-        <div style={{ marginBottom: 'clamp(40px, 6vw, 80px)', borderBottom: '1px solid var(--border)', paddingBottom: 'clamp(36px, 5vw, 64px)' }}>
-          <p style={{
-            fontSize: '11px', color: 'var(--accent)',
-            letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '16px', fontWeight: '600'
-          }}>Career Evolution</p>
-          <h2 style={{
-            fontFamily: 'var(--font-serif)', fontSize: 'clamp(26px, 4vw, 34px)',
-            fontWeight: '400', letterSpacing: '-0.5px', marginBottom: '32px',
-            color: 'var(--text-1)'
-          }}>The Builder Journey (2021–2026)</h2>
-          <BuilderJourney />
-        </div>
-
-        {/* ── Skills table ──────────────────────────────────────────── */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: '0', marginBottom: '80px'
-        }} className="skills-grid">
-          {skillCols.map((col, i) => (
-            <div key={i} style={{
-              padding: '32px',
-              borderRight: i < 3 ? '1px solid var(--border)' : 'none',
-              borderTop: '1px solid var(--border)'
-            }}>
-              <p style={{
-                fontSize: '11px', color: 'var(--text-3)',
-                letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '20px'
-              }}>{col.cat}</p>
-              {col.skills.map(s => (
-                <p key={s} style={{
-                  fontSize: '14px', color: 'var(--text-2)',
-                  padding: '8px 0', borderBottom: '1px solid var(--border)'
-                }}>{s}</p>
-              ))}
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F4F6FA]">
+              The builder journey (2021–2026)
+            </h2>
+            <div className="mt-8">
+              <BuilderJourney />
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* ── Certifications ────────────────────────────────────────── */}
-        <div>
-          <p style={{
-            fontSize: '11px', color: 'var(--text-3)',
-            letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '24px'
-          }}>Certifications</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            {certs.map(cert => (
-              <span key={cert} style={{
-                fontSize: '13px', color: 'var(--text-2)',
-                border: '1px solid var(--border)',
-                padding: '8px 16px', borderRadius: '4px'
-              }}>{cert}</span>
+          {/* Technical Matrix */}
+          <div className="grid border-b border-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+            {SKILL_COLUMNS.map((col, idx) => (
+              <div
+                key={col.category}
+                className={`py-10 ${
+                  idx < SKILL_COLUMNS.length - 1 ? "lg:border-r lg:border-white/[0.08] lg:pr-8" : ""
+                } ${idx > 0 ? "lg:pl-8" : ""}`}
+              >
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#60A5FA]">
+                  {col.category}
+                </p>
+                <ul className="mt-4 divide-y divide-white/[0.06]">
+                  {col.skills.map((skill) => (
+                    <li key={skill} className="py-2.5 text-sm text-[#D0D7E3]">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
+
+          {/* Certifications Ledger */}
+          <div className="pt-16">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#60A5FA]">
+              Credentials
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F4F6FA]">
+              Certifications &amp; training
+            </h2>
+            <div className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+              {CERTIFICATIONS.map((cert) => (
+                <div
+                  key={cert.title}
+                  className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-3"
+                >
+                  <span className="text-sm font-medium text-[#F4F6FA]">{cert.title}</span>
+                  <span className="shrink-0 font-mono text-xs text-[#646E82]">{cert.issuer}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </motion.div>
-  </Layout>
-);
+      </section>
+    </Layout>
+  );
 }
