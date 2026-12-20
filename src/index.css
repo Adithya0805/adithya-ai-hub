@@ -305,6 +305,69 @@ p {
   animation-play-state: paused;
 }
 
+@keyframes obsidian-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: obsidian-marquee-reverse 40s linear infinite;
+}
+
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+.motion-paused,
+.motion-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes about-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes about-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes about-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.about-orbit-cw {
+  animation: about-orbit-cw 28s linear infinite;
+}
+
+.about-orbit-ccw {
+  animation: about-orbit-ccw 22s linear infinite;
+}
+
+.about-float {
+  animation: about-float 7s ease-in-out infinite;
+}
+
 /* Glass Surfaces */
 .glass-premium {
   background: rgba(8, 10, 14, 0.82);
@@ -401,7 +464,11 @@ p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-reverse,
+  .about-orbit-cw,
+  .about-orbit-ccw,
+  .about-float {
     animation: none !important;
   }
   .ds-card:hover, .btn-primary:hover {
