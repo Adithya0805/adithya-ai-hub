@@ -27,27 +27,33 @@ const inquirySchema = z.object({
 interface QuickInquiryModalProps {
   open: boolean;
   initialScope?: InquiryScope;
+  initialBrief?: string;
   onClose: () => void;
 }
 
 export function QuickInquiryModal({
   open,
   initialScope = "Client Website",
+  initialBrief = "",
   onClose,
 }: QuickInquiryModalProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [scope, setScope] = useState<InquiryScope>(initialScope);
-  const [brief, setBrief] = useState("");
+  const [brief, setBrief] = useState(initialBrief);
   const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "brief", string>>>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (open) {
       setScope(initialScope);
+      if (initialBrief) {
+        setBrief(initialBrief);
+        setSubmitted(false);
+      }
       setErrors({});
     }
-  }, [open, initialScope]);
+  }, [open, initialScope, initialBrief]);
 
   useEffect(() => {
     if (!open) return;

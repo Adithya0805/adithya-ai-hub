@@ -9,6 +9,7 @@ import {
   FlaskConical,
   MessageSquare,
   Search,
+  Sparkles,
   Terminal,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
@@ -593,7 +594,46 @@ function HomeContent() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <SpotlightCard className="mt-10 bg-[#050608]">
+            <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:flex-row lg:items-center">
+              <div className="max-w-lg">
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#60A5FA]">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span>Everyday Tools · 100% Free · Private In-Browser</span>
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[#F4F6FA]">
+                  Practical utilities for daily work &amp; study
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#9AA3B5]">
+                  No signup, no API cost, and nothing leaves your device. Summarize notices or PDFs,
+                  polish emails and WhatsApp replies, check loan EMIs, or split shared bills.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-nowrap">
+                <Link
+                  to="/lab?tab=everyday&tool=summarizer"
+                  className="btn-primary min-h-[44px] whitespace-nowrap text-xs"
+                >
+                  Smart Summarizer
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  to="/lab?tab=everyday&tool=polisher"
+                  className="btn-secondary min-h-[44px] whitespace-nowrap text-xs"
+                >
+                  Message Polisher
+                </Link>
+                <Link
+                  to="/lab?tab=everyday&tool=finance"
+                  className="btn-secondary min-h-[44px] whitespace-nowrap text-xs"
+                >
+                  EMI &amp; Bill Split
+                </Link>
+              </div>
+            </div>
+          </SpotlightCard>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
             {LAB_CARDS.map((card) => {
               const Icon = card.icon;
               return (

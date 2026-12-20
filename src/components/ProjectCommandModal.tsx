@@ -43,6 +43,9 @@ const STATIC_PAGES = [
 ];
 
 const LAB_TOOLS = [
+  { id: "lab-summarizer", title: "Smart Summarizer & Study Helper", subtitle: "Summarize notes/PDFs, extract dates & flashcards (Free)", to: "/lab?tab=everyday&tool=summarizer" },
+  { id: "lab-polisher", title: "Message & Email Polisher", subtitle: "Clean drafts for Email, WhatsApp & leave letters (Free)", to: "/lab?tab=everyday&tool=polisher" },
+  { id: "lab-finance", title: "Loan EMI & Bill Splitter", subtitle: "Exact EMI schedule & WhatsApp expense splits (Free)", to: "/lab?tab=everyday&tool=finance" },
   { id: "lab-mediguard", title: "MediGuard Multi-Agent Sandbox", subtitle: "5-agent clinical triage graph", to: "/lab?tab=mediguard" },
   { id: "lab-resume", title: "ATS Resume Scanner & Editor", subtitle: "Parse PDF/DOCX & optimize keywords", to: "/lab/resume-editor" },
   { id: "lab-skillspeak", title: "SkillSpeak JD Matcher", subtitle: "Tamil NLP & stack alignment", to: "/lab?tab=skillspeak" },

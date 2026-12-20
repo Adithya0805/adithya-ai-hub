@@ -1,14 +1,23 @@
 import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, FileSearch, FlaskConical, MessageSquare, Terminal } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileSearch,
+  FlaskConical,
+  MessageSquare,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { MediGuardSandbox } from "@/components/MediGuardSandbox";
 import { SkillSpeakSandbox } from "@/components/SkillSpeakSandbox";
 import { SystemPromptStudio } from "@/components/SystemPromptStudio";
+import { EverydayToolsWorkbench } from "@/components/EverydayToolsWorkbench";
 
-type LabTabId = "mediguard" | "skillspeak" | "prompts";
+type LabTabId = "everyday" | "mediguard" | "skillspeak" | "prompts";
 
 const LAB_TABS: { id: LabTabId; label: string; icon: typeof FlaskConical }[] = [
+  { id: "everyday", label: "Everyday Tools", icon: Sparkles },
   { id: "mediguard", label: "MediGuard Sandbox", icon: FlaskConical },
   { id: "skillspeak", label: "SkillSpeak & JD Scanner", icon: MessageSquare },
   { id: "prompts", label: "Prompt Studio", icon: Terminal },
@@ -18,7 +27,9 @@ export default function Lab() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get("tab");
   const activeTab: LabTabId =
-    rawTab === "skillspeak" || rawTab === "prompts" ? rawTab : "mediguard";
+    rawTab === "mediguard" || rawTab === "skillspeak" || rawTab === "prompts"
+      ? rawTab
+      : "everyday";
 
   const setTab = (next: LabTabId) => {
     setSearchParams({ tab: next }, { replace: true });
@@ -30,11 +41,11 @@ export default function Lab() {
         <title>AI Lab — Adithya Kuppusamy</title>
         <meta
           name="description"
-          content="Interactive applied-AI workbench featuring the MediGuard multi-agent sandbox, SkillSpeak JD scanner, System Prompt Studio, and live ATS Resume Editor."
+          content="Free in-browser Everyday Tools (Smart Summarizer, Message Polisher, EMI & Bill Splitter) plus interactive applied-AI sandboxes by Adithya Kuppusamy."
         />
       </Helmet>
 
-      <section className="bg-[#050608] pb-20 pt-14 md:pb-28 md:pt-20">
+      <section className="bg-[#050608] pb-20 pt-12 md:pb-28 md:pt-20">
         <div className="site-container">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
@@ -42,12 +53,12 @@ export default function Lab() {
                 Interactive AI Lab
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] text-[#F4F6FA] sm:text-5xl">
-                Hands-on architecture sandboxes
+                Free tools &amp; live sandboxes
               </h1>
               <p className="mt-4 text-base leading-relaxed text-[#9AA3B5]">
-                Explore working prototypes extracted from my portfolio projects — step through a
-                5-agent clinical pipeline, test Tamil/JD NLP tools, compile structured prompts, or
-                open the dedicated ATS Resume Editor.
+                Solve daily tasks for free right in your browser—summarize notices or study notes,
+                polish emails and WhatsApp replies, calculate loan EMIs, split group bills, or
+                explore multi-agent portfolio prototypes.
               </p>
             </div>
 
@@ -66,11 +77,11 @@ export default function Lab() {
             </Link>
           </div>
 
-          {/* Segmented Workbench Tabs */}
+          {/* Mobile-scrollable Single-Line Workbench Tabs */}
           <div
             role="tablist"
             aria-label="Interactive AI Lab tools"
-            className="mt-10 flex flex-wrap gap-2 border-b border-white/[0.08] pb-5"
+            className="-mx-4 mt-10 flex flex-nowrap gap-2 overflow-x-auto border-b border-white/[0.08] px-4 pb-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {LAB_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -82,7 +93,7 @@ export default function Lab() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setTab(tab.id)}
-                  className={`inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border px-4 text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 text-sm font-medium transition-colors ${
                     selected
                       ? "border-[#2563EB] bg-[#2563EB] text-[#F4F6FA]"
                       : "border-white/10 bg-[#0B0D12] text-[#9AA3B5] hover:border-white/25 hover:text-[#F4F6FA]"
@@ -96,7 +107,8 @@ export default function Lab() {
           </div>
 
           {/* Active Workbench Panel */}
-          <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0B0D12] p-5 sm:p-8">
+          <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0B0D12] p-4 sm:p-8">
+            {activeTab === "everyday" && <EverydayToolsWorkbench />}
             {activeTab === "mediguard" && <MediGuardSandbox />}
             {activeTab === "skillspeak" && <SkillSpeakSandbox />}
             {activeTab === "prompts" && <SystemPromptStudio />}

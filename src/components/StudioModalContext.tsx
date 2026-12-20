@@ -13,7 +13,7 @@ import { QuickInquiryModal, type InquiryScope } from "./QuickInquiryModal";
 import { ProjectCommandModal } from "./ProjectCommandModal";
 
 interface StudioModalContextValue {
-  openInquiry: (scope?: InquiryScope) => void;
+  openInquiry: (scope?: InquiryScope, brief?: string) => void;
   openCommand: () => void;
   openProject: (project: Project, list?: Project[]) => void;
 }
@@ -32,13 +32,15 @@ export function StudioModalProvider({ children }: { children: ReactNode }) {
   const [commandOpen, setCommandOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquiryScope, setInquiryScope] = useState<InquiryScope>("Client Website");
+  const [inquiryBrief, setInquiryBrief] = useState<string>("");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [projectList, setProjectList] = useState<Project[]>(projects);
 
-  const openInquiry = useCallback((scope?: InquiryScope) => {
+  const openInquiry = useCallback((scope?: InquiryScope, brief?: string) => {
     setCommandOpen(false);
     setActiveProject(null);
     setInquiryScope(scope ?? "Client Website");
+    setInquiryBrief(brief ?? "");
     setInquiryOpen(true);
   }, []);
 
@@ -123,6 +125,7 @@ export function StudioModalProvider({ children }: { children: ReactNode }) {
       <QuickInquiryModal
         open={inquiryOpen}
         initialScope={inquiryScope}
+        initialBrief={inquiryBrief}
         onClose={() => setInquiryOpen(false)}
       />
 
